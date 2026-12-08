@@ -5,7 +5,23 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'ancora-private-entry',
+        apply: 'build',
+        transformIndexHtml(html, context) {
+          if (!context.filename.endsWith('/ancora/index.html')) return html;
+          return html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">`);
+        },
+      },
+    ],
+    build: {
+      rollupOptions: {
+        input: { nexus: path.resolve(__dirname, 'index.html'), ancora: path.resolve(__dirname, 'ancora/index.html') },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
