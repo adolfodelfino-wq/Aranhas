@@ -63,6 +63,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <Plus className="w-4 h-4" />
             <span>Iniciar nova consulta</span>
           </button>
+          <a href="/ancora/" className="inline-flex items-center px-4 py-3 text-teal-800 font-semibold">Instituto Âncora · Seguimento</a>
         </div>
       </section>
 
