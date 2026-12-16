@@ -20,11 +20,22 @@ try {
       return route.abort();
     });
     await page.goto(origin);
-    await page.locator('main').getByRole('button', {name:/Transtorno bipolar/}).click();
+    const main = page.locator('main');
+    await main.getByRole('heading',{name:'Consulta em saúde mental'}).waitFor();
+    for (const art of ['consulta','horizonte']) {
+      const img = main.locator('img[src="/assets/'+art+'.webp"]');
+      await img.evaluate(el=>el.decode());
+      assert.ok(await img.evaluate(el=>el.naturalWidth>=1000));
+    }
+    assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await main.getByRole('button', {name:/Transtorno bipolar/}).click();
     const guide = origin + '/guias/transtorno-bipolar';
     await page.waitForURL(guide);
     await page.reload();
     const button = name => page.getByRole('button', {name, exact:true});
+    await page.getByRole('button',{name:/Risco imediato/}).click();
+    await page.getByRole('heading',{name:'Suspeita de intoxicação por lítio'}).waitFor();
+    await page.getByRole('button',{name:/Risco imediato/}).click();
     await button('Depressão no TB II').click();
     await page.getByRole('heading', {name:'Depressão no TB II'}).waitFor();
     await button('Lamotrigina').click();

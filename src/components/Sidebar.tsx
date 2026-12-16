@@ -47,6 +47,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       onClick: () => onSelectView('soap'),
     },
     {
+      id: 'calculators' as const,
+      label: 'Calculadoras',
+      icon: <Calculator className="w-4 h-4" strokeWidth={1.75}/>,
+      isActive: currentView === 'calculators',
+      onClick: () => onSelectView('calculators'),
+    },
+    {
       id: 'bipolar' as const,
       label: 'Transtorno bipolar',
       icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />,
@@ -60,7 +67,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* MOBILE HORIZONTAL NAVIGATION BAR (< md) */}
       <nav
         aria-label="Navegação móvel"
-        className="md:hidden w-full bg-white border-b border-slate-200/80 px-2 py-1.5 grid grid-cols-2 sm:flex items-center gap-1.5 overflow-x-auto shadow-xs sticky top-16 z-20 shrink-0"
+        className="md:hidden w-full bg-white border-b border-slate-200/80 px-2 py-1.5 grid grid-cols-5 items-stretch gap-1 overflow-x-auto shadow-xs sticky top-16 z-20 shrink-0"
       >
         {menuItems.map((item) => (
           <button
@@ -68,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={item.onClick}
             aria-current={item.isActive ? 'page' : undefined}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[38px] ${
+            className={`relative flex flex-col items-center justify-center gap-1 px-0.5 py-2 rounded-lg text-xs font-medium min-w-0 transition-colors cursor-pointer min-h-[38px] ${
               item.isActive
                 ? 'bg-slate-100 text-teal-800 font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -77,9 +84,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className={item.isActive ? 'text-teal-700' : 'text-slate-400'}>
               {item.icon}
             </span>
-            <span>{item.label}</span>
+            <span>{{ dashboard:'Início',scales:'Escalas',soap:'SOAP',calculators:'Cálculo',bipolar:'Guia TB' }[item.id]}</span>
             {item.badge !== undefined && (
-              <span className="font-mono text-[10px] px-1.5 py-0.2 rounded font-semibold bg-teal-100 text-teal-800">
+              <span className="absolute top-0 right-0 font-mono text-[10px] px-1.5 rounded font-semibold bg-teal-100 text-teal-800">
                 {item.badge}
               </span>
             )}
@@ -93,16 +100,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
         className="hidden md:flex w-52 lg:w-56 bg-white border-r border-slate-200/80 p-4 flex-col justify-between shrink-0"
       >
         <div className="space-y-6">
-          <nav aria-label="Menu principal" className="flex flex-col gap-1">
+          <nav aria-label="Menu principal" className="flex flex-col gap-1.5">
             {menuItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={item.onClick}
                 aria-current={item.isActive ? 'page' : undefined}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs transition-colors text-left cursor-pointer min-h-[38px] ${
+                className={`w-full flex items-center justify-between px-3 py-3 rounded-lg text-sm transition-colors text-left cursor-pointer min-h-[38px] ${
                   item.isActive
-                    ? 'bg-slate-100/90 text-teal-900 font-semibold border-l-2 border-teal-700'
+                    ? 'bg-teal-50 text-teal-900 font-semibold border-l-2 border-teal-700'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium'
                 }`}
               >

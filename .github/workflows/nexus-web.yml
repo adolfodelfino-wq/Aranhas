@@ -1,7 +1,7 @@
 name: Nexus Clínico - versão web
 on:
   push:
-    branches: [main, feat/guia-tb-adultos]
+    branches: [main, 'feat/nexus-*']
   workflow_dispatch:
 permissions:
   contents: read

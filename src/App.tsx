@@ -570,6 +570,9 @@ export const App: React.FC = () => {
         {/* Content Area - Adjusted mobile paddings (px-2 py-3) for edge-to-edge layout without empty right margins */}
         <main className="flex-1 w-full max-w-full min-w-0 px-2 py-3 sm:px-6 sm:py-6 lg:px-8 lg:py-8 overflow-y-auto overflow-x-hidden bg-slate-50">
           <ErrorBoundary>
+            {publicWeb && <p className="text-sm text-slate-700 mb-4 mx-auto max-w-6xl bg-slate-100 px-3 py-2 rounded-lg">
+              Uso educacional · Use dados fictícios. Recarregar a página apaga o rascunho.
+            </p>}
             {currentView === 'dashboard' && (
               <DashboardView
                 patient={patient}
@@ -588,9 +591,6 @@ export const App: React.FC = () => {
               />
             )}
 
-            {publicWeb && <p className="text-sm text-slate-700 mb-4 mx-auto max-w-5xl bg-slate-100 px-3 py-2 rounded-lg">
-              Versão de consulta e ensino. Use dados fictícios. O rascunho desta sessão é descartado ao recarregar a página.
-            </p>}
             {currentView === 'bipolar' && (
               <React.Suspense fallback={<p role="status">Abrindo guia clínico…</p>}>
                 <BipolarGuide key={JSON.stringify([patient.id, patient.prontuario, patient.name, patient.age, patient.isDemo])}
