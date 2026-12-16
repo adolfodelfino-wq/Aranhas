@@ -57,7 +57,7 @@ export const NexusLogo: React.FC<NexusLogoProps> = ({
     <div className="flex flex-col min-w-0">
       <div className="flex items-center gap-1.5 sm:gap-2">
         <span
-          className={`font-sans font-semibold text-base sm:text-lg tracking-tight leading-none truncate ${
+          className={`font-sans font-semibold text-lg sm:text-xl tracking-tight leading-none truncate ${
             isLight ? 'text-slate-900' : 'text-white'
           }`}
         >
@@ -79,11 +79,11 @@ export const NexusLogo: React.FC<NexusLogoProps> = ({
         )}
       </div>
       <span
-        className={`hidden sm:inline font-sans text-[11px] font-normal truncate mt-0.5 ${
+        className={`hidden sm:inline font-sans text-xs font-normal truncate mt-0.5 ${
           isLight ? 'text-slate-500' : 'text-slate-300'
         }`}
       >
-        Suporte à Decisão Clínica e Registro Estruturado
+        Apoio à decisão clínica
       </span>
     </div>
   );

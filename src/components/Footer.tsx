@@ -7,7 +7,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenAboutWithTab }) => {
   return (
-    <footer className="min-h-[48px] sm:h-[50px] py-2 sm:py-0 bg-white border-t border-slate-200/80 px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5 font-sans text-xs shrink-0 z-20 w-full min-w-0">
+    <footer className="min-h-[48px]  py-2 sm:py-0 bg-white border-t border-slate-200/80 px-4 sm:px-8 flex flex-col lg:flex-row items-center justify-between gap-2.5 font-sans text-xs shrink-0 z-20 w-full min-w-0">
       {/* Lado Esquerdo: Links Institucionais com tipografia e cores uniformes */}
       <div className="flex items-center gap-4 sm:gap-6 text-slate-500">
         <button
@@ -36,10 +36,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAboutWithTab }) => {
       </div>
 
       {/* Lado Direito: Versão e Autoria */}
-      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-slate-400 text-xs">
-        <span>v2.4.0-estável</span>
+      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-slate-600 text-xs">
+        <span>Nexus Clínico</span>
         <span className="text-slate-300">·</span>
-        <span>Idealizado e desenvolvido por Adolfo Aranha (@adolfoaranha)</span>
+        <span>Idealizado e desenvolvido por Adolfo Aranha</span>
       </div>
     </footer>
   );

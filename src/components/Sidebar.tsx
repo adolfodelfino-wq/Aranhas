@@ -99,8 +99,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         aria-label="Navegação lateral"
         className="hidden md:flex w-52 lg:w-56 bg-white border-r border-slate-200/80 p-4 flex-col justify-between shrink-0"
       >
-        <div className="space-y-6">
-          <nav aria-label="Menu principal" className="flex flex-col gap-1.5">
+        <div className="space-y-6 sticky top-24">
+          <nav aria-label="Menu principal" className="flex flex-col gap-2">
             {menuItems.map((item) => (
               <button
                 key={item.id}
@@ -110,7 +110,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-3 rounded-lg text-sm transition-colors text-left cursor-pointer min-h-[38px] ${
                   item.isActive
                     ? 'bg-teal-50 text-teal-900 font-semibold border-l-2 border-teal-700'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium'
+                    : 'text-slate-600 hover:text-teal-900 hover:bg-teal-50 font-medium'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Rodapé discreto da barra lateral */}
         <div className="pt-4 border-t border-slate-100">
-          <p className="text-[11px] text-slate-400 leading-tight">
+          <p className="text-xs text-slate-600 leading-relaxed">
             Nexus Clínico · Suporte à Decisão na APS
           </p>
         </div>
