@@ -52,3 +52,53 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.55);
 }
+
+/* Início. As dimensões acompanham a área de trabalho ao lado do menu. */
+.nx-home { container-type:inline-size; }
+.nx-hero { position:relative; isolation:isolate; overflow:hidden; background:#d9efe9; border-radius:22px; }
+.nx-scene { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 42%; }
+.nx-copy { width:44%; min-height:32cqw; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:3cqw 1cqw 3cqw 4cqw; gap:1.12rem; }
+.nx-caption { display:flex; align-items:center; gap:.55rem; font-size:.79rem; font-weight:650; text-transform:uppercase; letter-spacing:.13em; color:#096457; }
+.nx-copy h1 { color:#123835; font:normal clamp(2.35rem,5.1cqw,3.65rem)/1.01 Georgia,serif; letter-spacing:-.045em; }
+.nx-copy h1 em { display:block; color:#12675d; }
+.nx-copy p { font-size:clamp(1rem,1.6cqw,1.125rem); line-height:1.42; color:#2f504f; max-width:36ch; }
+.nx-start,.nx-new { cursor:pointer; display:inline-flex; align-items:center; gap:.5rem; padding:.72rem 1.15rem; border-radius:11px; font-size:1rem; font-weight:600; }
+.nx-start { background:#096a60; color:white; }
+.nx-start:hover { background:#074f48; }
+.nx-new { color:#0f514a; background:white; }
+.nx-workspace { display:grid; grid-template-columns:1.65fr 1fr; gap:1.45rem; margin-top:1.55rem; }
+.nx-workspace section { display:flex; flex-direction:column; min-width:0; }
+.nx-workspace h2 { font-weight:600; font-size:1.3rem; color:#172f37; letter-spacing:-.025em; margin-bottom:.7rem; }
+.nx-tools { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap: .9rem; }
+.nx-tool,.nx-guide { cursor:pointer; text-align:left; background:white; border:1px solid #dce6e8; border-radius:16px; box-shadow:0 2px 4px #233e4810; transition:border-color .15s,box-shadow .15s; }
+.nx-tool { display:flex; flex-direction:column; gap:.8rem; align-items:flex-start; padding:1.2rem; justify-content:center; }
+.nx-guide { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+.nx-guide img { width:100%; flex:1; min-height:150px; height:0; object-fit:cover; object-position:center 44%; }
+.nx-workspace strong { display:block; font-weight:600; font-size:1.16rem; line-height:1.22; letter-spacing:-.018em; color:#1c343b; }
+.nx-description { display:block; color:#526573; font-size:.975rem; line-height:1.37; margin-top:.32rem; }
+.nx-tool:hover,.nx-guide:hover { border-color:#428f83; box-shadow:0 4px 12px #27554b15; }
+.nx-home :focus-visible { outline:3px solid #0f766e; outline-offset:3px; }
+@container (max-width: 880px) {
+  .nx-copy { gap:.8rem; padding:1.45rem 0 1.45rem 1.55rem; width:43%; }
+  .nx-copy h1 { font-size:clamp(2rem,5.1cqw,2.75rem); }
+  .nx-workspace { grid-template-columns:1.4fr 1fr; gap:1rem; }
+  .nx-tool { padding:.85rem; gap:.6rem; }
+  .nx-workspace strong {font-size:1.04rem}
+  .nx-scene {object-position:47% center}
+}
+@container (max-width: 700px) {
+  .nx-hero {display:flex; flex-direction:column; border-radius:16px;}
+  .nx-copy {width:100%; padding:1.35rem; gap:.9rem;}
+  .nx-copy h1 {font-size:clamp(2.25rem,9cqw,2.9rem)}
+  .nx-copy p {max-width:50ch}
+  .nx-scene {position:static; align-self:flex-end; width:165%; max-width:none; height:clamp(160px,54cqw,295px); object-position:right 40%; object-fit:cover;}
+  .nx-workspace { grid-template-columns:1fr; gap:1.25rem; margin-top:1rem; }
+  .nx-guide img { flex:auto; height:clamp(145px,43cqw,220px); }
+  .nx-tools {gap:.65rem}
+  .nx-tool {justify-content:flex-start;}
+  .nx-description {font-size:.92rem;}
+}
+@container (max-width: 370px) {
+  .nx-tools {grid-template-columns:1fr; grid-auto-rows:auto}
+  .nx-tool {flex-direction:row;align-items:center;gap:.9rem}
+}

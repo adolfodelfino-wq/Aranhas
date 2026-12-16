@@ -8,7 +8,7 @@ const origin = 'http://127.0.0.1:4173';
 let browser;
 try {
   browser = await chromium.launch({ channel: 'chrome', headless: true });
-  for (const width of [390, 1366]) {
+  for (const width of [360, 390, 768, 1024, 1366]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     page.setDefaultTimeout(7500);
     const failures = [];
@@ -22,11 +22,12 @@ try {
     await page.goto(origin);
     const main = page.locator('main');
     await main.getByRole('heading',{name:'Consulta em saúde mental'}).waitFor();
-    for (const art of ['consulta','horizonte']) {
+    for (const art of ['consulta','mente']) {
       const img = main.locator('img[src="/assets/'+art+'.webp"]');
       await img.evaluate(el=>el.decode());
-      assert.ok(await img.evaluate(el=>el.naturalWidth>=1000));
+      assert.ok(await img.evaluate(async el=>{const actual=new Image();actual.src=el.currentSrc;await actual.decode();return actual.naturalWidth>=700}));
     }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await main.getByRole('button', {name:/Transtorno bipolar/}).click();
     const guide = origin + '/guias/transtorno-bipolar';

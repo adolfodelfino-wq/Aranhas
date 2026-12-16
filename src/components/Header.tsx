@@ -204,7 +204,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="bg-white text-slate-800 border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs w-full shrink-0">
       {/* Top Main Navigation Bar */}
-      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6 min-w-0">
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6 min-w-0">
         {/* Brand & Subtitle with Adapted Logo */}
         <NexusLogo
           variant="full"
@@ -224,8 +224,8 @@ export const Header: React.FC<HeaderProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setIsSearchFocused(true)}
-              placeholder="Buscar escalas ou guia de transtorno bipolar"
-              className="w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-slate-800 placeholder-slate-400 pl-10 pr-16 py-2 rounded-lg border border-slate-200 focus:border-teal-700 text-xs font-sans transition-all outline-hidden"
+              placeholder="Buscar escalas ou guia clínico"
+              className="w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-slate-800 placeholder-slate-400 pl-10 pr-16 py-2 rounded-lg border border-slate-200 focus:border-teal-700 text-sm font-sans transition-all outline-hidden"
             />
             {searchQuery ? (
               <button
@@ -250,7 +250,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="text-[10px] text-slate-400">ESC fecha</span>
               </div>
 
-              {(!searchQuery.trim() || 'transtorno bipolar em adultos tab tb guia de bipolaridade'.includes(searchQuery.trim().toLowerCase())) && (
+              {(!searchQuery.trim() || 'transtorno bipolar em adultos tab tb guia clinico de bipolaridade'.includes(searchQuery.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) && (
                 <button type="button" className="block w-full text-left text-sm font-semibold p-3 text-teal-800 hover:bg-teal-50 cursor-pointer" onClick={()=>{
                   setSearchQuery('');
                   setIsSearchFocused(false);
