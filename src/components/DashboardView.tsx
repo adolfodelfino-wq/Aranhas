@@ -3,6 +3,7 @@ import { NavView, PatientSession, SoapState, ScaleResult } from '../types';
 import { CalculatorTabId } from '../utils/navigation';
 import {
   Plus,
+  BookOpen,
   ClipboardList,
   Calculator,
   FileText,
@@ -73,7 +74,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           Ferramentas rápidas
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {/* 1. Instrumentos */}
           <button
             type="button"
@@ -139,6 +140,28 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-transform group-hover:translate-x-0.5" />
           </button>
+          {/* Guia de referência para adultos */}
+          <button
+            type="button"
+            onClick={() => onNavigate('bipolar')}
+            className="p-4 bg-white border border-slate-200/80 hover:border-slate-300 rounded-lg text-left transition-all hover:bg-slate-50/50 cursor-pointer flex items-center justify-between group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-md bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-600 group-hover:text-teal-700">
+                <BookOpen className="w-4 h-4" strokeWidth={1.75} />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-slate-800 group-hover:text-slate-900">
+                  Transtorno bipolar
+                </h3>
+                <p className="text-xs text-slate-500 font-normal">
+                  Fases clínicas, doses, monitorização e alertas
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-transform group-hover:translate-x-0.5" />
+          </button>
+
         </div>
       </section>
 

@@ -46,6 +46,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       isActive: isWorkstationActive,
       onClick: () => onSelectView('soap'),
     },
+    {
+      id: 'bipolar' as const,
+      label: 'Transtorno bipolar',
+      icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />,
+      isActive: currentView === 'bipolar',
+      onClick: () => onSelectView('bipolar'),
+    },
   ];
 
   return (
@@ -53,7 +60,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* MOBILE HORIZONTAL NAVIGATION BAR (< md) */}
       <nav
         aria-label="Navegação móvel"
-        className="md:hidden w-full bg-white border-b border-slate-200/80 px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto shadow-xs sticky top-16 z-20 shrink-0"
+        className="md:hidden w-full bg-white border-b border-slate-200/80 px-2 py-1.5 grid grid-cols-2 sm:flex items-center gap-1.5 overflow-x-auto shadow-xs sticky top-16 z-20 shrink-0"
       >
         {menuItems.map((item) => (
           <button
