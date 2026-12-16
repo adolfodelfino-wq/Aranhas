@@ -182,6 +182,7 @@ try {
       await note.fill('Observação sintética '+key);
       assert.equal(await note.inputValue(),'Observação sintética '+key);
     }
+    await page.waitForFunction(()=>document.querySelector('#eem-generated-summary')?.value.match(/Observação sintética/g)?.length===13);
     const narrative=await main.locator('#eem-generated-summary').inputValue();
     assert.equal(narrative.match(/Observação sintética/g)?.length,13);
     await button('Inserir no Objetivo').first().click();

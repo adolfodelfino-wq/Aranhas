@@ -133,7 +133,7 @@ export const EemSoapWorkstationView: React.FC<EemSoapWorkstationViewProps> = ({
   const currentEemNarrative = generateEemSummary(eemState);
   const [editableEemNarrative, setEditableEemNarrative] = useState(currentEemNarrative);
 
-  useEffect(() => {
+  React.useLayoutEffect(() => {
     setEditableEemNarrative(currentEemNarrative);
   }, [currentEemNarrative]);
 
