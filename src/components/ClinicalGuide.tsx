@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { AlertTriangle, Clipboard, CircleCheck } from 'lucide-react';
-import { guides } from '../data/guides';
+import { medicines,indicationsFor,monitoring,response,contexts } from '../data/adultTreatment';
+import type {Guide} from '../data/adultTreatment';
+import { guides,normal } from '../data/guides';
 import { paths, therapyOptions, links } from '../data/clinicalPaths';
 import type {NavView} from '../types';
 
@@ -91,15 +93,19 @@ function Therapy({onPlan}:Pick<Props,'onPlan'>) {
 }
 export default function ClinicalGuide({kind,go,onPlan}:Props) {
   const meta=guides.find(g=>g.id===kind)!;
-  const [index,setIndex]=useState(0);
   const [editing,setEditing]=useState(false);
   const anxiety=kind==='anxiety';
-  const chapters=kind==='therapy'?[]:paths[kind];
-  const chapter=chapters[index];
   return <div className="nx-clinical mx-auto max-w-5xl space-y-4">
     <header className="nx-banner"><div><span>Guia clínico · Adultos</span><h1>{meta.title}</h1><p>{meta.note}</p></div><img alt="" src={'/assets/'+meta.image+'.webp'}/></header>
     {kind==='therapy'?<Therapy onPlan={onPlan}/>:<>
-      <details className="nx-alert"><summary><AlertTriangle size={18}/>Quando encaminhar com urgência</summary><p>{urgent} Na suspeita de mania, psicose ou depressão grave, solicite avaliação especializada urgente.</p><Sources ids={['safe','tb','apsD']}/></details>
+      <aside className="nx-alert border-red-500">
+        <details><summary><AlertTriangle size={19}/>Segurança e encaminhamento urgente</summary>
+          <p>Pergunte sobre intenção, plano, acesso a meios, tentativas recentes, autoagressão, uso de substâncias e apoio disponível. Não decida alta pelo escore de uma escala.</p>
+          <p>{urgent} Na suspeita de mania, psicose ou depressão grave, solicite avaliação especializada urgente.</p>
+          <p>Se houver condições para seguimento ambulatorial, pactue um plano de segurança com sinais pessoais de piora, estratégias de enfrentamento, pessoas de confiança, contatos da rede e redução de acesso a meios. Registre a data e o responsável pelo próximo contato.</p>
+          <Sources ids={['safe','tb',anxiety?'apsA':'apsD']}/></details>
+        <p className="text-sm">{anxiety?'Dor torácica nova, dispneia importante ou síncope exigem avaliação clínica imediata, mesmo com história de pânico.':'Risco iminente, catatonia ou incapacidade de manter hidratação exigem emergência e supervisão até a transferência.'}</p>
+      </aside>
       <div className="flex gap-2 flex-wrap">
         <button type="button" className="nx-action" onClick={()=>go('scales',{scaleId:anxiety?'gad-7':'phq-9'})}>Aplicar {anxiety?'GAD-7':'PHQ-9'}</button>
         <button type="button" className="nx-secondary" onClick={()=>go('therapy')}>Escolher psicoterapia</button>
@@ -107,13 +113,77 @@ export default function ClinicalGuide({kind,go,onPlan}:Props) {
         <button type="button" className="nx-secondary" aria-expanded={editing} onClick={()=>setEditing(!editing)}>Plano SOAP</button>
       </div>
       {editing && <Referral onPlan={onPlan}/>}
-      <div className="nx-decision">
-        <nav className="nx-chapters" aria-label="Decisões clínicas">{chapters.map((c,i)=><button type="button" key={c.title} aria-pressed={index===i} onClick={()=>setIndex(i)}>{c.title}</button>)}</nav>
-        <article className="nx-paper space-y-4"><h2>{chapter.title}</h2>
-          {chapter.rows.map(([title,body])=><section key={title}><h3>{title}</h3><p>{body}</p></section>)}
-          <Sources ids={chapter.refs}/></article>
-      </div>
+      <AdultGuide kind={kind} go={go}/>
     </>}
     <p className="text-sm text-slate-600">Revisão de 16/12/2026 · Individualize a decisão conforme a avaliação clínica, a preferência da pessoa e os protocolos locais.</p>
   </div>;
+}
+
+const tabs=['Conduta','Doses e titulação','Monitorização','Resposta insuficiente','Comorbidades','Fontes'] as const;
+type Tab=typeof tabs[number];
+function AdultGuide({kind,go}:{kind:Guide;go:Props['go']}) {
+  const [tab,setTab]=useState<Tab>('Conduta');
+  const [index,setIndex]=useState(0);
+  const [query,setQuery]=useState('');
+  const [indication,setIndication]=useState('');
+  const anxiety=kind==='anxiety';
+  function open(next:Tab,ind='',idx=0){
+    setIndex(idx);setQuery('');setTab(next);setIndication(ind);
+  }
+  const chapters=tab==='Monitorização'?monitoring[kind]:tab==='Resposta insuficiente'?response[kind]:paths[kind];
+  const chapter=chapters[index]??chapters[0];
+  const available=medicines.filter(drug=>indicationsFor(drug,kind).length);
+  const allIndications=[...new Set(available.flatMap(d=>indicationsFor(d,kind)))];
+  const drugs=available.filter(d=>normal([d.name,d.group,d.caution,...indicationsFor(d,kind)].join(' ')).includes(normal(query))
+    && indicationsFor(d,kind).some(key=>!indication||indication===key));
+  const rows=contexts[kind].filter(r=>normal(r.slice(0,4).join(' ')).includes(normal(query)));
+  const heads=['Situação','Priorizar','Cautela','Conduta prática'];
+  const allRefs=[...new Set(['br','safe','tb',...[...paths[kind],...monitoring[kind],...response[kind],...available].flatMap(c=>c.refs),...contexts[kind].flatMap(r=>r[4])])];
+  const filter=anxiety?(['','TAG','Pânico','Ansiedade social'][index]??''):'Depressão maior';
+  return <section className="nx-review space-y-4">
+    <nav aria-label="Seções do guia" className="nx-choices">{tabs.map(t=>
+      <button key={t} type="button" aria-pressed={tab===t} onClick={()=>{if(tab!==t)open(t)}}>{t}</button>)}</nav>
+    {(tab==='Doses e titulação'||tab==='Comorbidades')&&<div className="nx-find">
+      <input type="search" aria-label="Buscar nesta seção" placeholder={tab==='Comorbidades'?'Buscar situação ou medicamento':'Buscar medicamento ou classe'} value={query} onChange={e=>setQuery(e.target.value)}/>
+      {tab==='Doses e titulação'&&anxiety&&<select aria-label="Filtrar por indicação" value={indication} onChange={e=>setIndication(e.target.value)}>
+        <option value="">Todas as indicações</option>{allIndications.map(i=><option key={i}>{i}</option>)}</select>}
+      {(query||indication)&&<button type="button" className="nx-secondary" onClick={()=>open(tab)}>Limpar filtros</button>}
+    </div>}
+    {tab==='Doses e titulação'?<>
+      <p className="nx-caution">Doses orais para adultos segundo bulas dos EUA. Confira indicação, apresentação e bula brasileira. Os intervalos mínimos não são uma meta de aumento. Ajuste pela resposta, tolerância, idade, função renal e hepática. Os esquemas não orientam trocas ou combinações.</p>
+      <p>{anxiety?'O NICE também cita sertralina para TAG e escitalopram para ansiedade social. Essas duas indicações não constam nas respectivas bulas dos EUA e não entram no filtro.':'Um ISRS costuma ser a primeira opção farmacológica. Considere resposta anterior, preferências, efeitos adversos e risco de intoxicação.'} ISRS são inibidores seletivos da recaptação de serotonina. IRSN atuam na recaptação de serotonina e noradrenalina.</p>
+      {!drugs.length&&<p role="status">Nenhum medicamento para esses filtros.</p>}
+      {drugs.map(d=><details className="nx-monograph" key={d.name+indication+String(drugs.length===1)} open={drugs.length===1}>
+        <summary>{d.name} <small>{d.group} · {indicationsFor(d,kind).filter(i=>!indication||indication===i).join(', ')}</small></summary>
+        <div className="space-y-3">{indicationsFor(d,kind).filter(i=>!indication||indication===i).map(i=>{
+          const [start,dose]=d.schedules[i]!;
+          return <section key={i} className="nx-regimen"><h3>{i}</h3><strong>{start}</strong><p>{dose}</p></section>
+        })}
+        <p className="nx-caution">{d.caution}</p><Sources ids={[...d.refs,'br']}/></div>
+      </details>)}
+      <Sources ids={anxiety?['ngA','social','br']:['ngD','apsD','br']}/>
+    </>:tab==='Comorbidades'?<>
+      <p>Use a situação associada para rever a escolha do tratamento e o prazo de retorno. Considere as demais condições e medicações em uso.</p>
+      {rows.length?<div className="nx-matrix"><table><thead><tr>{heads.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
+        <tbody>{rows.map(([title,priority,caution,action,refs])=><tr key={title}>
+        <th scope="row">{title}</th><td data-head={heads[1]}>{priority}</td><td data-head={heads[2]}>{caution}</td>
+        <td data-head={heads[3]}>{action}<details><summary>Fontes</summary><Sources ids={refs}/></details></td>
+        </tr>)}</tbody></table></div>:<p role="status">Nenhuma situação encontrada. Tente outro termo.</p>}
+    </>:tab==='Fontes'?<article className="nx-paper space-y-4">
+      <h2>Referências e critérios de uso</h2>
+      <p>O manejo na APS segue as linhas de cuidado do Ministério da Saúde. O NICE orienta a escolha de intervenções, os prazos de revisão e a retirada gradual. As recomendações internacionais podem diferir dos protocolos do SUS.</p>
+      <p>As doses provêm do DailyMed. As bulas brasileiras não foram verificadas individualmente. Confira o produto no Bulário Eletrônico antes da prescrição. A seleção é uma síntese para adultos e não abrange todas as opções e contraindicações.</p>
+      <Sources ids={allRefs}/>
+    </article>:<div className="nx-decision">
+        <nav className="nx-chapters" aria-label="Decisões clínicas">{chapters.map((c,i)=><button type="button" key={c.title} aria-pressed={index===i} onClick={()=>setIndex(i)}>{c.title}</button>)}</nav>
+        <article className="nx-paper space-y-4"><h2>{chapter.title}</h2>
+          {chapter.rows.map(([title,body])=><section key={title}><h3>{title}</h3><p>{body}</p></section>)}
+          <div className="flex gap-2 flex-wrap">
+            {tab==='Conduta'&&(!anxiety||index<4)&&<button type="button" className="nx-secondary" onClick={()=>open('Doses e titulação',filter)}>Consultar doses{anxiety&&filter?' · '+filter:''}</button>}
+            {tab==='Conduta'&&!anxiety&&index===5&&<button type="button" className="nx-secondary" onClick={()=>go('scales',{scaleId:'epds'})}>Aplicar EPDS</button>}
+            {tab!=='Monitorização'&&<button type="button" className="nx-secondary" onClick={()=>open('Monitorização','',1)}>Ver prazos de retorno</button>}
+            {tab==='Monitorização'&&<button type="button" className="nx-secondary" onClick={()=>open('Resposta insuficiente')}>Rever resposta</button>}
+          </div><Sources ids={chapter.refs}/></article>
+      </div>}
+  </section>;
 }

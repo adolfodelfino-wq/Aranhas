@@ -120,7 +120,30 @@ try {
     for(const title of ['Ansiedade','Depressão']){
       await page.locator('.nx-guide-tabs').getByText(title,{exact:true}).click();
       await main.getByRole('heading',{name:title,exact:true}).waitFor();
+      assert.equal(await main.locator('.nx-chapters button').count(),6);
       for(const option of await main.locator('.nx-chapters button').all()) await option.click();
+      const anx=title==='Ansiedade';
+      if(anx){
+        await button('Pânico e agorafobia').click();
+        await button('Consultar doses · Pânico').click();
+        assert.equal(await main.getByLabel('Filtrar por indicação').inputValue(),'Pânico');
+        assert.equal(await main.locator('.nx-monograph').count(),3);
+      }else{
+        await button('Doses e titulação').click();
+        assert.equal(await main.locator('.nx-monograph').count(),6);
+      }
+      await main.getByRole('searchbox').fill('sertralina');
+      assert.equal(await main.locator('.nx-monograph[open] strong').textContent(),anx?'25 mg/dia':'50 mg/dia');
+      await button('Monitorização').click();
+      await button('Retirada gradual').click();
+      await button('Rever resposta').click();
+      assert.equal(await main.locator('.nx-chapters button').count(),3);
+      await button('Comorbidades').click();
+      assert.equal(await main.locator('.nx-matrix tbody tr').count(),10);
+      await main.getByRole('searchbox').fill('gestacao e amamentacao');
+      assert.equal(await main.locator('.nx-matrix tbody tr').count(),1);
+      await button('Fontes').click();
+      await main.getByRole('heading',{name:'Referências e critérios de uso'}).waitFor();
       assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     }
     await button('Escolher psicoterapia').click();

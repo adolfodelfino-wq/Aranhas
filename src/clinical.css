@@ -131,3 +131,25 @@
 [data-theme=dark] :is(.text-yellow-500,.text-yellow-600,.text-yellow-700,.text-yellow-800){color:var(--color-yellow-900)}
 [data-theme=dark] :is(.text-cyan-500,.text-cyan-600,.text-cyan-700,.text-cyan-800){color:var(--color-cyan-900)}
 @media(prefers-reduced-motion:reduce){.nx-mode,.nx-clinical button{transition:none}}
+
+.nx-review .nx-choices{gap:.36rem}
+.nx-review .nx-choices button{padding:.65rem .75rem}
+.nx-review .nx-choices [aria-pressed=true]{color:white;background:var(--nx-accent);border-color:var(--nx-accent)}
+.nx-monograph{border-radius:14px;border:1px solid var(--nx-line);background:var(--surface);box-shadow:var(--nx-shadow);overflow:hidden}
+.nx-monograph summary{padding:1rem 1.25rem;font-size:1.1rem;cursor:pointer;font-weight:650;color:var(--nx-deep)}
+.nx-monograph summary small{display:block;color:var(--ink);font-weight:400;font-size:.93rem;margin:.18rem 0 0 1.12rem}
+.nx-monograph[open] summary{background:var(--nx-tint)}
+.nx-monograph>div{padding:1rem 1.25rem}
+.nx-regimen h3{color:var(--nx-deep);font-weight:600}
+.nx-regimen strong{display:block;font-size:1.08rem;line-height:1.35;margin-bottom:.28rem}
+.nx-regimen+.nx-regimen{padding-top:.75rem;border-top:1px solid var(--nx-line)}
+.nx-find{display:flex;gap:.6rem;flex-wrap:wrap}
+.nx-find :is(input,select){background:var(--surface);border:1px solid var(--nx-line);padding:.7rem 1rem;border-radius:12px;font-size:1rem;max-width:100%;min-width:0}
+.nx-find input{flex:1 1 16rem}
+.nx-review .nx-sources a{overflow-wrap:anywhere}
+@media(max-width:660px){
+ .nx-review .nx-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .nx-review .nx-choices button{font-size:.9rem;padding:.55rem .3rem}
+ .nx-review .nx-chapters button{font-size:.93rem}
+ .nx-find select{flex:1 1 10rem}
+}
