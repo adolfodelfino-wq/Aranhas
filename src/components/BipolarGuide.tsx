@@ -1,3 +1,4 @@
+import {comorbidityRows} from '../data/comorbidityRows';
 import React, { useState } from 'react';
 import { AlertTriangle, BookOpen, Download, Search, ClipboardPlus, X } from 'lucide-react';
 import { alerts, comorbidities, drugs, monitor, phases, sources } from '../data/bipolarGuide';
@@ -86,16 +87,14 @@ export default function BipolarGuide({ onPlan }: Props) {
     }
   };
   return <div className="max-w-5xl mx-auto space-y-4 text-slate-800">
-    <header className="flex flex-wrap gap-3 items-center justify-between">
-      <div className="flex items-center gap-4"><img alt="" src="/assets/horizonte.webp" width="128" height="88"
-        className="block w-16 h-16 sm:w-32 sm:h-20 rounded-xl object-cover"/><div><p className="text-sm font-semibold text-teal-800">Guia clínico · Adultos</p>
-        <h1 className="text-[1.6rem] sm:text-3xl tracking-tight font-semibold text-teal-950">Transtorno bipolar</h1></div></div>
-      <div className="flex gap-2 flex-wrap">
-        <a className={secondary} download href="/Fluxograma-TB-adultos.png"><Download size={17}/> Fluxograma</a>
+    <header className="nx-banner"><div><span>Guia clínico · Adultos</span><h1>Transtorno bipolar</h1><p>Fases clínicas, doses e acompanhamento</p></div><img src="/assets/mente.webp" alt=""/></header>
+    <div className="flex gap-2 flex-wrap">
+        <a className={secondary} download="Fluxograma-TB-adultos.pdf" href="/Fluxograma-TB-adultos.pdf"><Download size={17}/> Baixar PDF</a>
+        <a className={secondary} target="_blank" rel="noopener noreferrer" href="/Fluxograma-TB-adultos.pdf">Abrir fluxograma</a>
+        <a className={secondary} download="Fluxograma-TB-adultos.png" href="/Fluxograma-TB-adultos.png">Baixar PNG</a>
         <button type="button" className={primary} aria-expanded={editing} onClick={() => setEditing(!editing)}>
           <ClipboardPlus size={17}/> Plano SOAP</button>
       </div>
-    </header>
     <div className="border border-red-500 bg-red-50 rounded-xl text-red-900 p-4">
       <button type="button" aria-expanded={risk} onClick={() => setRisk(!risk)}
         className="flex w-full items-center gap-2 font-semibold text-left cursor-pointer">
@@ -153,11 +152,11 @@ export default function BipolarGuide({ onPlan }: Props) {
       <label className={card+' px-3 py-2.5 flex items-center gap-2 focus-within:ring-2 focus-within:ring-teal-700'}>
         <Search size={19}/><input aria-label="Buscar nesta seção" placeholder={tab==='Doses e titulação'?'Buscar medicamento':'Buscar nesta seção'}
           className="outline-none w-full min-w-0" type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
-      {!matches.length && <p role="status">Nenhum resultado. Tente outro termo.</p>}
+      {tab==='Comorbidades' ? <ComorbidityTable query={query}/> : <>{!matches.length && <p role="status">Nenhum resultado. Tente outro termo.</p>}
       {matches.map(item=><details key={tab+item.title} open={matches.length===1} className={card}>
         <summary className="p-4 font-semibold cursor-pointer">{item.title}<span className="block text-sm font-normal text-slate-600 mt-1">{item.subtitle}</span></summary>
         <div className="p-4 space-y-4 border-t border-slate-200"><Notes item={item}/></div>
-      </details>)}
+      </details>)}</>}
     </>}
     <p className="text-sm text-slate-600">Uso profissional · Revisão de 16/12/2026. Confirme a bula brasileira e o protocolo local. O guia não substitui o julgamento clínico.</p>
     <dialog ref={dialog} aria-labelledby="drug-heading" className="m-auto w-[94vw] max-w-2xl max-h-[85dvh] rounded-xl bg-white text-slate-800 backdrop:bg-slate-900/60">
@@ -169,4 +168,20 @@ export default function BipolarGuide({ onPlan }: Props) {
         {sheet && <Notes item={sheet}/>}</div>
     </dialog>
   </div>;
+}
+
+function ComorbidityTable({query}:{query:string}) {
+  const rows=comorbidityRows.filter(row=>norm(row.join(' ')).includes(norm(query)) ||
+    (row[4]!==null && filterSheets([comorbidities[row[4]]],query).length));
+  const heads=['Comorbidade','Preferir','Evitar / cautela','Dose e conduta prática'];
+  if(!rows.length) return <p role="status">Nenhum resultado. Tente outro termo.</p>;
+  return <>
+    <p>Escolha o tratamento do TB conforme a fase atual. As doses abaixo se referem ao quadro de humor. Abra os detalhes de cada linha para conferir as fontes.</p>
+    <div className="nx-matrix"><table><thead><tr>{heads.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
+      <tbody>{rows.map(([name,first,caution,practice,i])=><tr key={name}>
+        <th scope="row">{name}</th><td data-head={heads[1]}>{first}</td><td data-head={heads[2]}>{caution}</td>
+        <td data-head={heads[3]}>{practice}<details><summary>Detalhes e fontes</summary>
+          {i===null?<References ids={['can','c18','q','li','lam']}/>:<Notes item={comorbidities[i]}/>}</details></td>
+      </tr>)}</tbody></table></div>
+  </>;
 }

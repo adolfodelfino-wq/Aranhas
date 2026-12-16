@@ -59,8 +59,7 @@ export const EvolutionChartsView: React.FC<EvolutionChartsViewProps> = ({
   const patientHistoryForScale = Array.isArray(scaleHistory)
     ? scaleHistory.filter(
         (h) =>
-          h?.scaleId === selectedScale ||
-          (selectedScale === 'phq-9' && (h?.scaleId || '').includes('phq'))
+          h?.scaleId === selectedScale
       )
     : [];
 
@@ -228,7 +227,7 @@ ${variation.formattedSummary}
                 <Activity className="w-5 h-5 text-teal-700" />
               </span>
               <h2 className="text-base sm:text-lg font-semibold text-slate-900">
-                Evolução Clínica Longitudinal & Gráficos Psicométricos
+                Evolução longitudinal
               </h2>
             </div>
             <p className="text-xs text-slate-500">
@@ -270,7 +269,7 @@ ${variation.formattedSummary}
                 setSelectedScale(e.target.value);
                 setShowSyntheticDemo(false);
               }}
-              className="text-xs font-sans font-medium bg-white border border-slate-200 rounded-md px-3 py-1.5 text-slate-800 focus:outline-none focus:border-teal-700 shadow-2xs"
+              className="min-w-0 max-w-full text-sm font-medium bg-white border border-slate-200 rounded-md px-3 py-2 text-slate-800"
             >
               {Object.values(RADAR_PROFILES)
                 .filter((p) => ['phq-9', 'gad-7', 'audit', 'epds', 'meem', 'asrs-18', 'snap-iv'].includes(p.scaleId))

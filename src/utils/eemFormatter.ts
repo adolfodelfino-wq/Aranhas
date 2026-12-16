@@ -56,7 +56,12 @@ export const generateEemSummary = (eem: EemState): string => {
   const pForma = getLabels('pensamentoForma', eem.pensamentoForma);
   const pConteudo = getLabels('pensamentoConteudo', eem.pensamentoConteudo);
   const pensParts = [...pCurso, ...pForma, ...pConteudo];
-  const pensamentoOutros = eem.pensamentoOutros?.trim();
+  const pensamentoOutros = [
+    eem.pensamentoCursoOutros?.trim() && 'Curso: ' + eem.pensamentoCursoOutros.trim(),
+    eem.pensamentoFormaOutros?.trim() && 'Forma: ' + eem.pensamentoFormaOutros.trim(),
+    eem.pensamentoConteudoOutros?.trim() && 'Conteúdo: ' + eem.pensamentoConteudoOutros.trim(),
+    eem.pensamentoOutros?.trim(),
+  ].filter(Boolean).join('. ');
   if (pensParts.length > 0 || pensamentoOutros) {
     const descriptors = pensParts.join(', ').toLowerCase();
     parts.push(`Pensamento: ${[descriptors, pensamentoOutros].filter(Boolean).join('; ')}`);

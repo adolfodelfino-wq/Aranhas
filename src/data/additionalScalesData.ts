@@ -738,9 +738,9 @@ export const MDQ_SCALE: ScaleDefinition = {
   description: 'Instrumento de 13 itens de sintomas + 2 itens de simultaneidade e prejuízo funcional, para rastreamento de espectro bipolar.',
   shortInstruction: 'Avalie se você já viveu períodos de humor elevado, hiperatividade ou aceleração.',
   instructions: 'Responda se você já vivenciou as situações descritas em algum momento da sua vida.',
-  referenceCitation: 'Hirschfeld RM et al. Development and validation of a screening instrument for bipolar spectrum disorder: The Mood Disorder Questionnaire. Am J Psychiatry. 2000; 157(11):1873-5. Validação brasileira: Mansur CG et al. 2005.',
+  referenceCitation: 'Hirschfeld RM et al. Development and validation of a screening instrument for bipolar spectrum disorder: The Mood Disorder Questionnaire. Am J Psychiatry. 2000; 157(11):1873-5. Algoritmo original de rastreio. https://www.healthcare.uiowa.edu/familymedicine/fpinfo/Docs/mdq.pdf',
   validationInfo: 'Critério positivo: ≥ 7 itens positivos na Parte 1 + ocorrência simultânea (Parte 2) + prejuízo moderado/grave (Parte 3).',
-  cutoffInfo: '≥ 7 sintomas concomitantes com prejuízo funcional indicam suspeita de espectro bipolar',
+  cutoffInfo: 'Pelo menos 7 dos 13 sintomas, vários no mesmo período e prejuízo moderado ou grave.',
   estimatedMinutes: 3,
   questions: [
     { id: 'q1', text: '1. Você se sentiu tão bem ou hiperativo(a) que outras pessoas acharam que você não estava normal?', options: [{ label: 'Não', value: 0 }, { label: 'Sim', value: 1 }] },
@@ -756,6 +756,8 @@ export const MDQ_SCALE: ScaleDefinition = {
     { id: 'q11', text: '11. Você esteve muito mais interessado(a) em sexo do que de costume?', options: [{ label: 'Não', value: 0 }, { label: 'Sim', value: 1 }] },
     { id: 'q12', text: '12. Você fez coisas arriscadas, imprudentes ou com gastos excessivos de dinheiro?', options: [{ label: 'Não', value: 0 }, { label: 'Sim', value: 1 }] },
     { id: 'q13', text: '13. Gastar dinheiro causou problemas para você ou para sua família?', options: [{ label: 'Não', value: 0 }, { label: 'Sim', value: 1 }] },
+    {id:'samePeriod', text:'Vários desses sintomas aconteceram no mesmo período?', options:[{label:'Não',value:0},{label:'Sim',value:1}]},
+    {id:'impact', text:'Quanto essas mudanças prejudicaram sua vida em casa, no trabalho ou nos relacionamentos?',options:[{label:'Nenhum prejuízo',value:0},{label:'Leve',value:1},{label:'Moderado',value:2},{label:'Grave',value:3}]},
   ],
   calculateResult: (answers): ScaleResult => {
     const validation = validateScaleAnswers(MDQ_SCALE, answers);
@@ -765,26 +767,24 @@ export const MDQ_SCALE: ScaleDefinition = {
     let totalScore = 0;
     const answersArray = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13'].map((k) => Number(answers[k]));
     answersArray.forEach((v) => { totalScore += v; });
-    const isPositive = totalScore >= 7;
+    const isPositive = totalScore >= 7 && answers.samePeriod === 1 && answers.impact >= 2;
+    answersArray.push(answers.samePeriod, answers.impact);
 
     return {
       scaleId: 'mdq',
       scaleTitle: 'MDQ',
       totalScore,
       maxScore: 13,
-      classification: isPositive ? 'MDQ Positivo (Suspeita de Transtorno do Espectro Bipolar)' : 'MDQ Negativo (Baixa probabilidade de hipomania)',
-      severityLevel: isPositive ? 'high' : 'low',
-      interpretation: `Escore de ${totalScore}/13 itens afirmativos no MDQ. ${isPositive ? 'Rastreamento positivo para sintomas hipomaníacos. ATENÇÃO: Contraindica início de antidepressivo em monoterapia antes de avaliação psiquiátrica cuidadosa.' : 'Rastreio negativo.'}`,
-      recommendations: [
-        isPositive ? 'Cuidado ao prescrever antidepressivos isolados pelo risco de viragem maníaca' : 'Seguimento clínico habitual',
-        'Anamnese psiquiátrica detalhada longitudinal com histórico familiar',
-      ],
-      soapText: `MDQ: ${totalScore}/13 itens afirmativos (${isPositive ? 'Positivo ≥ 7' : 'Negativo'}) | Itens: [${answersArray.join(', ')}]`,
+      classification: isPositive ? 'Rastreio positivo para bipolaridade' : 'Critério de rastreio não preenchido',
+      severityLevel: isPositive ? 'moderate' : 'low',
+      interpretation: 'Apenas os 13 sintomas entram na soma. Confirmar duração, simultaneidade, prejuízo funcional e episódios prévios. O resultado isolado não confirma nem afasta o diagnóstico.',
+      recommendations: ['Revisar a história longitudinal, uso de substâncias e história familiar.'],
+      soapText: `MDQ · ${totalScore}/13 · sintomas simultâneos ${answers.samePeriod ? 'sim' : 'não'} · prejuízo ${['ausente','leve','moderado','grave'][answers.impact]} · rastreio ${isPositive?'positivo':'negativo'}.`,
       answersArray,
       isComplete: true,
       completionStatus: 'complete',
-      answeredCount: 13,
-      totalRequired: 13,
+      answeredCount: 15,
+      totalRequired: 15,
     };
   },
   clinicalConductSteps: [

@@ -195,23 +195,11 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
   };
 
   return (
-    <div className="w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6 py-1 font-sans">
+    <div className="nx-clinic w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6 py-1 font-sans">
       {/* Header Banner */}
       <div className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs space-y-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
-              Calculadoras Clínicas
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
-            Calculadoras Médicas
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
-            Suporte para troca segura de psicofármacos, desmame gradual, equivalência antipsicótica, monitoramento de função renal e estratificação de risco cardiovascular na APS.
-          </p>
-        </div>
-
+        <div className="nx-mast nx-calculator"><div><span>Apoio à decisão</span><h1>Calculadoras clínicas</h1>
+          <p>Psicofármacos, função renal e risco cardiovascular</p></div></div>
         {/* Tabs Navigation */}
         <nav aria-label="Abas de calculadoras médicas" className="flex border-b border-slate-200 pt-1 gap-2 text-xs font-medium overflow-x-auto no-scrollbar">
           <button

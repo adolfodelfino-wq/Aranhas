@@ -1,6 +1,9 @@
 export type NavView =
   | 'dashboard'
   | 'bipolar'
+  | 'anxiety'
+  | 'depression'
+  | 'therapy'
   | 'scales'
   | 'eem'
   | 'soap'
@@ -125,6 +128,9 @@ export interface EemState {
   pensamentoForma: string[];
   pensamentoConteudo: string[];
   pensamentoOutros: string;
+  pensamentoCursoOutros?: string;
+  pensamentoFormaOutros?: string;
+  pensamentoConteudoOutros?: string;
   sensopercepcao: string[];
   sensopercepcaoOutros: string;
   orientacao: string[];

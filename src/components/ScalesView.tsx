@@ -1,3 +1,4 @@
+import { scaleNote, canSelfFill } from '../utils/scaleNote';
 import React, { useState, useEffect } from 'react';
 import { ALL_SCALES, TCR_SCALES, hasTcrConductSuggestions } from '../data/scalesData';
 import { ScaleDefinition, ScaleResult } from '../types';
@@ -43,6 +44,7 @@ export const cleanOptionLabel = (label: string): string => {
 };
 
 interface ScalesViewProps {
+  openCharts?:boolean;
   onImportToSoap: (text: string, title: string) => void;
   onSaveScaleResult?: (result: ScaleResult) => void;
   onOpenEducationSuggestions?: () => void;
@@ -57,7 +59,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   onImportToSoap,
   onSaveScaleResult,
   onOpenEducationSuggestions,
-  patientName = 'Maria da Silva',
+  openCharts=false,
+  patientName = 'Paciente',
   scaleHistory = [],
   initialScaleId = 'phq-9',
   onSelectScaleId,
@@ -65,6 +68,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 }) => {
   const [selectedScaleId, setSelectedScaleId] = useState<string>(initialScaleId);
   const [activeTab, setActiveTab] = useState<'calculator' | 'charts' | 'next_steps' | 'evidence' | 'creator'>('calculator');
+  useEffect(()=>setActiveTab(openCharts?'charts':'calculator'),[openCharts]);
   const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [copied, setCopied] = useState<boolean>(false);
@@ -109,13 +113,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
       soapText: res.soapText || `${scale.acronym}: ${res.totalScore}/${res.maxScore} pts (${res.classification}) [Autoaplicação no computador ou tablet]`,
     };
 
-    if (onSaveScaleResult) {
-      onSaveScaleResult(enrichedResult);
-    }
 
-    const answersArr = enrichedResult.answersArray || scale.questions.map((q) => (rawAnswers ? rawAnswers[q.id] : 0) ?? 0);
-    const soapEntry = `[Autoaplicação pelo Paciente no computador ou tablet - ${scale.acronym}] ${scale.title}: ${res.totalScore}/${res.maxScore} pts (${res.classification}) | Itens: [${answersArr.join(', ')}] | Registro eletrônico às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-    onImportToSoap(soapEntry, `Autoaplicação: ${scale.acronym}`);
+
+    enrichedResult.soapText = scaleNote(enrichedResult, scale.acronym);
+    onSaveScaleResult?.(enrichedResult);
+    onImportToSoap(enrichedResult.soapText, scale.acronym);
+    setImported(true);
 
     setPatientAutoAppliedNotification({
       scaleAcronym: scale.acronym,
@@ -141,6 +144,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
     setCurrentStepIndex(0);
     setImported(false);
     setCopied(false);
+    setPatientAutoAppliedNotification(null);
   }, [selectedScaleId, patientName]);
 
   // Compute result in real time
@@ -160,6 +164,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
     return {
       ...computed,
+      isSelfAdministered: !!patientAutoAppliedNotification,
       scaleId: scale.id,
       scaleTitle: scale.title,
       answersSummary,
@@ -167,11 +172,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
       soapText,
       date: new Date().toLocaleDateString('pt-BR'),
     };
-  }, [scale, answers]);
+  }, [scale, answers, patientAutoAppliedNotification]);
 
   const handleSelectOption = (questionId: string, value: number) => {
     const updated = { ...answers, [questionId]: value };
     setAnswers(updated);
+    setPatientAutoAppliedNotification(null);
     setImported(false);
 
     if (currentStepIndex < scale.questions.length - 1) {
@@ -196,29 +202,28 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   };
 
   const handleReset = () => {
+    setPatientAutoAppliedNotification(null);
     setAnswers({});
     setCurrentStepIndex(0);
     setImported(false);
   };
 
   const handleCopyResult = () => {
-    navigator.clipboard.writeText(computedResult.soapText);
+    navigator.clipboard.writeText(scaleNote(computedResult,scale.acronym));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleExportToSoap = () => {
-    onImportToSoap(computedResult.soapText, computedResult.scaleTitle);
+    onImportToSoap(scaleNote(computedResult,scale.acronym), scale.acronym);
     setImported(true);
-    if (onSaveScaleResult) {
-      onSaveScaleResult(computedResult);
-    }
-    setTimeout(() => setImported(false), 3000);
+
+
   };
 
   // Check for critical items (e.g., PHQ-9 Q9 suicidal ideation)
-  const hasCriticalItem =
-    scale.id === 'phq-9' && answers['q9'] !== undefined && answers['q9'] > 0;
+  const safetyItem = ({'phq-9':9,'epds':10,'srq-20':17} as Record<string,number>)[scale.id];
+  const hasCriticalItem = !!(safetyItem && answers['q'+safetyItem] > 0) || !!computedResult.hasCriticalAlert;
 
   // Severity color mapping
   const getSeverityBadgeClass = (severity: string) => {
@@ -235,33 +240,32 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   };
 
   return (
-    <div className="w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6 py-1 font-sans">
-      {/* Top Scale Selector & Header Editorial */}
+    <div className="nx-clinic w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6 py-1 font-sans">
+      <div className="nx-mast"><div><span>Instrumentos clínicos</span><h2>Escalas e questionários</h2>
+        <p>{ALL_SCALES.length} instrumentos disponíveis. Selecione um para iniciar.</p></div></div>
       <div className="bg-white border border-slate-200/80 rounded-xl p-5 sm:p-6 shadow-xs space-y-4">
         {/* Selector Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div className="flex items-center gap-2">
-            <label className="text-xs font-semibold text-slate-600">
-              Instrumento Clínico:
-            </label>
+          <div className="flex-1 min-w-0 w-full sm:basis-72">
+            <label htmlFor="scale-choice" className="sr-only">Instrumento clínico</label>
             <select
-              value={selectedScaleId}
+              id="scale-choice" value={scale.id}
               onChange={(e) => {
                 const newId = e.target.value;
                 setSelectedScaleId(newId);
                 if (onSelectScaleId) onSelectScaleId(newId);
               }}
-              className="bg-slate-50/80 border border-slate-200 rounded-md px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-hidden focus:border-teal-700 cursor-pointer"
+              className="w-full min-w-0 bg-slate-50/80 border border-slate-200 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 focus:outline-hidden focus:border-teal-700 cursor-pointer"
             >
-              {TCR_SCALES.map((s) => (
+              {ALL_SCALES.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.acronym} - {s.title} ({s.questions.length} itens)
+                  {s.title} ({s.questions.length} itens)
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
+          {canSelfFill(scale.id) ? <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setShowWhatsappModal(true)}
@@ -278,9 +282,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               title="Abrir escala para o paciente responder neste computador ou tablet"
             >
               <Smartphone className="w-3.5 h-3.5 text-slate-500" />
-              <span>Autoaplicação (PC ou Tablet)</span>
+              <span>Autoaplicação</span>
             </button>
-          </div>
+          </div> : <span className="text-sm text-teal-800">Aplicação orientada pelo profissional</span>}
         </div>
 
         {/* Scale Title & Editorial Header */}
@@ -335,14 +339,14 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-sm text-emerald-900">
-                    Autoaplicação no computador ou tablet registrada com sucesso.
+                    Resultado incluído no Objetivo
                   </span>
                   <span className="text-xs bg-emerald-100 text-emerald-800 font-mono px-2 py-0.5 rounded">
                     {patientAutoAppliedNotification.timestamp}
                   </span>
                 </div>
                 <p className="text-xs text-emerald-800 leading-relaxed">
-                  O paciente preencheu a escala no dispositivo ({patientAutoAppliedNotification.scaleAcronym}: {patientAutoAppliedNotification.score}/{patientAutoAppliedNotification.maxScore} pts · {patientAutoAppliedNotification.classification}). As respostas foram carregadas automaticamente na tela e o registro foi incorporado ao prontuário SOAP da consulta.
+                  {patientAutoAppliedNotification.scaleAcronym} · {patientAutoAppliedNotification.score}/{patientAutoAppliedNotification.maxScore} · {patientAutoAppliedNotification.classification}
                 </p>
               </div>
             </div>
@@ -415,14 +419,21 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
             }`}
           >
             <Info className="w-4 h-4" />
-            <span>Autores & Referências</span>
+            <span>Autores e referências</span>
           </button>
         </div>
       </div>
 
       {/* TAB: CHARTS & LONGITUDINAL EVOLUTION */}
-      {activeTab === 'charts' && (
-        <EvolutionChartsView
+      {activeTab === 'charts' && !['phq-9','gad-7','audit','epds','meem','asrs-18','snap-iv'].includes(scale.id) && (
+        <section className="nx-paper space-y-3">
+          <h2>Resultados de {scale.acronym}</h2>
+          {!scaleHistory.some(r=>r.scaleId===scale.id) && <p>Ainda não há resultados para este instrumento nesta sessão.</p>}
+          {scaleHistory.filter(r=>r.scaleId===scale.id).map((r,i)=><p key={r.id||i}>{r.date} · {scaleNote(r,scale.acronym)}</p>)}
+        </section>
+      )}
+      {activeTab === 'charts' && ['phq-9','gad-7','audit','epds','meem','asrs-18','snap-iv'].includes(scale.id) && (
+        <EvolutionChartsView key={scale.id}
           patient={{ name: patientName, age: 0, prontuario: '', date: '' }}
           scaleHistory={scaleHistory}
           activeScaleId={scale.id}
@@ -728,10 +739,10 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 <div className="bg-red-50 border border-red-300 text-red-950 p-3.5 rounded-lg space-y-1 text-xs">
                   <div className="font-semibold text-red-900 flex items-center gap-1.5 text-xs">
                     <ShieldAlert className="w-4 h-4 text-red-600 shrink-0" />
-                    <span>Alerta Crítico: Item 9 Positivo</span>
+                    <span>{safetyItem ? 'Item ' + safetyItem + ' positivo' : 'Avaliação de segurança'}</span>
                   </div>
                   <p className="text-red-900/90 leading-relaxed text-xs">
-                    O paciente pontuou positivamente para pensamentos de autoextermínio. Realize anamnese ativa de segurança e risco imediato.
+                    Avalie diretamente pensamentos de morte, autoagressão, intenção e segurança atual. Em perigo imediato, organize atendimento de emergência e mantenha acompanhamento presencial.
                   </p>
                 </div>
               )}
@@ -764,7 +775,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 <button
                   type="button"
                   onClick={handleExportToSoap}
-                  disabled={scale.questions.filter((q) => answers[q.id] !== undefined).length === 0}
+                  disabled={imported || scale.questions.filter((q) => answers[q.id] !== undefined).length === 0}
                   className={`w-full py-2.5 font-sans font-medium rounded-lg text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     scale.questions.every((q) => answers[q.id] !== undefined)
                       ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-xs'
@@ -1001,7 +1012,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               <span className="font-bold font-mono text-slate-900 block text-[11px] uppercase mb-0.5">
                 Validação e Adaptação Transcultural no Brasil:
               </span>
-              <p className="text-slate-800">{scale.validationInfo || 'Validado no Brasil para a Atenção Primária à Saúde.'}</p>
+              <p className="text-slate-800">{scale.validationInfo || 'Confira a versão, a população e as condições de aplicação no manual original.'}</p>
             </div>
             <div className="pt-2 border-t border-slate-200">
               <span className="font-bold font-mono text-slate-900 block text-[11px] uppercase mb-0.5">
@@ -1015,10 +1026,11 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
       {/* WhatsApp Modal */}
       {showWhatsappModal && (
-        <WhatsappShareModal
+        <WhatsappShareModal initialId={scale.id}
           patientName={patientName}
           onClose={() => setShowWhatsappModal(false)}
-          onOpenPatientSelfFill={() => {
+          onOpenPatientSelfFill={(id) => {
+            if(id!==scale.id){setSelectedScaleId(id);onSelectScaleId?.(id)}
             setShowWhatsappModal(false);
             setShowSelfFillModal(true);
           }}

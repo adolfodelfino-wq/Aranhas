@@ -1,7 +1,9 @@
+import { Moon, Sun } from 'lucide-react';
+import { guides, normal } from '../data/guides';
 import React, { useState, useEffect, useRef } from 'react';
 import { publicWeb } from '../utils/publicWeb';
 import { PatientSession, NavView } from '../types';
-import { ALL_SCALES, TCR_SCALES } from '../data/scalesData';
+import { ALL_SCALES } from '../data/scalesData';
 import {
   Search,
   Brain,
@@ -99,15 +101,14 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   // Filter tools for instant search
-  const filteredScales = searchQuery.trim()
-    ? TCR_SCALES.filter(
-        (s) =>
-          (s.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (s.acronym || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (s.targetGroup || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (s.description || '').toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : [];
+  const filteredScales = ALL_SCALES.filter(s=>normal([s.title,s.acronym,s.targetGroup,s.description].join(' ')).includes(normal(searchQuery)));
+  const [dark,setDark] = useState(()=>typeof document!=='undefined' && document.documentElement.dataset.theme==='dark');
+  const switchMode = () => {
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    setDark(!dark);
+    try { localStorage.setItem('nx-theme',next); } catch {}
+  };
 
   const clinicalCalculators = [
     {
@@ -195,7 +196,7 @@ export const Header: React.FC<HeaderProps> = ({
     setIsSearchFocused(false);
     if (type === 'scale') {
       if (onSelectScale) onSelectScale(id);
-      if (onNavigate) onNavigate('scales');
+      else onNavigate?.('scales');
     } else {
       if (onNavigate) onNavigate('calculators');
     }
@@ -204,8 +205,11 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="bg-white text-slate-800 border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs w-full shrink-0">
       {/* Top Main Navigation Bar */}
-      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6 min-w-0">
-        {/* Brand & Subtitle with Adapted Logo */}
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+        <button type="button" className="nx-mode" onClick={switchMode} aria-pressed={dark}
+          title={dark?'Ativar modo claro':'Ativar modo escuro'} aria-label={dark?'Ativar modo claro':'Ativar modo escuro'}>
+          {dark?<Sun size={20}/>:<Moon size={20}/>}
+        </button>
         <NexusLogo
           variant="full"
           size="md"
@@ -250,19 +254,16 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="text-[10px] text-slate-400">ESC fecha</span>
               </div>
 
-              {(!searchQuery.trim() || 'transtorno bipolar em adultos tab tb guia clinico de bipolaridade'.includes(searchQuery.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) && (
-                <button type="button" className="block w-full text-left text-sm font-semibold p-3 text-teal-800 hover:bg-teal-50 cursor-pointer" onClick={()=>{
-                  setSearchQuery('');
-                  setIsSearchFocused(false);
-                  onNavigate?.('bipolar');
-                }}>Guia clínico · Transtorno bipolar em adultos</button>
-              )}
+              {guides.filter(g=>normal([g.title,g.note,g.tags,'guia clínico'].join(' ')).includes(normal(searchQuery))).map(g=>
+                <button key={g.id} type="button" className="block w-full text-left text-sm font-semibold p-3 text-teal-800 hover:bg-teal-50 cursor-pointer" onClick={()=>{
+                  setSearchQuery(''); setIsSearchFocused(false); onNavigate?.(g.id);
+                }}>Guia · {g.title}</button>)}
               {/* Escalas Clínicas */}
               <div className="p-1.5">
                 <div className="px-2 py-1 text-[10px] font-semibold font-mono uppercase tracking-wider text-slate-400">
                   Instrumentos Clínicos
                 </div>
-                {(searchQuery ? filteredScales : TCR_SCALES).map((s) => (
+                {filteredScales.map((s) => (
                   <button
                     key={s.id}
                     type="button"
@@ -407,7 +408,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:bg-white focus:border-teal-700 focus:outline-none"
                   />
                   <p className="text-[10px] text-slate-400">
-                    {publicWeb ? 'Apenas para simulação. Não informe dados reais ou identificáveis.' : 'Ao informar o prontuário, o histórico longitudinal de escalas é resgatado e sincronizado automaticamente.'}
+                    {publicWeb ? 'Sessão local sem sincronização. Use um código não identificável.' : 'Ao informar o prontuário, o histórico longitudinal de escalas é resgatado e sincronizado automaticamente.'}
                   </p>
                 </div>
               </div>

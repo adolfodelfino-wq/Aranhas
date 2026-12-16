@@ -1,3 +1,4 @@
+import { canSelfFill } from '../utils/scaleNote';
 import React, { useState } from 'react';
 import { ALL_SCALES } from '../data/scalesData';
 import { ScaleResult } from '../types';
@@ -37,7 +38,8 @@ export const PatientSelfFillModal: React.FC<PatientSelfFillModalProps> = ({
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<ScaleResult | null>(null);
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [feedback, setFeedback] = useState('');
+  const safetyItem = ({'phq-9':9,epds:10,'srq-20':17} as Record<string,number>)[scale.id];
 
   const currentQuestion = scale.questions[currentQuestionIndex];
   const totalQuestions = scale.questions.length;
@@ -86,35 +88,31 @@ export const PatientSelfFillModal: React.FC<PatientSelfFillModalProps> = ({
     }
   };
 
-  const handleSendResponseToClinic = () => {
+  const handleSendResponseToClinic = async () => {
     if (!result) return;
 
     const answersArr = result.answersArray || scale.questions.map((q) => answers[q.id] ?? 0);
     const answersStr = `[${answersArr.join(', ')}]`;
 
-    const summaryText = `Olá, Dr.(a)! Concluí o preenchimento da escala *${scale.acronym}* no Nexus Clínico.
-
-📊 *Resultado:*
-- Paciente: ${patientName}
-- Escala: ${scale.title} (${scale.acronym})
-- Pontuação Total: ${result.totalScore} / ${result.maxScore} pts
-- Classificação: ${result.classification}
-- Respostas por Item: ${answersStr}
-
-Obrigado!`;
-
-    const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(summaryText)}`;
-    window.open(waUrl, '_blank');
-    setSubmitted(true);
+    const text = scale.acronym+' · Respostas por item: '+answersStr;
+    try {
+      if (navigator.share) await navigator.share({text});
+      else {
+        await navigator.clipboard.writeText(text);
+        setFeedback('Respostas copiadas. Confira o destinatário antes de colar no WhatsApp ou em outro canal combinado.');
+      }
+    } catch(error) {
+      if ((error as Error).name!=='AbortError') setFeedback('Não foi possível compartilhar. Mostre o resultado ao profissional.');
+    }
   };
 
   const handleFinishAndReturn = () => {
-    if (result && onSaveResult) {
-      onSaveResult(result, answers);
-    }
     onClose();
   };
 
+  if (!canSelfFill(scale.id) || normalizedScaleId.replaceAll('-', '') !== scale.id.replaceAll('-', '')) {
+    return <div className="bg-white p-6 rounded-xl">Instrumento indisponível para autoaplicação. Consulte o profissional responsável.</div>;
+  }
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white border border-slate-200 text-slate-800 w-full max-w-md rounded-xl shadow-2xl overflow-hidden flex flex-col my-auto min-h-[500px] font-sans">
@@ -176,7 +174,7 @@ Obrigado!`;
                 const isSelected = answers[currentQuestion.id] === opt.value;
                 return (
                   <button
-                    key={`self-opt-${currentQuestion.id}-${optIdx}-${opt.value}`}
+                    data-self-question={currentQuestion.id} key={`self-opt-${currentQuestion.id}-${optIdx}-${opt.value}`}
                     type="button"
                     onClick={() => handleSelectOption(opt.value)}
                     className={`w-full p-3.5 rounded-lg border text-left text-sm transition-all flex items-center justify-between cursor-pointer ${
@@ -264,7 +262,7 @@ Obrigado!`;
           </div>
         ) : (
           /* Finished Screen */
-          <div className="p-6 flex-1 flex flex-col items-center justify-center text-center space-y-5">
+          <div className="p-6 flex-1 overflow-y-auto text-center space-y-4">
             <div className="w-14 h-14 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 shadow-xs">
               <CheckCircle className="w-8 h-8" />
             </div>
@@ -272,14 +270,15 @@ Obrigado!`;
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
                 <Check className="w-3 h-3 text-emerald-600" />
-                <span>Registrado no Prontuário da Consulta</span>
+                <span>Resultado neste dispositivo</span>
               </div>
-              <h3 className="text-xl font-semibold text-slate-900">Questionário Concluído!</h3>
+              <h3 className="text-xl font-semibold text-slate-900">Questionário concluído</h3>
               <p className="text-xs text-slate-600 max-w-sm">
-                Obrigado, {patientName}. Suas respostas foram computadas e estão salvas no sistema para avaliação do médico.
+                O resultado não é enviado automaticamente à equipe. Mostre esta tela ao profissional ou combine com ele como compartilhar.
               </p>
             </div>
 
+            {safetyItem && answers['q'+safetyItem]>0 && <p role="alert" className="nx-alert">Converse agora com um profissional sobre esses pensamentos. Se houver perigo imediato, procure uma emergência e peça a alguém de confiança que fique com você. Não espere uma resposta pelo aplicativo.</p>}
             <div className="w-full bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-left text-xs">
               <div className="flex justify-between items-center border-b border-slate-200/80 pb-2">
                 <span className="text-slate-500 font-medium">Pontuação:</span>
@@ -298,7 +297,7 @@ Obrigado!`;
                 className="w-full py-3 bg-teal-700 hover:bg-teal-800 text-white font-medium rounded-lg text-sm flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
               >
                 <CheckCircle className="w-4 h-4 text-teal-200" />
-                <span>Concluir e Devolver ao Médico</span>
+                <span>Concluir</span>
               </button>
 
               <button
@@ -307,8 +306,8 @@ Obrigado!`;
                 className="w-full py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium rounded-lg text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5 text-slate-400" />
-                <span>{submitted ? 'Enviado!' : 'Enviar cópia para meu WhatsApp (Opcional)'}</span>
-              </button>
+                <span>{typeof navigator.share==='function'?'Compartilhar respostas':'Copiar respostas para compartilhar'}</span>
+              </button><p className="text-sm" role="status">{feedback}</p>
             </div>
           </div>
         )}

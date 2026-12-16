@@ -128,7 +128,9 @@ export function scaleText(v: Visit) {
               (["phq-9", "gad-7"].includes(s.id)
                 ? " · " + result.classification
                 : "")
-      : "incompleta";
+      : s.id === "mdq"
+        ? "incompleta. Verificar sintomas, simultaneidade e prejuízo funcional."
+        : "incompleta";
     return [s.acronym + " · " + score, ...check.individualAlerts];
   });
 }
