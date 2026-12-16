@@ -3,7 +3,7 @@ import {pages,selectPublic,digest} from '../../editorial/site';
 import catalog from '../../editorial/catalogo.json';
 const sample=catalog[0];
 const post={...sample,etapa:'publicado',impacto:'Reforça a prática',chave:'Comentário',corpo:[['Estudo','Resultados']],limite:'Amostra',aps:'Interpretação',nota:'Acesso ao resumo'};
-const approval={data:post.data,versao:1,responsavel:'Exemplo',sha256:digest(post)};
+const approval={data:post.data,versao:post.versao,responsavel:'Exemplo',sha256:digest(post)};
 describe('Editorial público',()=>{
  it('omite minutas e retiradas até no índice, feed e sitemap',()=>{
   const output=JSON.stringify(pages([{etapa:'rascunho',titulo:'NUNCA_INDEXAR'},{etapa:'retirado',slug:'NUNCA_INDEXAR'},sample]));
@@ -11,7 +11,7 @@ describe('Editorial público',()=>{
  });
  it('exige aprovação da versão em questão e recusa alterações posteriores',()=>{
    expect(()=>selectPublic([post])).toThrow();
-   expect(()=>selectPublic([{...post,aprovacao:{...approval,versao:2}}])).toThrow();
+   expect(()=>selectPublic([{...post,aprovacao:{...approval,versao:post.versao+1}}])).toThrow();
    expect(()=>selectPublic([{...post,aps:'Outro texto',aprovacao:approval}])).toThrow();
    expect(selectPublic([{...post,aprovacao:approval}])).toHaveLength(1);
  });
@@ -24,7 +24,24 @@ describe('Editorial público',()=>{
  it('recusa fonte insegura, duplicatas e mudança sem histórico',()=>{
   expect(()=>pages([{...sample,fontes:[['Inválida','javascript:void(0)']]}])).toThrow();
   expect(()=>pages([sample,sample])).toThrow();
-  expect(()=>pages([{...sample,versao:2}])).toThrow();
+  expect(()=>pages([{...sample,versao:2,historico:[]}])).toThrow();
+ });
+ it('publica capas próprias com descrição, tamanhos responsivos e prévia de link',()=>{
+  const out=pages();
+  const index=JSON.parse(out['editorial/indice.json']) as {capa:string}[];
+  expect(new Set(index.map(i=>i.capa)).size).toBe(catalog.length);
+  for(const entry of catalog){
+    const html=out['editorial/'+entry.slug+'/index.html'];
+    expect(html).toContain('/editorial/capas/'+entry.slug+'.jpg');
+    expect(html).toContain('alt="'+entry.descricaoCapa+'"');
+    expect(out['editorial/index.html']).toContain(entry.slug+'-480.webp 480w');
+  }
+ });
+ it('mantém a correção junto do estudo de ansiedade generalizada',()=>{
+  const html=pages()['editorial/psicoterapias-ansiedade-generalizada/index.html'];
+  expect(html).toContain('5.048 participantes');
+  expect(html).toContain('2814283');
+  expect(html).toContain('Correção da publicação original');
  });
  it('separa o editorial da aplicação clínica',()=>{
   for(const [name,html] of Object.entries(pages())){

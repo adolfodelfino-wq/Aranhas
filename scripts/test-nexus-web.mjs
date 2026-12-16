@@ -209,12 +209,39 @@ try {
     await page.locator('#format').selectOption({label:'Atualização'});
     assert.equal(await page.locator('.piece:visible').count(),1);
     await page.locator('#reset').click();
-    assert.ok(await page.locator('.piece:visible').count()>=3);
-    for(const img of await page.locator('.piece img').all())await img.evaluate(el=>el.decode());
+    assert.ok(await page.locator('.piece:visible').count()>=6);
+    await page.locator('#metas').click();
+    assert.ok(await page.locator('.piece:visible').count()>=4);
+    assert.equal(await page.locator('.piece[data-meta=false]:visible').count(),0);
+    await page.locator('#topic').selectOption({label:'Transtorno bipolar'});
+    assert.ok(await page.locator('.piece:visible').count()>=2);
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('#metas').getAttribute('aria-pressed'),'false');
+    const sources=new Set();
+    for(const img of await page.locator('.piece img').all()){
+      await img.scrollIntoViewIfNeeded();
+      const source=await img.evaluate(async el=>{
+        await el.decode();
+        if(Math.abs(el.naturalWidth-2*el.naturalHeight)>2)throw Error('Proporção inválida');
+        return el.currentSrc;
+      });
+      assert.ok(source.includes('/editorial/capas/'));
+      assert.ok(!sources.has(source));
+      sources.add(source);
+    }
     await page.locator('#theme').click();
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
     await page.locator('.piece').first().click();
     await page.locator('#fontes').waitFor();
+    await page.locator('.mast img').evaluate(el=>el.decode());
+    if(width===360){
+      const entries=await (await page.request.get(origin+'/editorial/indice.json')).json();
+      for(const e of entries){
+        const res=await page.request.get(origin+new URL(e.capa).pathname);
+        assert.equal(res.headers()['content-type'],'image/jpeg');
+        assert.ok((await res.body()).length>16000);
+      }
+    }
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
     await page.locator('article a[href*="criterios"]').click();
     await page.locator('#correcoes').waitFor();

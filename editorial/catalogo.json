@@ -3,7 +3,6 @@
     "titulo": "ANTLER · Manutenção ou retirada de antidepressivos",
     "linha": "Lewis et al. · The New England Journal of Medicine, 2021",
     "slug": "antidepressivos-e-recaida",
-    "arte": "depressao",
     "tipo": "Ensaio randomizado",
     "fontes": [
       [
@@ -26,15 +25,19 @@
     "tema": "Depressão",
     "formato": "Artigo comentado",
     "etapa": "bibliografia",
-    "versao": 1,
+    "versao": 2,
     "data": "2026-12-16",
-    "historico": []
+    "historico": [
+      "Inclusão de capa própria, tamanho da amostra e desfechos avaliados."
+    ],
+    "descricaoCapa": "Cartela de comprimidos sobre uma agenda amarela ao lado de um copo de água.",
+    "amostra": "478 participantes",
+    "desfechos": "Tempo até a primeira recaída depressiva em 52 semanas. O ensaio comparou manutenção e retirada gradual de antidepressivos na atenção primária britânica."
   },
   {
     "titulo": "Transtorno de pânico na atenção primária",
     "linha": "Ministério da Saúde · Linha de cuidado do adulto com ansiedade e diretriz NICE CG113",
     "slug": "panico-e-evitacao",
-    "arte": "ansiedade",
     "tipo": "Diretrizes clínicas",
     "fontes": [
       [
@@ -53,15 +56,17 @@
     "tema": "Ansiedade",
     "formato": "Revisão clínica",
     "etapa": "bibliografia",
-    "versao": 1,
+    "versao": 2,
     "data": "2026-12-16",
-    "historico": []
+    "historico": [
+      "Inclusão de capa própria."
+    ],
+    "descricaoCapa": "Uma mulher diante da porta aberta de um ônibus em uma rua arborizada."
   },
   {
     "titulo": "Tratamento de manutenção no transtorno bipolar",
     "linha": "Fornaro et al. · Journal of Affective Disorders, 2026",
     "slug": "manutencao-transtorno-bipolar",
-    "arte": "mente",
     "tipo": "Metanálise em rede",
     "fontes": [
       [
@@ -80,8 +85,93 @@
     "tema": "Transtorno bipolar",
     "formato": "Atualização",
     "etapa": "bibliografia",
-    "versao": 1,
+    "versao": 2,
     "data": "2026-12-16",
-    "historico": []
+    "historico": [
+      "Inclusão de capa própria, tamanho da amostra e desfechos avaliados."
+    ],
+    "descricaoCapa": "Um farol ilumina o mar entre o pôr do sol e a lua crescente.",
+    "amostra": "44 ensaios · 10.867 participantes",
+    "desfechos": "Recaída em episódio de qualquer polaridade e interrupção do tratamento por efeitos adversos. Dados conferidos no resumo e em trechos públicos do artigo."
+  },
+  {
+    "slug": "antidepressivos-depressao-aguda",
+    "tema": "Depressão",
+    "titulo": "21 antidepressivos no tratamento agudo da depressão maior",
+    "linha": "Cipriani et al. · The Lancet, 2018",
+    "tipo": "Metanálise em rede",
+    "amostra": "522 ensaios · 116.477 participantes",
+    "desfechos": "Resposta ao tratamento e interrupção por qualquer motivo em adultos com depressão maior.",
+    "fontes": [
+      [
+        "Cipriani A. et al. Comparative efficacy and acceptability of 21 antidepressant drugs for the acute treatment of adults with major depressive disorder. The Lancet, 2018.",
+        "https://pubmed.ncbi.nlm.nih.gov/29477251/"
+      ],
+      [
+        "Artigo original no The Lancet. DOI 10.1016/S0140-6736(17)32802-7.",
+        "https://doi.org/10.1016/S0140-6736(17)32802-7"
+      ]
+    ],
+    "etapa": "bibliografia",
+    "formato": "Ficha bibliográfica",
+    "data": "2026-12-16",
+    "versao": 1,
+    "historico": [],
+    "descricaoCapa": "Uma pessoa observa três caminhos que atravessam um vale verde."
+  },
+  {
+    "slug": "psicoterapias-ansiedade-generalizada",
+    "tema": "Ansiedade",
+    "titulo": "Psicoterapias para o transtorno de ansiedade generalizada",
+    "linha": "Papola et al. · JAMA Psychiatry, 2024",
+    "tipo": "Metanálise em rede",
+    "amostra": "65 ensaios · 5.048 participantes",
+    "desfechos": "Intensidade dos sintomas de ansiedade e abandono por qualquer motivo em adultos. A análise também avaliou os sintomas entre 3 e 12 meses após a intervenção.",
+    "correcao": "Em 24 de janeiro de 2024, a revista corrigiu a contagem duplicada de participantes de um ensaio. Os números desta ficha seguem a versão corrigida.",
+    "fontes": [
+      [
+        "Papola D. et al. Psychotherapies for Generalized Anxiety Disorder in Adults. JAMA Psychiatry, 2024. DOI 10.1001/jamapsychiatry.2023.3971.",
+        "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2810866"
+      ],
+      [
+        "Correção do periódico. Errors in Network Meta-Analysis. DOI 10.1001/jamapsychiatry.2023.5480.",
+        "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2814283"
+      ],
+      [
+        "Carta dos autores sobre a correção.",
+        "https://pubmed.ncbi.nlm.nih.gov/38265780/"
+      ]
+    ],
+    "etapa": "bibliografia",
+    "formato": "Ficha bibliográfica",
+    "data": "2026-12-16",
+    "versao": 1,
+    "historico": [],
+    "descricaoCapa": "Um fio amarelo sai de um novelo emaranhado e se estende sobre um caderno."
+  },
+  {
+    "slug": "psicoterapia-transtorno-bipolar",
+    "tema": "Transtorno bipolar",
+    "titulo": "Psicoterapia associada à medicação no transtorno bipolar",
+    "linha": "Miklowitz et al. · JAMA Psychiatry, 2021",
+    "tipo": "Metanálise em rede por componentes",
+    "amostra": "39 ensaios · 3.863 participantes",
+    "desfechos": "Recorrência de episódios, sintomas de depressão e mania e permanência no estudo. A análise direta de recorrência entre dois grupos reuniu dados de 20 ensaios.",
+    "fontes": [
+      [
+        "Miklowitz D. J. et al. Adjunctive Psychotherapy for Bipolar Disorder. JAMA Psychiatry, 2021. DOI 10.1001/jamapsychiatry.2020.2993.",
+        "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2771207"
+      ],
+      [
+        "Resumo e registro no PubMed. PMID 33052390.",
+        "https://pubmed.ncbi.nlm.nih.gov/33052390/"
+      ]
+    ],
+    "etapa": "bibliografia",
+    "formato": "Ficha bibliográfica",
+    "data": "2026-12-16",
+    "versao": 1,
+    "historico": [],
+    "descricaoCapa": "Três adultos conversam em uma sala com poltronas e uma janela ampla."
   }
 ]
