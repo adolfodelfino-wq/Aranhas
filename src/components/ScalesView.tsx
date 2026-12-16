@@ -44,6 +44,7 @@ export const cleanOptionLabel = (label: string): string => {
 };
 
 interface ScalesViewProps {
+  openCharts?:boolean;
   onImportToSoap: (text: string, title: string) => void;
   onSaveScaleResult?: (result: ScaleResult) => void;
   onOpenEducationSuggestions?: () => void;
@@ -58,7 +59,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   onImportToSoap,
   onSaveScaleResult,
   onOpenEducationSuggestions,
-  patientName = 'Maria da Silva',
+  openCharts=false,
+  patientName = 'Paciente',
   scaleHistory = [],
   initialScaleId = 'phq-9',
   onSelectScaleId,
@@ -66,6 +68,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 }) => {
   const [selectedScaleId, setSelectedScaleId] = useState<string>(initialScaleId);
   const [activeTab, setActiveTab] = useState<'calculator' | 'charts' | 'next_steps' | 'evidence' | 'creator'>('calculator');
+  useEffect(()=>setActiveTab(openCharts?'charts':'calculator'),[openCharts]);
   const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [copied, setCopied] = useState<boolean>(false);
@@ -199,6 +202,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   };
 
   const handleReset = () => {
+    setPatientAutoAppliedNotification(null);
     setAnswers({});
     setCurrentStepIndex(0);
     setImported(false);
@@ -335,14 +339,14 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-sm text-emerald-900">
-                    Autoaplicação no computador ou tablet registrada com sucesso.
+                    Resultado incluído no Objetivo
                   </span>
                   <span className="text-xs bg-emerald-100 text-emerald-800 font-mono px-2 py-0.5 rounded">
                     {patientAutoAppliedNotification.timestamp}
                   </span>
                 </div>
                 <p className="text-xs text-emerald-800 leading-relaxed">
-                  O paciente preencheu a escala no dispositivo ({patientAutoAppliedNotification.scaleAcronym}: {patientAutoAppliedNotification.score}/{patientAutoAppliedNotification.maxScore} pts · {patientAutoAppliedNotification.classification}). As respostas foram carregadas automaticamente na tela e o registro foi incorporado ao prontuário SOAP da consulta.
+                  {patientAutoAppliedNotification.scaleAcronym} · {patientAutoAppliedNotification.score}/{patientAutoAppliedNotification.maxScore} · {patientAutoAppliedNotification.classification}
                 </p>
               </div>
             </div>
@@ -415,14 +419,21 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
             }`}
           >
             <Info className="w-4 h-4" />
-            <span>Autores & Referências</span>
+            <span>Autores e referências</span>
           </button>
         </div>
       </div>
 
       {/* TAB: CHARTS & LONGITUDINAL EVOLUTION */}
-      {activeTab === 'charts' && (
-        <EvolutionChartsView
+      {activeTab === 'charts' && !['phq-9','gad-7','audit','epds','meem','asrs-18','snap-iv'].includes(scale.id) && (
+        <section className="nx-paper space-y-3">
+          <h2>Resultados de {scale.acronym}</h2>
+          {!scaleHistory.some(r=>r.scaleId===scale.id) && <p>Ainda não há resultados para este instrumento nesta sessão.</p>}
+          {scaleHistory.filter(r=>r.scaleId===scale.id).map((r,i)=><p key={r.id||i}>{r.date} · {scaleNote(r,scale.acronym)}</p>)}
+        </section>
+      )}
+      {activeTab === 'charts' && ['phq-9','gad-7','audit','epds','meem','asrs-18','snap-iv'].includes(scale.id) && (
+        <EvolutionChartsView key={scale.id}
           patient={{ name: patientName, age: 0, prontuario: '', date: '' }}
           scaleHistory={scaleHistory}
           activeScaleId={scale.id}

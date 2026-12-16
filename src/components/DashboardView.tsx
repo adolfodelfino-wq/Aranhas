@@ -15,7 +15,7 @@ import { AboutModalTab } from './AboutModal';
 interface DashboardViewProps {
   patient: PatientSession;
   soapState: SoapState;
-  onNavigate: (view: NavView, options?: { scaleId?: string; calcTab?: CalculatorTabId }) => void;
+  onNavigate: (view: NavView, options?: { charts?: boolean; scaleId?: string; calcTab?: CalculatorTabId }) => void;
   onSelectScale?: (scaleId: string) => void;
   onSelectCalculator?: (calcTab: CalculatorTabId) => void;
   onStartNewConsultation?: () => void;
@@ -46,7 +46,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     { name: 'Calculadoras', icon: Calculator, color: 'bg-sky-50 text-sky-800', open: () => onNavigate('calculators'),
       detail: 'Psicofármacos, função renal e risco cardiovascular' },
     { name: 'Evolução', icon: TrendingUp, color: 'bg-amber-50 text-amber-800',
-      open: () => onNavigate('scales', { scaleId: 'phq-9' }), detail: 'Resultados do PHQ-9 ao longo do tempo' },
+      open: () => onNavigate('scales', { scaleId: 'phq-9',charts:true }), detail: 'Resultados do PHQ-9 ao longo do tempo' },
   ];
 
   return (

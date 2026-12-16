@@ -64,8 +64,10 @@ export const App: React.FC = () => {
     patientName: initialRoute.patientName,
   });
 
+  const [openCharts,setOpenCharts]=useState(false);
   // Centralized Navigation with History Synchronization
-  const handleNavigate = useCallback((view: NavView, options?: { scaleId?: string; calcTab?: CalculatorTabId; replace?: boolean }) => {
+  const handleNavigate = useCallback((view: NavView, options?: { charts?:boolean; scaleId?: string; calcTab?: CalculatorTabId; replace?: boolean }) => {
+    setOpenCharts(!!options?.charts);
     setCurrentView(view);
     window.scrollTo(0,0);
     if (options?.scaleId) {
@@ -82,6 +84,7 @@ export const App: React.FC = () => {
   }, [selectedScaleId, selectedCalcTab]);
 
   const handleSelectScale = useCallback((scaleId: string) => {
+    setOpenCharts(false);
     setSelectedScaleId(scaleId);
     setCurrentView('scales');
     updateBrowserHistory('scales', { scaleId });
@@ -97,6 +100,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     const handlePopState = () => {
       const route = parseCurrentLocation();
+      setOpenCharts(false);
       setCurrentView(route.view);
       setSelectedScaleId(route.scaleId);
       setSelectedCalcTab(route.calcTab);
@@ -618,7 +622,7 @@ export const App: React.FC = () => {
             )}
 
             {currentView === 'scales' && (
-              <ScalesView
+              <ScalesView openCharts={openCharts}
                 onImportToSoap={handleImportToSoapObjective}
                 onSaveScaleResult={handleSaveScaleResult}
                 onOpenEducationSuggestions={() => setShowContextualEducation(true)}

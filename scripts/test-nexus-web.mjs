@@ -139,6 +139,15 @@ try {
     assert.equal(await page.locator('#scale-choice option').count(),21);
     await page.locator('#scale-choice').selectOption('mdq');
     await page.waitForURL(origin+'/escalas/mdq');
+    await page.locator('#scale-choice').selectOption('phq-9');
+    await button('Autoaplicação').click();
+    for(let n=1;n<=9;n++) await page.locator('[data-self-question="q'+n+'"]').nth(1).click();
+    await main.getByText('Resultado incluído no Objetivo').waitFor();
+    await page.locator('nav button:visible,aside button:visible').filter({hasText:'SOAP'}).first().click();
+    const objective=page.locator('#soap-o-input');
+    const record=await objective.inputValue();
+    assert.equal(record.match(/PHQ-9/g)?.length,1);
+    assert.ok(record.includes('Item 9 positivo') && !record.includes('Patient Health') && !record.includes('tablet'));
     await page.goto(origin+'/eem');
     const ds=main.locator('button[data-domain]');
     await ds.first().waitFor();
@@ -150,6 +159,13 @@ try {
       await note.fill('Observação sintética '+key);
       assert.equal(await note.inputValue(),'Observação sintética '+key);
     }
+    const narrative=await main.locator('#eem-generated-summary').inputValue();
+    assert.equal(narrative.match(/Observação sintética/g)?.length,13);
+    await button('Inserir no Objetivo').first().click();
+    assert.equal((await objective.inputValue()).match(/Observação sintética/g)?.length,13);
+    await page.goto(origin);
+    await main.locator('.nx-tool').filter({hasText:'Evolução'}).click();
+    await main.getByRole('heading',{name:'Evolução longitudinal',exact:true}).waitFor();
     assert.deepEqual(failures, []);
     console.log('Nexus web validado em',width,'px');
     await page.close();
