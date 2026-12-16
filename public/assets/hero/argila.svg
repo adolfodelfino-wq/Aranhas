@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2021 778" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="paper">
+      <stop stop-color="#FDE7D9"/>
+      <stop offset=".34" stop-color="#FDE7D9" stop-opacity=".98"/>
+      <stop offset=".42" stop-color="#FDE7D9" stop-opacity=".83"/>
+      <stop offset=".52" stop-color="#FFCAAC" stop-opacity=".12"/>
+      <stop offset=".68" stop-color="#CA552F" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#CA552F" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFCAAC" stop-opacity=".30"/>
+      <stop offset=".45" stop-color="#FFCAAC" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#CA552F" stop-opacity="0"/>
+      <stop offset="1" stop-color="#CA552F" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#paper)" d="M0 0H2021V778H0Z"/>
+  <path fill="url(#light)" d="M0 0H2021V778H0Z"/>
+</svg>

@@ -2,15 +2,13 @@ import React from 'react';
 import { NavView, PatientSession, SoapState, ScaleResult } from '../types';
 import { CalculatorTabId } from '../utils/navigation';
 import {
-  Plus,
   ClipboardList,
   Calculator,
   FileText,
   TrendingUp,
-  Stethoscope,
   BookOpenCheck,
-  History,
 } from 'lucide-react';
+import { ConsultationHero } from './ConsultationHero';
 import { publicWeb } from '../utils/publicWeb';
 import { AboutModalTab } from './AboutModal';
 
@@ -54,24 +52,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="nx-home mx-auto max-w-6xl text-slate-800">
-      <section className="nx-hero">
-        <div className="nx-copy">
-          <div className="nx-caption"><Stethoscope size={17} aria-hidden="true"/>Atenção primária</div>
-          <h1>Consulta em <em>saúde mental</em></h1>
-          <p>Da avaliação inicial ao plano de cuidado, com escalas e registro clínico no mesmo lugar.</p>
-          <div className="flex flex-wrap gap-2">
-            {hasDraft && <button type="button" onClick={()=>onNavigate('soap')} className="nx-start">
-              <History size={18}/>Retomar consulta
-            </button>}
-            <button type="button" onClick={start} className={hasDraft?'nx-new':'nx-start'}>
-              <Plus size={18}/>{hasDraft?'Nova consulta':'Iniciar nova consulta'}
-            </button>
-          </div>
-          {!publicWeb && patient.name && <p className="break-words">Em atendimento · {patient.name}</p>}
-        </div>
-        <img className="nx-scene" src="/assets/consulta.webp" srcSet="/assets/consulta-compacta.webp 1140w, /assets/consulta.webp 2021w"
-          sizes="(max-width: 760px) 135vw, (max-width: 1450px) 78vw, 1152px" alt="" width="2021" height="778" fetchPriority="high"/>
-      </section>
+      <ConsultationHero hasDraft={hasDraft} patientName={publicWeb ? undefined : patient.name}
+        onStart={start} onResume={()=>onNavigate('soap')}/>
 
       <div className="nx-workspace">
         <section>
