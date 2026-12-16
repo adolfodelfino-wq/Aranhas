@@ -87,8 +87,9 @@ export default function BipolarGuide({ onPlan }: Props) {
   };
   return <div className="max-w-5xl mx-auto space-y-4 text-slate-800">
     <header className="flex flex-wrap gap-3 items-center justify-between">
-      <div><p className="text-sm font-semibold text-teal-800">Guia clínico · Adultos</p>
-        <h1 className="text-2xl sm:text-3xl tracking-tight font-semibold">Transtorno bipolar</h1></div>
+      <div className="flex items-center gap-4"><img alt="" src="/assets/horizonte.webp" width="128" height="88"
+        className="hidden sm:block w-32 h-20 rounded-xl object-cover"/><div><p className="text-sm font-semibold text-teal-800">Guia clínico · Adultos</p>
+        <h1 className="text-2xl sm:text-3xl tracking-tight font-semibold">Transtorno bipolar</h1></div></div>
       <div className="flex gap-2 flex-wrap">
         <a className={secondary} download href="/Fluxograma-TB-adultos.png"><Download size={17}/> Fluxograma</a>
         <button type="button" className={primary} aria-expanded={editing} onClick={() => setEditing(!editing)}>
