@@ -121,6 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
     try { localStorage.setItem('nx-theme',next); } catch {}
   };
 
+  const showEditorial=normal('editorial artigos estudos revisoes cientificas atualizacoes').includes(normal(searchQuery));
   const filteredGuides=guides.filter(g=>normal([g.title,g.note,g.tags,'guia clínico'].join(' ')).includes(normal(searchQuery)));
   const clinicalCalculators = ([
     {id:'benzodiazepine', title:'Retirada de benzodiazepínicos', acronym:'BZD', category:'Redução gradual e desmame'},
@@ -239,7 +240,7 @@ export const Header: React.FC<HeaderProps> = ({
               onChange={e=>setSearchQuery(e.target.value)} onFocus={()=>setIsSearchFocused(true)}
               onClick={()=>setIsSearchFocused(true)}
               onKeyDown={e=>{if(e.key==='Enter'&&isSearchFocused&&!e.nativeEvent.isComposing) {
-                e.preventDefault();searchRef.current?.querySelector<HTMLButtonElement>('.nx-matches button')?.click();
+                e.preventDefault();searchRef.current?.querySelector<HTMLElement>('.nx-matches a,.nx-matches button')?.click();
               }}}
               className="w-full bg-slate-50 text-slate-800 placeholder-slate-500 pl-10 pr-10 py-2 rounded-xl border border-slate-200 focus:border-teal-700"/>
             {searchQuery?<button type="button" aria-label="Limpar busca" onClick={()=>{setSearchQuery('');showSearch()}}
@@ -247,11 +248,12 @@ export const Header: React.FC<HeaderProps> = ({
               :<kbd className="hidden lg:block absolute top-1/2 -translate-y-1/2 right-3 text-slate-500 text-xs pointer-events-none">Ctrl + K</kbd>}
           </div>
           {isSearchFocused&&<div className="nx-matches" role="region" aria-label="Resultados de busca">
-            {!filteredGuides.length&&!clinicalCalculators.length&&!filteredScales.length&&<p role="status" className="p-4">Nenhum resultado. Tente o nome de um guia, escala ou calculadora.</p>}
+            {!showEditorial&&!filteredGuides.length&&!clinicalCalculators.length&&!filteredScales.length&&<p role="status" className="p-4">Nenhum resultado. Tente o nome de um guia, escala ou calculadora.</p>}
             {filteredGuides.length>0&&<h3>Guias clínicos</h3>}
             {filteredGuides.map(g=><button type="button" key={g.id} onClick={()=>{closeSearch();onNavigate?.(g.id)}}>
               <img width="48" height="34" alt="" src={'/assets/'+g.image+'.webp'}/><span>{g.title}<small>{g.note}</small></span>
             </button>)}
+            {showEditorial&&<a href="/editorial/" target="_blank" rel="noopener noreferrer">Editorial ↗<small>Artigos e revisões clínicas</small></a>}
             {clinicalCalculators.length>0&&<h3>Calculadoras</h3>}
             {clinicalCalculators.map(c=><button type="button" key={c.id} onClick={()=>handleSelectTool('calc',c.id)}>
               <Calculator size={17}/><span>{c.title}</span></button>)}

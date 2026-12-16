@@ -13,6 +13,14 @@
       "destination": "/ancora/index.html"
     },
     {
+      "source": "/editorial",
+      "destination": "/editorial/index.html"
+    },
+    {
+      "source": "/editorial/:slug([a-z0-9-]+)",
+      "destination": "/editorial/:slug/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

@@ -10,6 +10,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAboutWithTab }) => {
     <footer className="nx-footer min-h-[56px]  py-2 sm:py-0 bg-white border-t border-slate-200/80 px-4 sm:px-8 flex flex-col lg:flex-row items-center justify-between gap-2.5 font-sans text-xs shrink-0 z-20 w-full min-w-0">
       {/* Lado Esquerdo: Links Institucionais com tipografia e cores uniformes */}
       <div className="flex items-center gap-4 sm:gap-6 text-slate-500">
+        <a href="/editorial/" target="_blank" rel="noopener noreferrer" className="font-medium">Editorial ↗</a>
         <button
           type="button"
           onClick={() => onOpenAboutWithTab('sobre')}

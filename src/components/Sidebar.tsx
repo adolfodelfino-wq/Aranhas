@@ -126,6 +126,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 )}
               </button>
             ))}
+            <a href="/editorial/" target="_blank" rel="noopener noreferrer" className="flex gap-2.5 items-center px-3 py-3 text-sm font-medium text-slate-600 hover:text-teal-800"><BookOpen size={18}/>Editorial ↗</a>
           </nav>
         </div>
 
