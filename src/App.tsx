@@ -38,6 +38,9 @@ import {
 } from './services/patientSyncService';
 import { testFirestoreConnection } from './services/firebase';
 
+import { publicWeb } from './utils/publicWeb';
+const BipolarGuide = React.lazy(() => import('./components/BipolarGuide'));
+
 export const App: React.FC = () => {
   // Parse initial route from URL
   const initialRoute = parseCurrentLocation();
@@ -127,7 +130,7 @@ export const App: React.FC = () => {
 
   // Active Patient Session (Default: Blank patient for real clinical use)
   const [patient, setPatient] = useState<PatientSession>(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         const saved = localStorage.getItem('nexus_patient_session');
         if (saved) return JSON.parse(saved);
@@ -144,7 +147,7 @@ export const App: React.FC = () => {
 
   // SOAP State (Default: Empty for real consultations)
   const [soapState, setSoapState] = useState<SoapState>(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         const saved = localStorage.getItem('nexus_soap_state');
         if (saved) {
@@ -173,7 +176,7 @@ export const App: React.FC = () => {
 
   // Scale Results State (Scale History for Patient)
   const [scaleHistory, setScaleHistory] = useState<ScaleResult[]>(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         const saved = localStorage.getItem('nexus_scale_history');
         if (saved) return JSON.parse(saved);
@@ -182,7 +185,7 @@ export const App: React.FC = () => {
     return [];
   });
   const [scaleResults, setScaleResults] = useState<ScaleResult[]>(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         const saved = localStorage.getItem('nexus_scale_results');
         if (saved) return JSON.parse(saved);
@@ -197,13 +200,13 @@ export const App: React.FC = () => {
 
   // Test connection on boot
   useEffect(() => {
-    testFirestoreConnection();
+    if (!publicWeb) testFirestoreConnection();
   }, []);
 
   // Fetch longitudinal history from cloud when medical record (prontuário) changes
   useEffect(() => {
     const prontuario = patient.prontuario?.trim();
-    if (!prontuario || patient.isDemo || prontuario.toLowerCase().includes('demo')) {
+    if (publicWeb || !prontuario || patient.isDemo || prontuario.toLowerCase().includes('demo')) {
       setCloudSynced(false);
       return;
     }
@@ -260,7 +263,7 @@ export const App: React.FC = () => {
 
   // Persist consultation state to localStorage
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         localStorage.setItem('nexus_patient_session', JSON.stringify(patient));
       } catch {}
@@ -268,7 +271,7 @@ export const App: React.FC = () => {
   }, [patient]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         localStorage.setItem('nexus_soap_state', JSON.stringify(soapState));
       } catch {}
@@ -276,7 +279,7 @@ export const App: React.FC = () => {
   }, [soapState]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         localStorage.setItem('nexus_scale_history', JSON.stringify(scaleHistory));
       } catch {}
@@ -284,7 +287,7 @@ export const App: React.FC = () => {
   }, [scaleHistory]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         localStorage.setItem('nexus_scale_results', JSON.stringify(scaleResults));
       } catch {}
@@ -373,7 +376,7 @@ export const App: React.FC = () => {
       observacoesLivres: '',
     });
 
-    if (typeof window !== 'undefined') {
+    if (!publicWeb && typeof window !== 'undefined') {
       try {
         localStorage.setItem('nexus_patient_session', JSON.stringify(cleanPatient));
         localStorage.setItem('nexus_soap_state', JSON.stringify(emptySoap));
@@ -413,7 +416,7 @@ export const App: React.FC = () => {
     });
 
     // Silently synchronize updated longitudinal history to the cloud if patient has a prontuário
-    if (patient.prontuario && !patient.isDemo) {
+    if (!publicWeb && patient.prontuario && !patient.isDemo) {
       setIsSyncingCloud(true);
       syncPatientToCloud(patient, updatedHistory)
         .then((success) => {
@@ -432,7 +435,7 @@ export const App: React.FC = () => {
         if (index !== undefined) return idx !== index;
         return item.scaleId !== id;
       });
-      if (patient.prontuario && !patient.isDemo) {
+      if (!publicWeb && patient.prontuario && !patient.isDemo) {
         setIsSyncingCloud(true);
         syncPatientToCloud(patient, updated)
           .then((success) => {
@@ -583,6 +586,19 @@ export const App: React.FC = () => {
                   setFocusSubjectiveTrigger((prev) => prev + 1);
                 }}
               />
+            )}
+
+            {publicWeb && <p className="text-sm text-slate-700 mb-4 mx-auto max-w-5xl bg-slate-100 px-3 py-2 rounded-lg">
+              Versão de consulta e ensino. Use dados fictícios. O rascunho desta sessão é descartado ao recarregar a página.
+            </p>}
+            {currentView === 'bipolar' && (
+              <React.Suspense fallback={<p role="status">Abrindo guia clínico…</p>}>
+                <BipolarGuide key={JSON.stringify([patient.id, patient.prontuario, patient.name, patient.age, patient.isDemo])}
+                  onPlan={(text, title) => {
+                    handleImportToSoapPlan(text, title);
+                    handleNavigate('soap');
+                  }}/>
+              </React.Suspense>
             )}
 
             {currentView === 'scales' && (

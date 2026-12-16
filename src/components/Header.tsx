@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { publicWeb } from '../utils/publicWeb';
 import { PatientSession, NavView } from '../types';
 import { ALL_SCALES, TCR_SCALES } from '../data/scalesData';
 import {
@@ -303,7 +304,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="font-mono text-[9px] uppercase tracking-wider text-slate-400 font-medium truncate">
                   {patient.name ? (patient.isDemo ? 'Demonstração' : 'Ativo') : 'Paciente'}
                 </span>
-                {patient.prontuario && !patient.isDemo && (
+                {!publicWeb && patient.prontuario && !patient.isDemo && (
                   <span className="flex items-center text-[9px] font-mono text-slate-400 ml-1">
                     {isSyncingCloud ? (
                       <Loader2 className="w-2.5 h-2.5 text-teal-600 animate-spin" />
@@ -399,7 +400,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:bg-white focus:border-teal-700 focus:outline-none"
                   />
                   <p className="text-[10px] text-slate-400">
-                    Ao informar o prontuário, o histórico longitudinal de escalas é resgatado e sincronizado automaticamente.
+                    {publicWeb ? 'Apenas para simulação. Não informe dados reais ou identificáveis.' : 'Ao informar o prontuário, o histórico longitudinal de escalas é resgatado e sincronizado automaticamente.'}
                   </p>
                 </div>
               </div>

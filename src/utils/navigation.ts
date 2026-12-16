@@ -70,7 +70,9 @@ export function parseCurrentLocation(): RouteState {
   const primarySegment = segments[0] || '';
   const secondarySegment = segments[1] || '';
 
-  if (primarySegment === 'escalas' || primarySegment === 'escala' || primarySegment === 'scales') {
+  if (primarySegment === 'bipolaridade' || (primarySegment === 'guias' && secondarySegment === 'transtorno-bipolar')) {
+    view = 'bipolar';
+  } else if (primarySegment === 'escalas' || primarySegment === 'escala' || primarySegment === 'scales') {
     view = 'scales';
     if (secondarySegment) {
       scaleId = secondarySegment;
@@ -113,6 +115,9 @@ export function buildCanonicalPath(
   let path = '/';
 
   switch (view) {
+    case 'bipolar':
+      path = '/guias/transtorno-bipolar';
+      break;
     case 'dashboard':
       path = '/';
       break;

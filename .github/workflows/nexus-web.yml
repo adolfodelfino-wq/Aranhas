@@ -1,0 +1,35 @@
+name: Nexus Clínico - versão web
+on:
+  push:
+    branches: [main, feat/guia-tb-adultos]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-fund --no-audit
+      - run: npm run build -- --mode public-web
+      - name: Conferir aplicação e guia
+        run: |
+          test -s dist/index.html
+          test -s dist/ancora/index.html
+          test -s dist/Fluxograma-TB-adultos.png
+          npm test -- --reporter=dot
+      - name: Testar no Chrome em telas pequena e grande
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          node scripts/test-nexus-web.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-web
+          path: dist/
+          retention-days: 5

@@ -1,5 +1,6 @@
 export type NavView =
   | 'dashboard'
+  | 'bipolar'
   | 'scales'
   | 'eem'
   | 'soap'
