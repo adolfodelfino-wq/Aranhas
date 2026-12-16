@@ -1,0 +1,87 @@
+[
+  {
+    "titulo": "ANTLER · Manutenção ou retirada de antidepressivos",
+    "linha": "Lewis et al. · The New England Journal of Medicine, 2021",
+    "slug": "antidepressivos-e-recaida",
+    "arte": "depressao",
+    "tipo": "Ensaio randomizado",
+    "fontes": [
+      [
+        "Lewis G. et al. Maintenance or Discontinuation of Antidepressants in Primary Care. NEJM, 2021. DOI 10.1056/NEJMoa2106356.",
+        "https://pubmed.ncbi.nlm.nih.gov/34587384/"
+      ],
+      [
+        "NIHR. Relatório completo do ensaio ANTLER, 2021.",
+        "https://www.ncbi.nlm.nih.gov/books/NBK575489/"
+      ],
+      [
+        "NICE NG222. Depression in adults. Retirada de antidepressivos e prevenção de recaídas.",
+        "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations"
+      ],
+      [
+        "Ministério da Saúde. Depressão no adulto. Planejamento terapêutico na APS.",
+        "https://linhasdecuidado.saude.gov.br/portal/depressao/unidade-de-atencao-primaria/planejamento-terapeutico/"
+      ]
+    ],
+    "tema": "Depressão",
+    "formato": "Artigo comentado",
+    "etapa": "bibliografia",
+    "versao": 1,
+    "data": "2026-12-16",
+    "historico": []
+  },
+  {
+    "titulo": "Transtorno de pânico na atenção primária",
+    "linha": "Ministério da Saúde · Linha de cuidado do adulto com ansiedade e diretriz NICE CG113",
+    "slug": "panico-e-evitacao",
+    "arte": "ansiedade",
+    "tipo": "Diretrizes clínicas",
+    "fontes": [
+      [
+        "Ministério da Saúde. Transtornos de ansiedade no adulto. Planejamento terapêutico na APS.",
+        "https://linhasdecuidado.saude.gov.br/portal/ansiedade/unidade-de-atencao-primaria/planejamento-terapeutico/"
+      ],
+      [
+        "Ministério da Saúde. Manejo inicial em situações agudas.",
+        "https://linhasdecuidado.saude.gov.br/portal/ansiedade/unidade-de-atencao-primaria/manejo-inicial-conduta/"
+      ],
+      [
+        "NICE CG113. Generalised anxiety disorder and panic disorder in adults. Seção 1.3.",
+        "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations"
+      ]
+    ],
+    "tema": "Ansiedade",
+    "formato": "Revisão clínica",
+    "etapa": "bibliografia",
+    "versao": 1,
+    "data": "2026-12-16",
+    "historico": []
+  },
+  {
+    "titulo": "Tratamento de manutenção no transtorno bipolar",
+    "linha": "Fornaro et al. · Journal of Affective Disorders, 2026",
+    "slug": "manutencao-transtorno-bipolar",
+    "arte": "mente",
+    "tipo": "Metanálise em rede",
+    "fontes": [
+      [
+        "Fornaro M. et al. Efficacy and safety of pharmacological interventions for the maintenance of bipolar disorder. J Affect Disord, 2026. DOI 10.1016/j.jad.2026.121798.",
+        "https://pubmed.ncbi.nlm.nih.gov/41985753/"
+      ],
+      [
+        "CANMAT e ISBD. Síntese das diretrizes e atualização das evidências, 2023.",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11058959/"
+      ],
+      [
+        "Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas do transtorno afetivo bipolar do tipo I.",
+        "https://www.gov.br/saude/pt-br/assuntos/pcdt/t/transtorno-afetivo-bipolar-do-tipo-i/view"
+      ]
+    ],
+    "tema": "Transtorno bipolar",
+    "formato": "Atualização",
+    "etapa": "bibliografia",
+    "versao": 1,
+    "data": "2026-12-16",
+    "historico": []
+  }
+]

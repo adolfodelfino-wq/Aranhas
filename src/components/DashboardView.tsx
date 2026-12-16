@@ -4,6 +4,7 @@ import { NavView, PatientSession, SoapState, ScaleResult } from '../types';
 import { CalculatorTabId } from '../utils/navigation';
 import {
   ArrowUpRight,
+  BookOpen,
   ClipboardList,
   Calculator,
   FileText,
@@ -77,6 +78,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </section>
       </div>
+      <a className="nx-editor" href="/editorial/" target="_blank" rel="noopener noreferrer">
+        <BookOpen size={25} aria-hidden="true"/>
+        <span><strong>Editorial</strong><span className="nx-description">Artigos comentados, revisões clínicas e atualizações em saúde mental</span></span>
+        <ArrowUpRight size={20} aria-hidden="true"/>
+      </a>
     </div>
   );
 };

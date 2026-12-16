@@ -175,9 +175,9 @@
 .nx-matches{position:absolute;inset:calc(100% + .6rem) 0 auto;max-height:min(62dvh,33rem);overflow-y:auto;overscroll-behavior:contain;z-index:50;padding:.35rem;background:var(--surface);border:1px solid var(--nx-line);border-radius:16px;box-shadow:0 12px 45px #09293222}
 .nx-matches h3,.nx-kicker{color:var(--nx-deep);font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650}
 .nx-matches h3{padding:.7rem .85rem .38rem}
-.nx-matches button{display:flex;align-items:center;gap:.7rem;width:100%;padding:.58rem .8rem;cursor:pointer;text-align:left;color:var(--nx-text);font-weight:600;line-height:1.25;border-radius:11px}
-.nx-matches button:hover,.nx-matches button:focus-visible{background:var(--nx-tint)}
-.nx-matches button>*{min-width:0;overflow-wrap:anywhere}
+.nx-matches :is(a,button){display:flex;align-items:center;gap:.7rem;width:100%;padding:.58rem .8rem;cursor:pointer;text-align:left;color:var(--nx-text);font-weight:600;line-height:1.25;border-radius:11px}
+.nx-matches :is(a,button):hover,.nx-matches :is(a,button):focus-visible{background:var(--nx-tint)}
+.nx-matches :is(a,button)>*{min-width:0;overflow-wrap:anywhere}
 .nx-matches :is(svg,img){flex-shrink:0;color:var(--nx-deep)}
 .nx-matches img{width:48px;height:36px;object-fit:cover;border-radius:8px}
 .nx-matches small{display:block;color:var(--nx-muted);font-weight:400;font-size:.87rem;line-height:1.3;margin-top:.17rem}
@@ -247,3 +247,9 @@ main{scroll-padding-top:6rem}
 }
 @media(max-width:344px){.nx-patient>div:first-child{display:none}.nx-patient>div:last-child{display:flex;padding:0}.nx-patient{padding:.6rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.nx-editor{display:flex;align-items:center;gap:1rem;color:var(--nx-deep);background:var(--nx-tint);border:1px solid var(--nx-line);border-radius:16px;padding:1.1rem 1.3rem;margin:1.5rem 0;transition:border-color .18s}
+.nx-editor:hover,.nx-editor:focus-visible{border-color:var(--nx-accent)}
+.nx-editor strong{font:normal 1.42rem/1.23 var(--font-serif);letter-spacing:-.03em}
+.nx-editor svg{flex:none}.nx-editor svg:last-child{margin-left:auto}
+.nx-editor .nx-description{display:block;color:var(--nx-muted);font-size:.96rem;line-height:1.3;margin-top:.18rem}

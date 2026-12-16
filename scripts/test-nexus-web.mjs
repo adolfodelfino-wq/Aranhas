@@ -194,6 +194,35 @@ try {
     await page.goto(origin);
     await main.locator('.nx-tool').filter({hasText:'Evolução'}).click();
     await main.getByRole('heading',{name:'Evolução longitudinal',exact:true}).waitFor();
+    await page.goto(origin);
+    const editorial=main.locator('a.nx-editor');
+    await editorial.waitFor();
+    assert.equal(await editorial.getAttribute('target'),'_blank');
+    const href=await editorial.getAttribute('href');
+    await page.goto(origin+href);
+    await page.getByRole('heading',{name:'Editorial',exact:true}).waitFor();
+    const search=page.getByLabel('Buscar leituras');
+    await search.fill('panico');
+    assert.equal(await page.locator('.piece:visible').count(),1);
+    assert.equal(page.url(),origin+'/editorial/');
+    await search.fill('bipolar');
+    await page.locator('#format').selectOption({label:'Atualização'});
+    assert.equal(await page.locator('.piece:visible').count(),1);
+    await page.locator('#reset').click();
+    assert.ok(await page.locator('.piece:visible').count()>=3);
+    for(const img of await page.locator('.piece img').all())await img.evaluate(el=>el.decode());
+    await page.locator('#theme').click();
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
+    await page.locator('.piece').first().click();
+    await page.locator('#fontes').waitFor();
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
+    await page.locator('article a[href*="criterios"]').click();
+    await page.locator('#correcoes').waitFor();
+    for(const item of ['criterios.json','indice.json','feed.xml']){
+       const res=await page.request.get(origin+'/editorial/'+item);
+       assert.ok(res.ok());
+       if(item.endsWith('json'))await res.json();else assert.match(await res.text(),/<rss /);
+    }
     assert.deepEqual(failures, []);
     console.log('Nexus web validado em',width,'px');
     await page.close();

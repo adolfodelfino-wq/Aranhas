@@ -1,3 +1,4 @@
+import {pages} from './editorial/site';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -7,6 +8,23 @@ export default defineConfig(() => {
   return {
     plugins: [
       react(),
+      {
+        name: 'editorial',
+        generateBundle(){
+          for(const [fileName,source] of Object.entries(pages())) this.emitFile({type:'asset',fileName,source});
+        },
+        configureServer(server){
+          server.middlewares.use((req,res,next)=>{
+            const url=new URL(req.url??'/','http://localhost').pathname.slice(1);
+            if(!url.startsWith('editorial/')&&url!=='sitemap.xml') return next();
+            const path=url.endsWith('/')?url+'index.html':url;
+            const file=pages()[path];
+            if(!file)return next();
+            res.setHeader('Content-Type',(path.endsWith('.xml')?'application/xml':path.endsWith('.json')?'application/json':'text/html')+'; charset=utf-8');
+            res.end(file);
+          });
+        }
+      },
       tailwindcss(),
       {
         name: 'ancora-private-entry',
