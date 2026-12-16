@@ -300,7 +300,7 @@ ${variation.formattedSummary}
               <button
                 type="button"
                 onClick={() => setShowSyntheticDemo(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded text-xs font-mono font-semibold transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded text-xs tabular-nums font-semibold transition-colors cursor-pointer shadow-2xs"
               >
                 <Eye className="w-4 h-4 text-blue-600" />
                 <span>Visualizar Demonstração Acadêmica (Dados Sintéticos)</span>
@@ -321,7 +321,7 @@ ${variation.formattedSummary}
             <button
               type="button"
               onClick={() => setShowSyntheticDemo(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded text-xs font-mono font-bold shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded text-xs tabular-nums font-bold shrink-0 cursor-pointer"
             >
               <EyeOff className="w-3.5 h-3.5" />
               <span>Ocultar Demonstração</span>
@@ -334,42 +334,42 @@ ${variation.formattedSummary}
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4">
             {/* 1. Instrumento & Datas */}
             <div className="bg-slate-50/80 border border-slate-200/80 p-3.5 rounded-lg space-y-1">
-              <span className="font-sans text-[11px] uppercase font-semibold text-slate-500 block">
+              <span className="font-sans text-xs uppercase font-semibold text-slate-500 block">
                 Instrumento & Período
               </span>
               <div className="text-sm font-bold text-slate-900 truncate" title={profile.scaleTitle}>
                 {profile.acronym}
               </div>
-              <span className="text-[11px] text-slate-500 block leading-tight">
+              <span className="text-xs text-slate-500 block leading-tight">
                 {firstConsult?.date || 'Início'} → {lastConsult?.date || 'Recente'} ({effectiveData.length} {effectiveData.length === 1 ? 'sessão' : 'sessões'})
               </span>
             </div>
 
             {/* 2. Escore Atual */}
             <div className="bg-slate-50/80 border border-slate-200/80 p-3.5 rounded-lg space-y-1">
-              <span className="font-sans text-[11px] uppercase font-semibold text-slate-500 block">
+              <span className="font-sans text-xs uppercase font-semibold text-slate-500 block">
                 Escore Atual {isDisplayingSynthetic ? '(Sintético)' : ''}
               </span>
-              <div className="text-xl font-bold font-mono text-slate-900">
+              <div className="text-xl font-bold tabular-nums text-slate-900">
                 {currentScore}{' '}
                 <span className="text-xs text-slate-400 font-normal">/ {profile.maxScore} pts</span>
               </div>
-              <span className="text-[11px] text-slate-600 font-medium truncate block">
+              <span className="text-xs text-slate-600 font-medium truncate block">
                 {lastConsult?.classification || 'Avaliação recente'}
               </span>
             </div>
 
             {/* 3. Alteração Absoluta em relação à aplicação anterior */}
             <div className="bg-slate-50/80 border border-slate-200/80 p-3.5 rounded-lg space-y-1">
-              <span className="font-sans text-[11px] uppercase font-semibold text-slate-500 block">
+              <span className="font-sans text-xs uppercase font-semibold text-slate-500 block">
                 Alteração vs. Anterior
               </span>
-              <div className="text-xl font-bold font-mono text-slate-900">
+              <div className="text-xl font-bold tabular-nums text-slate-900">
                 {diffFromPrevious !== null
                   ? `${diffFromPrevious > 0 ? `+${diffFromPrevious}` : diffFromPrevious} pts`
                   : '0 pts (Inicial)'}
               </div>
-              <span className="text-[11px] text-slate-500 truncate block">
+              <span className="text-xs text-slate-500 truncate block">
                 {variation.absoluteDifference !== 0
                   ? `${variation.absoluteDifference > 0 ? `+${variation.absoluteDifference}` : variation.absoluteDifference} pts desde início ${variation.relativeVariationText ? `(${variation.relativeVariationText})` : ''}`
                   : 'Linha de base de referência'}
@@ -386,14 +386,14 @@ ${variation.formattedSummary}
                   : 'bg-slate-50/80 border-slate-200/80 text-slate-800'
               }`}
             >
-              <span className="font-sans text-[11px] uppercase font-semibold block opacity-75">
+              <span className="font-sans text-xs uppercase font-semibold block opacity-75">
                 Trajetória Observada
               </span>
               <div className="text-xs font-bold truncate flex items-center gap-1.5 mt-0.5">
                 <ShieldCheck className="w-4 h-4 shrink-0 text-teal-700" />
                 <span className="truncate">{variation.clinicalMeaningText}</span>
               </div>
-              <span className="text-[11px] opacity-80 block truncate">
+              <span className="text-xs opacity-80 block truncate">
                 {variation.scoreDirectionText}
               </span>
             </div>
@@ -463,13 +463,13 @@ ${variation.formattedSummary}
                         const data = payload[0].payload;
                         return (
                           <div className="bg-white border border-slate-200/90 shadow-sm p-3 rounded-lg text-xs font-sans space-y-1 min-w-[160px]">
-                            <div className="text-[11px] font-medium text-slate-500">
+                            <div className="text-xs font-medium text-slate-500">
                               {data.name} · {data.data}
                             </div>
-                            <div className="text-sm font-semibold text-slate-900 font-mono">
+                            <div className="text-sm font-semibold text-slate-900 tabular-nums">
                               {data.score} <span className="text-xs font-normal text-slate-400">/ {data.maxScore} pts</span>
                             </div>
-                            <div className="text-[11px] font-medium text-teal-800 bg-teal-50 border border-teal-200/70 px-2 py-0.5 rounded inline-block">
+                            <div className="text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200/70 px-2 py-0.5 rounded inline-block">
                               {data.classification}
                             </div>
                           </div>
@@ -550,7 +550,7 @@ ${variation.formattedSummary}
                     fillOpacity={0.35}
                     strokeWidth={2}
                   />
-                  <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px', fontFamily: 'monospace' }} />
+                  <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px', fontFamily: 'inherit' }} />
                   <Tooltip
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
@@ -559,12 +559,12 @@ ${variation.formattedSummary}
                           <div className="bg-slate-900 text-white p-2.5 rounded text-xs shadow-lg space-y-1 font-sans max-w-xs">
                             <div className="font-bold text-amber-300">{itemPayload?.domain}</div>
                             {itemPayload?.description && (
-                              <div className="text-[11px] text-slate-300 italic pb-1 border-b border-slate-700">
+                              <div className="text-xs text-slate-300 italic pb-1 border-b border-slate-700">
                                 {itemPayload.description}
                               </div>
                             )}
                             {payload.map((p, idx) => (
-                              <div key={`payload-${p.name || idx}-${idx}`} className="flex justify-between gap-3 text-slate-200 font-mono pt-0.5">
+                              <div key={`payload-${p.name || idx}-${idx}`} className="flex justify-between gap-3 text-slate-200 tabular-nums pt-0.5">
                                 <span>{p.name}:</span>
                                 <strong className="text-white">
                                   {p.value} / {itemPayload?.fullMark} pts
@@ -593,7 +593,7 @@ ${variation.formattedSummary}
               <span className="font-semibold text-slate-800">
                 Alinhamento Metodológico: Escala ≠ Diagnóstico | Escore ≠ Conduta Automática
               </span>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 A evolução psicométrica reflete a trajetória dimensional de sintomas no tempo, auxiliando na avaliação da resposta terapêutica. A interpretação clínica deve ponderar tolerabilidade farmacológica, fatores psicossociais e funcionalidade global do paciente.
               </p>
             </div>

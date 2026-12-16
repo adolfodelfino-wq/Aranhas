@@ -175,11 +175,11 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
         {showDifferentialTable && (
           <div className="mt-5 pt-4 border-t border-slate-100 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-indigo-900 uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-indigo-900 tracking-wide flex items-center gap-1.5">
                 <Activity className="w-4 h-4 text-indigo-600" />
                 Diferenciação Clínica Maudsley (15ª Ed.): Síndrome de Retirada vs. Recaída do Transtorno de Base
               </h4>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-xs text-slate-500">
                 Evita falso diagnóstico de recaída e previne o reinício crônico desnecessário
               </span>
             </div>
@@ -219,7 +219,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
         {/* Collapsible: Equivalence Table */}
         {showFullEquivalenceTable && (
           <div className="mt-5 pt-4 border-t border-slate-100 overflow-x-auto">
-            <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-slate-800 tracking-wide mb-2 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-teal-600" />
               Matriz de Conversão em Relação a 10 mg de Diazepam Oral (Maudsley / Ashton)
             </h4>
@@ -249,7 +249,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                     </td>
                     <td className="py-2.5 px-3">{drug.halfLifeHours}</td>
                     <td className="py-2.5 px-3 text-slate-600">{drug.metabolism}</td>
-                    <td className="py-2.5 px-3 text-slate-500 text-[11px]">
+                    <td className="py-2.5 px-3 text-slate-500 text-xs">
                       {drug.availablePresentations.join('; ')}
                     </td>
                   </tr>
@@ -275,7 +275,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
             <div>
               <label
                 htmlFor="bzd-drug-select"
-                className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
+                className="block text-xs font-bold text-slate-700 tracking-wide mb-1.5"
               >
                 Medicamento em Uso
               </label>
@@ -298,7 +298,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
               <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="bzd-dose-input"
-                  className="text-xs font-bold text-slate-700 uppercase tracking-wider"
+                  className="text-xs font-bold text-slate-700 tracking-wide"
                 >
                   Dose Diária Atual (mg/dia)
                 </label>
@@ -400,11 +400,11 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
               </div>
               <div className="flex items-center justify-between text-xs pt-1 border-t border-teal-100">
                 <span className="text-teal-900 font-medium">Ritmo Programado (ASAM 2025):</span>
-                <span className="text-xs font-bold text-teal-900 font-mono">
+                <span className="text-xs font-bold text-teal-900 tabular-nums">
                   {plan.reductionPercentage}% a cada {plan.stepDurationWeeks} {plan.stepDurationWeeks === 1 ? 'sem.' : 'sem.'}
                 </span>
               </div>
-              <p className="text-[10px] text-teal-700 leading-tight">
+              <p className="text-xs text-teal-700 leading-tight">
                 Diretrizes ASAM (2025) e Maudsley (2024): Reduções percentuais proporcionais à dose remanescente. A etapa final consolida na menor dose viável para reavaliação clínica, sem forçar término para zero.
               </p>
             </div>
@@ -437,11 +437,11 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                 <div className="space-y-1">
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <span>Desmame Hiperbólico Maudsley (15ª Ed., 2025)</span>
-                    <span className="px-1.5 py-0.2 rounded text-[10px] bg-teal-100 text-teal-800 font-bold">
+                    <span className="px-1.5 py-0.2 rounded text-xs bg-teal-100 text-teal-800 font-bold">
                       Padrão Ouro 2025
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     Reduções proporcionais à dose remanescente (evita cortes fixos em mg). Protege a desocupação de receptores GABA-A e viabiliza a retirada sem sofrimento, especialmente com apresentações em gotas ou frações.
                   </p>
                 </div>
@@ -468,12 +468,12 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                     <span>Transição para Diazepam + Desmame Hiperbólico</span>
                     {(selectedDrug.halfLifeCategory === 'short' ||
                       selectedDrug.halfLifeCategory === 'ultrashort') && (
-                      <span className="px-1.5 py-0.2 rounded text-[10px] bg-amber-100 text-amber-800 font-semibold">
+                      <span className="px-1.5 py-0.2 rounded text-xs bg-amber-100 text-amber-800 font-semibold">
                         Recomendado p/ Meia-Vida Curta
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     Substitui em 2 etapas o fármaco por Diazepam (meia-vida de até 200h) para eliminar a fissura interdose (típica de Alprazolam e Zolpidem), seguido de redução hiperbólica.
                   </p>
                 </div>
@@ -498,9 +498,9 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                 <div className="space-y-1">
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <span>Desmame Linear Tradicional (Ashton Clássico)</span>
-                    <span className="text-[10px] text-slate-500 font-normal">Degraus fixos em mg</span>
+                    <span className="text-xs text-slate-500 font-normal">Degraus fixos em mg</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     Redução linear convencional de dose em mg. Atenção: pode precipitar sintomas de abstinência nos últimos degraus devido à desocupação acelerada de receptores.
                   </p>
                 </div>
@@ -531,8 +531,8 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                 }`}
               >
                 <div className="text-xs text-slate-900">Conservador</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">10% a cada 3 sem.</div>
-                <div className="text-[10px] text-teal-700 font-medium mt-1">Uso &gt; 1 ano / Idosos</div>
+                <div className="text-xs text-slate-500 mt-0.5">10% a cada 3 sem.</div>
+                <div className="text-xs text-teal-700 font-medium mt-1">Uso &gt; 1 ano / Idosos</div>
               </button>
 
               <button
@@ -549,8 +549,8 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                 }`}
               >
                 <div className="text-xs text-slate-900">Padrão</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">15% a cada 2 sem.</div>
-                <div className="text-[10px] text-teal-700 font-medium mt-1">ASAM Padrão</div>
+                <div className="text-xs text-slate-500 mt-0.5">15% a cada 2 sem.</div>
+                <div className="text-xs text-teal-700 font-medium mt-1">ASAM Padrão</div>
               </button>
 
               <button
@@ -567,15 +567,15 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                 }`}
               >
                 <div className="text-xs text-slate-900">Acelerado</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">20% a cada 1 sem.</div>
-                <div className="text-[10px] text-amber-700 font-medium mt-1">Uso &lt; 3 meses</div>
+                <div className="text-xs text-slate-500 mt-0.5">20% a cada 1 sem.</div>
+                <div className="text-xs text-amber-700 font-medium mt-1">Uso &lt; 3 meses</div>
               </button>
             </div>
 
             {/* Ajustes Finos Individualizáveis */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
               <div className="space-y-1">
-                <span className="text-[11px] font-semibold text-slate-700 block">
+                <span className="text-xs font-semibold text-slate-700 block">
                   Redução por Etapa (ASAM: 5% a 25%):
                 </span>
                 <div className="flex flex-wrap items-center gap-1">
@@ -597,7 +597,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
               </div>
 
               <div className="space-y-1">
-                <span className="text-[11px] font-semibold text-slate-700 block">
+                <span className="text-xs font-semibold text-slate-700 block">
                   Duração de Cada Etapa:
                 </span>
                 <div className="flex flex-wrap items-center gap-1">
@@ -622,7 +622,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
             {/* Patient-Led Tapering Callout */}
             <div className="p-3 bg-amber-50/60 border border-amber-200 rounded-lg flex items-start gap-2">
               <PauseCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-              <div className="text-[11px] text-amber-900 leading-relaxed">
+              <div className="text-xs text-amber-900 leading-relaxed">
                 <strong>Regra de Ouro (Patient-Led Tapering / ASAM 2025):</strong> Em caso de sintomas moderados de abstinência, <strong>PAUSAR</strong> a redução no degrau atual por 2 a 4 semanas até estabilização biológica. Nunca acelerar ou regredir para a dose cheia inicial.
               </div>
             </div>
@@ -635,7 +635,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
               <div>
-                <span className="text-xs font-bold text-teal-700 uppercase tracking-wider">
+                <span className="text-xs font-bold text-teal-700 tracking-wide">
                   Cronograma Maudsley de Desprescrição
                 </span>
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -682,28 +682,28 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
             {/* Metric Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Duração Estimada</span>
+                <span className="text-xs text-slate-500 tracking-wide block">Duração Estimada</span>
                 <span className="text-sm font-bold text-slate-900">~{plan.totalEstimatedWeeks} semanas</span>
               </div>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Número de Degraus</span>
+                <span className="text-xs text-slate-500 tracking-wide block">Número de Degraus</span>
                 <span className="text-sm font-bold text-slate-900">{plan.numberOfSteps} etapas</span>
               </div>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Equivalente Oral</span>
+                <span className="text-xs text-slate-500 tracking-wide block">Equivalente Oral</span>
                 <span className="text-sm font-bold text-teal-800">{plan.equivalentDiazepamMg} mg Diazepam</span>
               </div>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Ocupação Basal</span>
+                <span className="text-xs text-slate-500 tracking-wide block">Ocupação Basal</span>
                 <span className="text-sm font-bold text-teal-900">~{plan.baselineGabaReceptorOccupancy}% GABA-A</span>
               </div>
             </div>
 
             {/* Schedule Steps Table */}
             <div className="space-y-3 pt-2">
-              <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center justify-between">
+              <h4 className="text-xs font-bold text-slate-800 tracking-wide flex items-center justify-between">
                 <span>Passo a Passo das Consultas e Posologias</span>
-                <span className="text-[11px] font-normal text-slate-500">
+                <span className="text-xs font-normal text-slate-500">
                   {strategy === 'maudsley_hyperbolic'
                     ? 'Redução hiperbólica proporcional'
                     : 'Ajuste posológico progressivo'}
@@ -730,13 +730,13 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                           {step.stepNumber}
                         </span>
                         <span className="text-xs font-bold text-slate-900">{step.label}</span>
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-xs text-slate-500">
                           ({step.durationWeeks} {step.durationWeeks === 1 ? 'semana' : 'semanas'})
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-medium text-slate-500">
+                        <span className="text-xs font-medium text-slate-500">
                           GABA-A: <strong className="text-teal-800">~{step.estimatedGabaReceptorOccupancy}%</strong>
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -760,7 +760,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                         <div className="space-y-0.5">
                           <div className="font-semibold text-slate-900">{step.diazepamInstructions}</div>
                           {step.sourceDrugDoseMg > 0 && (
-                            <div className="text-slate-600 text-[11px]">{step.sourceDrugInstructions}</div>
+                            <div className="text-slate-600 text-xs">{step.sourceDrugInstructions}</div>
                           )}
                         </div>
                       ) : (
@@ -768,7 +768,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                           Posologia: {step.sourceDrugInstructions}
                         </div>
                       )}
-                      <div className="text-[11px] text-slate-500 italic">{step.clinicalNotes}</div>
+                      <div className="text-xs text-slate-500 italic">{step.clinicalNotes}</div>
                     </div>
                   </div>
                 ))}
@@ -796,7 +796,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
               {showPatientGuidance && (
                 <div className="mt-3 p-4 bg-teal-50/40 border border-teal-200 rounded-lg space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-teal-900 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-teal-900 tracking-wide">
                       Texto Pronto para Orientação ao Cidadão
                     </span>
                     <button
@@ -836,14 +836,14 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-red-950 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-red-950 tracking-wide">
                         Sinais de Alarme & Alertas Clínicos Críticos
                       </span>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-800">
+                      <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-red-100 text-red-800">
                         {plan.safetyWarnings.length} alertas
                       </span>
                     </div>
-                    <p className="text-[11px] text-red-800/80 truncate mt-0.5">
+                    <p className="text-xs text-red-800/80 truncate mt-0.5">
                       Regra de pausa guiada pelo paciente, risco de abstinência abrupta e critérios de Beers.
                     </p>
                   </div>
@@ -890,7 +890,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                       <span className="text-xs font-bold text-slate-900 block truncate">
                         Sintomas Esperados de Retirada
                       </span>
-                      <span className="text-[10px] text-slate-500 block truncate">
+                      <span className="text-xs text-slate-500 block truncate">
                         {plan.withdrawalSymptoms.length} tópicos (ansiedade, insônia de rebote, etc.)
                       </span>
                     </div>
@@ -934,7 +934,7 @@ export const BenzodiazepineTaperCalculator: React.FC<BenzodiazepineTaperCalculat
                       <span className="text-xs font-bold text-slate-900 block truncate">
                         Não-Farmacológicos (TCC-I & Sono)
                       </span>
-                      <span className="text-[10px] text-slate-500 block truncate">
+                      <span className="text-xs text-slate-500 block truncate">
                         {plan.nonPharmacologicalAdvice.length} condutas práticas para APS
                       </span>
                     </div>

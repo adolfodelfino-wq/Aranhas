@@ -123,7 +123,7 @@ export const PatientSelfFillModal: React.FC<PatientSelfFillModalProps> = ({
               <Smartphone className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[11px] font-medium text-teal-800 uppercase tracking-wider">
+              <div className="text-xs font-medium text-teal-800 tracking-wide">
                 Questionário do Paciente
               </div>
               <h2 className="text-base font-semibold text-slate-900">{scale.acronym} - {scale.title}</h2>
@@ -282,7 +282,7 @@ export const PatientSelfFillModal: React.FC<PatientSelfFillModalProps> = ({
             <div className="w-full bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-left text-xs">
               <div className="flex justify-between items-center border-b border-slate-200/80 pb-2">
                 <span className="text-slate-500 font-medium">Pontuação:</span>
-                <span className="font-mono font-semibold text-slate-900 text-sm">{result.totalScore} / {result.maxScore} pts</span>
+                <span className="tabular-nums font-semibold text-slate-900 text-sm">{result.totalScore} / {result.maxScore} pts</span>
               </div>
               <div className="flex justify-between items-center pt-1">
                 <span className="text-slate-500 font-medium">Classificação:</span>

@@ -129,10 +129,10 @@ export const EducationView: React.FC<EducationViewProps> = ({
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-teal-300 bg-teal-950 border border-teal-800/60 px-2.5 py-0.5 rounded-md">
+                <span className="text-xs font-bold text-teal-300 bg-teal-950 border border-teal-800/60 px-2.5 py-0.5 rounded-md">
                   {mat.topic}
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {mat.targetAudience}
                 </span>
               </div>
@@ -148,10 +148,10 @@ export const EducationView: React.FC<EducationViewProps> = ({
               {/* Ações Práticas */}
               {mat.practicalActions && mat.practicalActions.length > 0 && (
                 <div className="bg-slate-850 border border-slate-800 p-3 rounded-xl space-y-1.5 text-xs">
-                  <div className="font-semibold text-teal-400 text-[11px] uppercase tracking-wider">
+                  <div className="font-semibold text-teal-400 text-xs tracking-wide">
                     Ações Práticas Destaque:
                   </div>
-                  <ul className="space-y-1 text-slate-300 text-[11px]">
+                  <ul className="space-y-1 text-slate-300 text-xs">
                     {mat.practicalActions.slice(0, 3).map((act, idx) => (
                       <li key={`act-${mat.id}-${idx}`} className="flex items-start space-x-1.5">
                         <span className="text-teal-400 font-bold">•</span>
@@ -214,7 +214,7 @@ export const EducationView: React.FC<EducationViewProps> = ({
           <div className="bg-slate-900 border border-slate-800 text-slate-100 rounded-2xl p-6 w-full max-w-2xl shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3 shrink-0">
               <div>
-                <span className="text-[10px] font-bold text-teal-400 bg-teal-950 px-2 py-0.5 rounded border border-teal-800">
+                <span className="text-xs font-bold text-teal-400 bg-teal-950 px-2 py-0.5 rounded border border-teal-800">
                   {selectedMaterial.topic}
                 </span>
                 <h2 className="font-bold text-slate-100 text-base mt-1">
@@ -273,7 +273,7 @@ export const EducationView: React.FC<EducationViewProps> = ({
             </div>
 
             <div className="flex justify-between items-center pt-3 border-t border-slate-200 shrink-0">
-              <span className="text-[11px] text-slate-500 italic">
+              <span className="text-xs text-slate-500 italic">
                 Atenção Primária à Saúde · Medicina de Família e Comunidade (MFC e APS)
               </span>
 

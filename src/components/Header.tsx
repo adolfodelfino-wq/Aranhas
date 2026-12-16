@@ -1,3 +1,4 @@
+import type { CalculatorTabId } from '../utils/navigation';
 import { Moon, Sun } from 'lucide-react';
 import { guides, normal } from '../data/guides';
 import React, { useState, useEffect, useRef } from 'react';
@@ -35,7 +36,7 @@ interface HeaderProps {
   onLoadDemoPatient: () => void;
   onOpenAbout: () => void;
   onOpenAboutWithTab?: (tab: AboutModalTab) => void;
-  onNavigate?: (view: NavView) => void;
+  onNavigate?: (view: NavView, options?: {calcTab?:CalculatorTabId}) => void;
   onSelectScale?: (scaleId: string) => void;
   isSyncingCloud?: boolean;
   cloudSynced?: boolean;
@@ -66,6 +67,17 @@ export const Header: React.FC<HeaderProps> = ({
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const showSearch = () => {
+    setIsSearchFocused(true);
+    requestAnimationFrame(()=>inputRef.current?.focus());
+  };
+  const closeSearch = () => {
+    setIsSearchFocused(false);
+    setSearchQuery('');
+    if (triggerRef.current?.offsetWidth) triggerRef.current.focus();
+    else inputRef.current?.blur();
+  };
 
   useEffect(() => {
     setName(patient.name || '');
@@ -78,11 +90,10 @@ export const Header: React.FC<HeaderProps> = ({
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        inputRef.current?.focus();
-        setIsSearchFocused(true);
+        showSearch();
       }
-      if (e.key === 'Escape') {
-        setIsSearchFocused(false);
+      if (e.key === 'Escape' && searchRef.current?.contains(document.activeElement)) {
+        closeSearch();
       }
     };
     window.addEventListener('keydown', handleGlobalKeyDown);
@@ -92,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
   // Close search dropdown on click outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node) && !triggerRef.current?.contains(event.target as Node)) {
         setIsSearchFocused(false);
       }
     };
@@ -110,7 +121,9 @@ export const Header: React.FC<HeaderProps> = ({
     try { localStorage.setItem('nx-theme',next); } catch {}
   };
 
-  const clinicalCalculators = [
+  const filteredGuides=guides.filter(g=>normal([g.title,g.note,g.tags,'guia clínico'].join(' ')).includes(normal(searchQuery)));
+  const clinicalCalculators = ([
+    {id:'benzodiazepine', title:'Retirada de benzodiazepínicos', acronym:'BZD', category:'Redução gradual e desmame'},
     {
       id: 'antidepressant',
       title: 'Troca de Antidepressivos (Maudsley e Hayasaka)',
@@ -135,13 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
       acronym: 'ERG e Framingham',
       category: 'Risco Clínico e Prevenção',
     },
-  ].filter(
-    (c) =>
-      !searchQuery.trim() ||
-      (c.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (c.acronym || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (c.category || '').toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  ] as const).filter(c=>normal([c.title,c.acronym,c.category,'calculadora'].join(' ')).includes(normal(searchQuery)));
 
   const handleUpdateOnly = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -198,99 +205,60 @@ export const Header: React.FC<HeaderProps> = ({
       if (onSelectScale) onSelectScale(id);
       else onNavigate?.('scales');
     } else {
-      if (onNavigate) onNavigate('calculators');
+      const calc=clinicalCalculators.find(item=>item.id===id);
+      if (calc) onNavigate?.('calculators',{calcTab:calc.id});
     }
   };
 
   return (
-    <header className="bg-white text-slate-800 border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs w-full shrink-0">
+    <header className="nx-top bg-white text-slate-800 border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs w-full shrink-0">
       {/* Top Main Navigation Bar */}
-      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+      <div className="nx-top-row w-full max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
         <button type="button" className="nx-mode" onClick={switchMode} aria-pressed={dark}
           title={dark?'Ativar modo claro':'Ativar modo escuro'} aria-label={dark?'Ativar modo claro':'Ativar modo escuro'}>
           {dark?<Sun size={20}/>:<Moon size={20}/>}
         </button>
         <NexusLogo
           variant="full"
-          size="md"
+          size="lg"
           theme="light"
-          showBadge={true}
+          showBadge={false}
           onClick={() => onNavigate && onNavigate('dashboard')}
         />
 
-        {/* Global Central Quick Search Bar */}
-        <div ref={searchRef} className="relative flex-1 max-w-md hidden md:block">
+        <button type="button" ref={triggerRef} className="nx-lookup md:hidden" aria-label="Abrir busca"
+          onClick={()=>isSearchFocused?closeSearch():showSearch()} aria-expanded={isSearchFocused}>
+          {isSearchFocused?<X size={20}/>:<Search size={20}/>}
+        </button>
+        <div ref={searchRef} className={'nx-search relative flex-1 max-w-md '+(isSearchFocused?'is-open':'')}
+          onBlur={e=>{if(e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && e.relatedTarget!==triggerRef.current) setIsSearchFocused(false)}}>
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              ref={inputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setIsSearchFocused(true)}
-              placeholder="Buscar escalas ou guia clínico"
-              className="w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-slate-800 placeholder-slate-400 pl-10 pr-16 py-2 rounded-lg border border-slate-200 focus:border-teal-700 text-sm font-sans transition-all outline-hidden"
-            />
-            {searchQuery ? (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            ) : (
-              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 rounded border border-slate-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                Ctrl+K
-              </kbd>
-            )}
+            <Search size={17} className="absolute top-1/2 -translate-y-1/2 left-3 text-slate-500"/>
+            <input ref={inputRef} type="text" autoComplete="off" spellCheck={false} value={searchQuery}
+              aria-label="Buscar no Nexus" placeholder="Buscar no Nexus"
+              onChange={e=>setSearchQuery(e.target.value)} onFocus={()=>setIsSearchFocused(true)}
+              onClick={()=>setIsSearchFocused(true)}
+              onKeyDown={e=>{if(e.key==='Enter'&&isSearchFocused&&!e.nativeEvent.isComposing) {
+                e.preventDefault();searchRef.current?.querySelector<HTMLButtonElement>('.nx-matches button')?.click();
+              }}}
+              className="w-full bg-slate-50 text-slate-800 placeholder-slate-500 pl-10 pr-10 py-2 rounded-xl border border-slate-200 focus:border-teal-700"/>
+            {searchQuery?<button type="button" aria-label="Limpar busca" onClick={()=>{setSearchQuery('');showSearch()}}
+              className="absolute top-1/2 -translate-y-1/2 right-3"><X size={17}/></button>
+              :<kbd className="hidden lg:block absolute top-1/2 -translate-y-1/2 right-3 text-slate-500 text-xs pointer-events-none">Ctrl + K</kbd>}
           </div>
-
-          {/* Live Search Dropdown */}
-          {isSearchFocused && (searchQuery.trim() || isSearchFocused) && (
-            <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden z-50 text-slate-800 animate-in fade-in slide-in-from-top-1 duration-150 max-h-96 overflow-y-auto">
-              <div className="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                <span>{searchQuery ? `Resultados para "${searchQuery}"` : 'Instrumentos Clínicos Padronizados'}</span>
-                <span className="text-[10px] text-slate-400">ESC fecha</span>
-              </div>
-
-              {guides.filter(g=>normal([g.title,g.note,g.tags,'guia clínico'].join(' ')).includes(normal(searchQuery))).map(g=>
-                <button key={g.id} type="button" className="block w-full text-left text-sm font-semibold p-3 text-teal-800 hover:bg-teal-50 cursor-pointer" onClick={()=>{
-                  setSearchQuery(''); setIsSearchFocused(false); onNavigate?.(g.id);
-                }}>Guia · {g.title}</button>)}
-              {/* Escalas Clínicas */}
-              <div className="p-1.5">
-                <div className="px-2 py-1 text-[10px] font-semibold font-mono uppercase tracking-wider text-slate-400">
-                  Instrumentos Clínicos
-                </div>
-                {filteredScales.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => handleSelectTool('scale', s.id)}
-                    className="w-full text-left px-3 py-2 rounded hover:bg-slate-50 transition-colors flex items-center justify-between group cursor-pointer"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-xs text-slate-900 group-hover:text-teal-700">
-                          {s.acronym}
-                        </span>
-                        <span className="text-xs text-slate-700 font-normal">
-                          {s.title}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400 truncate max-w-md">
-                        {s.targetGroup}
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-mono bg-slate-100 text-slate-500 px-2 py-0.5 rounded">
-                      ~{s.estimatedMinutes || 2} min
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          {isSearchFocused&&<div className="nx-matches" role="region" aria-label="Resultados de busca">
+            {!filteredGuides.length&&!clinicalCalculators.length&&!filteredScales.length&&<p role="status" className="p-4">Nenhum resultado. Tente o nome de um guia, escala ou calculadora.</p>}
+            {filteredGuides.length>0&&<h3>Guias clínicos</h3>}
+            {filteredGuides.map(g=><button type="button" key={g.id} onClick={()=>{closeSearch();onNavigate?.(g.id)}}>
+              <img width="48" height="34" alt="" src={'/assets/'+g.image+'.webp'}/><span>{g.title}<small>{g.note}</small></span>
+            </button>)}
+            {clinicalCalculators.length>0&&<h3>Calculadoras</h3>}
+            {clinicalCalculators.map(c=><button type="button" key={c.id} onClick={()=>handleSelectTool('calc',c.id)}>
+              <Calculator size={17}/><span>{c.title}</span></button>)}
+            {filteredScales.length>0&&<h3>Instrumentos</h3>}
+            {filteredScales.map(s=><button key={s.id} type="button" onClick={()=>handleSelectTool('scale',s.id)}>
+              <ClipboardList size={17}/><span>{s.acronym}<small>{s.title}</small></span></button>)}
+          </div>}
         </div>
 
         {/* Right Section: Patient Card & Utility Buttons */}
@@ -299,21 +267,21 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => setIsOpenModal(true)}
-            className="bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 rounded-lg px-3 py-1.5 flex items-center gap-2.5 transition-colors text-left cursor-pointer min-h-[38px]"
+            aria-label="Gerenciar consulta" className="nx-patient bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 rounded-lg px-3 py-1.5 flex items-center gap-2.5 transition-colors text-left cursor-pointer min-h-[38px]"
             title={
               patient.prontuario
                 ? `Prontuário: ${patient.prontuario} ${cloudSynced ? '(Sincronizado na Nuvem)' : isSyncingCloud ? '(Sincronizando...)' : ''}`
-                : 'Identificar paciente ou gerenciar sessão'
+                : 'Gerenciar sessão'
             }
           >
             <div className="text-left min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className={`w-1.5 h-1.5 rounded-full ${patient.name ? 'bg-emerald-500' : 'bg-amber-500'} shrink-0`} />
-                <span className="font-mono text-[9px] uppercase tracking-wider text-slate-400 font-medium truncate">
+                <span className="tabular-nums text-xs tracking-wide text-slate-400 font-medium truncate">
                   {patient.name ? (patient.isDemo ? 'Demonstração' : 'Ativo') : 'Paciente'}
                 </span>
                 {!publicWeb && patient.prontuario && !patient.isDemo && (
-                  <span className="flex items-center text-[9px] font-mono text-slate-400 ml-1">
+                  <span className="flex items-center text-xs tabular-nums text-slate-400 ml-1">
                     {isSyncingCloud ? (
                       <Loader2 className="w-2.5 h-2.5 text-teal-600 animate-spin" />
                     ) : cloudSynced ? (
@@ -330,7 +298,7 @@ export const Header: React.FC<HeaderProps> = ({
                 )}
               </div>
               <span className="font-sans font-medium text-xs text-slate-800 block truncate max-w-[110px] sm:max-w-[170px]">
-                {patient.name ? `${patient.name} ${patient.age ? `(${patient.age}a)` : ''}` : 'Identificar...'}
+                {patient.name ? `${patient.name} ${patient.age ? `(${patient.age}a)` : ''}` : 'Gerenciar'}
               </span>
             </div>
 
@@ -344,7 +312,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Patient Edit / New Consultation Modal */}
       {isOpenModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 w-full max-w-md shadow-xl text-slate-900 space-y-5 animate-in fade-in duration-150">
+          <div role="dialog" aria-modal="true" aria-label="Gerenciar consulta" className="max-h-[92dvh] overflow-y-auto bg-white border border-slate-200 rounded-xl p-6 w-full max-w-md shadow-xl text-slate-900 space-y-5 animate-in fade-in duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <div className="bg-teal-50 p-2 rounded-lg text-teal-700">
@@ -352,10 +320,10 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
                 <div>
                   <h3 className="font-sans font-semibold text-base text-slate-900">
-                    Identificação do Paciente
+                    {publicWeb?'Sessão de consulta':'Identificação do paciente'}
                   </h3>
                   <p className="font-sans text-xs text-slate-500">
-                    Gerencie a sessão de atendimento clínico
+                    {publicWeb?'Os dados da consulta ficam apenas nesta aba. Recarregar limpa o rascunho.':'Gerencie a sessão de atendimento clínico'}
                   </p>
                 </div>
               </div>
@@ -370,13 +338,13 @@ export const Header: React.FC<HeaderProps> = ({
             <form onSubmit={handleUpdateOnly} className="space-y-4 font-sans text-xs">
               <div className="space-y-1">
                 <label className="text-xs font-medium text-slate-700">
-                  Nome Completo:
+                  {publicWeb?'Apelido da sessão':'Nome completo'}
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Ex: Maria da Silva"
+                  autoComplete="off" placeholder={publicWeb?"Ex. Consulta A":"Nome completo"}
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:bg-white focus:border-teal-700 focus:outline-none"
                   autoFocus
                 />
@@ -398,17 +366,17 @@ export const Header: React.FC<HeaderProps> = ({
 
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-slate-700">
-                    Prontuário ou Cartão SUS:
+                    {publicWeb?'Código local opcional':'Prontuário ou Cartão SUS'}
                   </label>
                   <input
                     type="text"
                     value={prontuario}
                     onChange={(e) => setProntuario(e.target.value)}
-                    placeholder="482019-2"
+                    autoComplete="off" placeholder={publicWeb?"Ex. A01":"482019-2"}
                     className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 font-medium focus:bg-white focus:border-teal-700 focus:outline-none"
                   />
-                  <p className="text-[10px] text-slate-400">
-                    {publicWeb ? 'Sessão local sem sincronização. Use um código não identificável.' : 'Ao informar o prontuário, o histórico longitudinal de escalas é resgatado e sincronizado automaticamente.'}
+                  <p className="text-xs text-slate-400">
+                    {publicWeb ? 'Evite nome, CPF, CNS e número de prontuário.' : 'Ao informar o prontuário, o histórico longitudinal de escalas é resgatado e sincronizado automaticamente.'}
                   </p>
                 </div>
               </div>
@@ -422,7 +390,7 @@ export const Header: React.FC<HeaderProps> = ({
                       setAge('');
                       setProntuario('');
                     }}
-                    className="text-[11px] text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                    className="text-xs text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
                   >
                     Limpar campos digitados
                   </button>
@@ -449,11 +417,11 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
 
                 <div className="pt-1 flex items-center justify-between border-t border-slate-100">
-                  <span className="text-[11px] text-slate-400 font-sans">Simulação didática:</span>
+                  <span className="text-xs text-slate-400 font-sans">Simulação didática:</span>
                   <button
                     type="button"
                     onClick={handleTriggerLoadDemo}
-                    className="py-1 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded text-[10px] font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200"
+                    className="py-1 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded text-xs tabular-nums font-medium flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200"
                     title="Preencher com caso clínico fictício demonstrativo"
                   >
                     <Sparkles className="w-3 h-3 text-amber-500" />

@@ -17,13 +17,13 @@ try {
     await page.route('**/*', route => {
       const url = new URL(route.request().url());
       if (url.origin === origin) return route.continue();
-      if (!['fonts.googleapis.com', 'fonts.gstatic.com'].includes(url.hostname)) failures.push(url.hostname);
+      failures.push(url.hostname);
       return route.abort();
     });
     await page.goto(origin);
     const main = page.locator('main');
     await main.getByRole('heading',{name:'Consulta em saúde mental'}).waitFor();
-    for (const art of ['escuta','mente','ansiedade','depressao','psicoterapia']) {
+    for (const art of ['nexus-vale','mente','ansiedade','depressao','psicoterapia']) {
       const img = main.locator('img[src="/assets/'+art+'.webp"]');
       await img.evaluate(el=>el.decode());
       assert.ok(await img.evaluate(async el=>{const actual=new Image();actual.src=el.currentSrc;await actual.decode();return actual.naturalWidth>=700}));
@@ -35,15 +35,34 @@ try {
       const box=el.getBoundingClientRect();
       const img=el.querySelector('img').getBoundingClientRect();
       const button=el.querySelector('button').getBoundingClientRect();
-      const faceLeft=img.x+img.width*.52,faceRight=img.x+img.width*.92;
+      const markStart=img.x+img.width*.52,markEnd=img.x+img.width*.92;
       return img.height>100 && Math.abs(img.width/img.height-2021/778)<.02 &&
-        faceLeft>box.left && faceRight<box.right && img.top>=box.top-1 &&
-        (button.right<faceLeft || button.bottom<=img.top+2) &&
+        markStart>box.left && markEnd<box.right && img.top>=box.top-1 &&
+        (button.right<markStart || button.bottom<=img.top+2) &&
         !performance.getEntriesByType('resource').some(r=>r.name.includes('/assets/hero/'));
     }));
-    console.log('Escuta sem seletor de cores, com os dois rostos visíveis em',width);
+    console.log('Monograma e ilustração visíveis em',width);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    const checkType = async () => {
+      await page.evaluate(async()=>{await document.fonts.ready});
+      assert.ok(await page.evaluate(()=>[...document.fonts].some(font=>font.family.includes('Source Sans 3') && font.status==='loaded')));
+      assert.equal(await page.locator('.font-mono').count(),0);
+      assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('main *,header *,footer *,nav *')).filter(el=>el.getClientRects().length && /monospace|jetbrains|courier/i.test(getComputedStyle(el).fontFamily)).map(el=>el.tagName).slice(0,5)),[]);
+      assert.ok(await page.locator('.nx-top-row').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    };
+    await checkType();
+    assert.equal(await page.locator('.nx-top img.nx-mark').getAttribute('src'),'/nexus.svg');
+    await page.locator('.nx-mark').first().evaluate(img=>img.decode());
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"),'https://nexusclinico.com.br/assets/nexus-clinico-aps.jpg');
+    if (width<768) await page.getByRole('button',{name:'Abrir busca'}).click();
+    else await page.keyboard.press('Control+k');
+    await page.getByLabel('Buscar no Nexus').fill('filtracao');
+    await page.locator('.nx-matches button').filter({hasText:'CKD-EPI'}).click();
+    await page.waitForURL(origin+'/calculadoras/egfr');
+    await page.locator('button[aria-selected=true]').filter({hasText:/TFG|CKD|Renal|Filtração/i}).first().waitFor();
+    await checkType();
+    await page.getByRole('link',{name:'Nexus Clínico, página inicial'}).click();
     await main.getByRole('button', {name:/Transtorno bipolar/}).click();
     const guide = origin + '/guias/transtorno-bipolar';
     await page.waitForURL(guide);
@@ -142,6 +161,7 @@ try {
     await button('Ativar modo claro').click();
     await page.goto(origin+'/escalas/phq-9');
     await page.locator('#scale-choice').waitFor();
+    await checkType();
     assert.equal(await page.locator('#scale-choice option').count(),21);
     await page.locator('#scale-choice').selectOption('mdq');
     await page.waitForURL(origin+'/escalas/mdq');
@@ -157,6 +177,7 @@ try {
     await page.goto(origin+'/eem');
     const ds=main.locator('button[data-domain]');
     await ds.first().waitFor();
+    await checkType();
     assert.equal(await ds.count(),13);
     for(const el of await ds.all()){
       const key=await el.getAttribute('data-domain');

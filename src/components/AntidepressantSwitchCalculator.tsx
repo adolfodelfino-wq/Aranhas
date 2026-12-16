@@ -82,7 +82,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
       <div className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase">
+            <span className="bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded text-xs tabular-nums font-semibold uppercase">
               Maudsley Prescribing (15ª Ed., 2025) & Hayasaka (2015)
             </span>
             <span className="text-xs text-slate-500 font-normal">
@@ -123,7 +123,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
                 Baseado em <strong>Hayasaka Y et al. (J Affect Disord, 2015)</strong> e Maudsley Prescribing Guidelines.
               </p>
             </div>
-            <span className="text-xs bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded font-mono font-semibold">
+            <span className="text-xs bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded tabular-nums font-semibold">
               Ref: Fluoxetina 40 mg/d
             </span>
           </div>
@@ -144,19 +144,19 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
                   <tr key={`ad-row-${idx}`} className="hover:bg-slate-50 transition-colors">
                     <td className="py-2 px-3 font-semibold text-slate-900">{row.drug}</td>
                     <td className="py-2 px-3">
-                      <span className="bg-slate-100 px-2 py-0.5 rounded text-[11px] text-slate-600 border border-slate-200">
+                      <span className="bg-slate-100 px-2 py-0.5 rounded text-xs text-slate-600 border border-slate-200">
                         {row.class}
                       </span>
                     </td>
-                    <td className="py-2 px-3 font-semibold text-teal-900 font-mono">{row.dose40Eq}</td>
+                    <td className="py-2 px-3 font-semibold text-teal-900 tabular-nums">{row.dose40Eq}</td>
                     <td className="py-2 px-3 text-slate-500">{row.halfLife}</td>
                     <td className="py-2 px-3">
                       {row.isPrimaryHayasaka ? (
-                        <span className="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">
+                        <span className="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">
                           Análise Primária (Hayasaka 2015)
                         </span>
                       ) : (
-                        <span className="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded">
+                        <span className="text-xs bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded">
                           Não avaliado em Hayasaka 2015
                         </span>
                       )}
@@ -175,11 +175,11 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
           {/* Drug 1 (Source) */}
           <div className="lg:col-span-5 space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-xs font-bold text-slate-800 tracking-wide flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                 <span>1. Medicação Atual (Desmame)</span>
               </label>
-              <span className="text-[11px] text-amber-800 font-semibold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+              <span className="text-xs text-amber-800 font-semibold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
                 {plan.sourceDrug.class}
               </span>
             </div>
@@ -210,7 +210,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
 
             {/* Doses Rápidas */}
             <div className="space-y-1.5">
-              <div className="text-[11px] text-slate-500 font-medium flex justify-between">
+              <div className="text-xs text-slate-500 font-medium flex justify-between">
                 <span>Dose Atual em Uso (mg/dia):</span>
                 <span className="text-slate-400">Faixa: {plan.sourceDrug.minTherapeuticDose} - {plan.sourceDrug.maxRecommendedDose} mg</span>
               </div>
@@ -237,7 +237,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
                   max={600}
                   value={sourceDose}
                   onChange={(e) => setSourceDose(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-white border border-slate-200 text-slate-900 rounded-lg px-3 py-1.5 text-xs font-mono focus:border-teal-700 outline-none"
+                  className="w-full bg-white border border-slate-200 text-slate-900 rounded-lg px-3 py-1.5 text-xs tabular-nums focus:border-teal-700 outline-none"
                   placeholder="Ou digite outra dose em mg"
                 />
               </div>
@@ -258,11 +258,11 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
           {/* Drug 2 (Target) */}
           <div className="lg:col-span-5 space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-slate-800 tracking-wide flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-teal-600"></span>
                 <span>2. Nova Medicação (Introdução)</span>
               </label>
-              <span className="text-[11px] text-teal-800 font-medium bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
+              <span className="text-xs text-teal-800 font-medium bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
                 {plan.targetDrug.class}
               </span>
             </div>
@@ -286,13 +286,13 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
 
             {/* Informações da Molécula Alvo */}
             <div className="space-y-1.5 pt-1">
-              <div className="text-[11px] text-slate-500 font-medium flex justify-between">
+              <div className="text-xs text-slate-500 font-medium flex justify-between">
                 <span>Doses Comerciais:</span>
-                <span className="text-teal-800 font-semibold font-mono">
+                <span className="text-teal-800 font-semibold tabular-nums">
                   {plan.targetDrug.standardDoses.join(', ')} mg
                 </span>
               </div>
-              <div className="text-[11px] text-slate-600 bg-white p-2 rounded border border-slate-200">
+              <div className="text-xs text-slate-600 bg-white p-2 rounded border border-slate-200">
                 <strong className="text-slate-800 font-medium">Meia-vida:</strong> {plan.targetDrug.halfLifeHours}
               </div>
             </div>
@@ -303,7 +303,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
         <div className="bg-slate-50 border border-slate-200 p-5 rounded-lg space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <div className="space-y-0.5">
-              <span className="text-[10px] text-slate-500 font-mono font-semibold uppercase tracking-wider">
+              <span className="text-xs text-slate-500 tabular-nums font-semibold tracking-wide">
                 Pareamento Farmacológico
               </span>
               <div className="text-base sm:text-lg font-semibold text-slate-900 flex items-center gap-2">
@@ -329,39 +329,39 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* Pilar 1: Dose de Introdução */}
             <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-1">
-              <span className="text-[10px] text-slate-500 font-mono font-semibold uppercase block">
+              <span className="text-xs text-slate-500 tabular-nums font-semibold uppercase block">
                 1. Dose de Introdução
               </span>
-              <div className="text-sm sm:text-base font-bold text-teal-900 font-mono">
+              <div className="text-sm sm:text-base font-bold text-teal-900 tabular-nums">
                 {plan.recommendedStartingDoseMg} mg/dia
               </div>
-              <p className="text-[11px] text-slate-500 leading-tight">
+              <p className="text-xs text-slate-500 leading-tight">
                 Dose inicial recomendada para introdução clínica segura na APS.
               </p>
             </div>
 
             {/* Pilar 2: Faixa Terapêutica de Referência */}
             <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-1">
-              <span className="text-[10px] text-slate-500 font-mono font-semibold uppercase block">
+              <span className="text-xs text-slate-500 tabular-nums font-semibold uppercase block">
                 2. Faixa Terapêutica (Maudsley 2025)
               </span>
-              <div className="text-sm sm:text-base font-bold text-slate-900 font-mono">
+              <div className="text-sm sm:text-base font-bold text-slate-900 tabular-nums">
                 {plan.referenceTherapeuticRange.min} a {plan.referenceTherapeuticRange.max} {plan.referenceTherapeuticRange.unit}
               </div>
-              <p className="text-[11px] text-slate-500 leading-tight">
+              <p className="text-xs text-slate-500 leading-tight">
                 {plan.referenceTherapeuticRange.clinicalNotes || 'Faixa de eficácia consensual em adultos.'}
               </p>
             </div>
 
             {/* Pilar 3: Equivalência em RCTs (Hayasaka 2015) */}
             <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-1">
-              <span className="text-[10px] text-slate-500 font-mono font-semibold uppercase block">
+              <span className="text-xs text-slate-500 tabular-nums font-semibold uppercase block">
                 3. Equivalência em RCTs (Hayasaka)
               </span>
-              <div className="text-sm sm:text-base font-bold text-slate-800 font-mono">
+              <div className="text-sm sm:text-base font-bold text-slate-800 tabular-nums">
                 {plan.estimatedEquivalence.available ? plan.estimatedEquivalence.valueText : 'Não disponível em RCTs'}
               </div>
-              <p className="text-[11px] text-slate-500 leading-tight">
+              <p className="text-xs text-slate-500 leading-tight">
                 {plan.estimatedEquivalence.available
                   ? 'Referência descritiva em ensaios clínicos (não constitui prescrição direta).'
                   : 'Fármaco não avaliado na meta-análise primária de Hayasaka (2015).'}
@@ -396,7 +396,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
                   {plan.hasValidatedProtocol ? `Estratégia Recomendada: ${plan.strategyTitle}` : 'Transição Individualizada'}
                 </span>
                 {plan.hasValidatedProtocol && (
-                  <span className="text-[10px] bg-white/80 px-2 py-0.5 rounded border border-slate-200 font-mono font-medium">
+                  <span className="text-xs bg-white/80 px-2 py-0.5 rounded border border-slate-200 tabular-nums font-medium">
                     ~{plan.durationWeeks} semanas
                   </span>
                 )}
@@ -468,16 +468,16 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
                     <td className="py-2.5 px-3 font-bold text-slate-900 bg-slate-50 whitespace-nowrap">
                       {step.periodLabel}
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-amber-900 bg-amber-50/40 font-medium">
+                    <td className="py-2.5 px-3 tabular-nums text-amber-900 bg-amber-50/40 font-medium">
                       {step.sourceDose}
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-blue-900 bg-blue-50/40 font-semibold">
+                    <td className="py-2.5 px-3 tabular-nums text-blue-900 bg-blue-50/40 font-semibold">
                       {step.targetDose}
                     </td>
                     <td className="py-2.5 px-3 leading-relaxed text-slate-800">
                       {step.clinicalAction}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-500 text-[11px] leading-relaxed">
+                    <td className="py-2.5 px-3 text-slate-500 text-xs leading-relaxed">
                       {step.symptomsToMonitor}
                     </td>
                   </tr>
@@ -508,7 +508,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3 shadow-xs">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
             <Activity className="w-4 h-4 text-teal-700" />
-            <h3 className="font-semibold text-slate-900 text-xs uppercase font-mono">
+            <h3 className="font-semibold text-slate-900 text-xs uppercase tabular-nums">
               Racional Farmacocinético & Dinâmico
             </h3>
           </div>
@@ -532,7 +532,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3 shadow-xs">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
             <ShieldAlert className="w-4 h-4 text-amber-600" />
-            <h3 className="font-bold text-slate-900 text-xs uppercase font-mono">
+            <h3 className="font-bold text-slate-900 text-xs uppercase tabular-nums">
               Sinais de Alerta & Monitoramento
             </h3>
           </div>
@@ -541,11 +541,11 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
             <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-1">
               <div className="flex items-center justify-between">
                 <strong className="text-slate-800">Síndrome de Descontinuação (FINISH):</strong>
-                <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                <span className="text-xs px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-900 border border-amber-300">
                   {plan.clinicalRisks.discontinuationSyndrome.risk}
                 </span>
               </div>
-              <p className="text-slate-500 text-[11px] leading-relaxed">
+              <p className="text-slate-500 text-xs leading-relaxed">
                 {plan.clinicalRisks.discontinuationSyndrome.note}
               </p>
             </div>
@@ -553,11 +553,11 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
             <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-1">
               <div className="flex items-center justify-between">
                 <strong className="text-slate-800">Risco Síndrome Serotoninérgica:</strong>
-                <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-blue-100 text-blue-900 border border-blue-300">
+                <span className="text-xs px-2 py-0.5 rounded font-bold bg-blue-100 text-blue-900 border border-blue-300">
                   {plan.clinicalRisks.serotoninSyndrome.risk}
                 </span>
               </div>
-              <p className="text-slate-500 text-[11px] leading-relaxed">
+              <p className="text-slate-500 text-xs leading-relaxed">
                 {plan.clinicalRisks.serotoninSyndrome.note}
               </p>
             </div>

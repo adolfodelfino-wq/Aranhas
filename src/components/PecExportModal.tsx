@@ -71,7 +71,7 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
+                <span className="tabular-nums text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
                   e-SUS APS · PEC
                 </span>
                 <span className="text-xs text-slate-500 font-normal">
@@ -113,7 +113,7 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
                 <Tag className="w-3.5 h-3.5 text-teal-600" />
                 Vincular Códigos de Problema ou Condição (CIAP-2 e CID-10)
               </label>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-xs text-slate-500">
                 {selectedCodes.length} código(s) anexado(s) à Avaliação
               </span>
             </div>
@@ -132,9 +132,9 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
                         : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
-                    <span className="font-mono font-semibold text-teal-800">{item.ciap2}</span>
+                    <span className="tabular-nums font-semibold text-teal-800">{item.ciap2}</span>
                     <span className="text-slate-400">·</span>
-                    <span className="font-mono text-slate-700">{item.cid10}</span>
+                    <span className="tabular-nums text-slate-700">{item.cid10}</span>
                     <span className="text-slate-600 hidden sm:inline">({item.label})</span>
                     {isSelected && <Check className="w-3 h-3 text-teal-700" />}
                   </button>
@@ -148,7 +148,7 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
             {/* S - Subjetivo */}
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-col justify-between space-y-2">
               <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                <span className="font-mono font-bold text-xs text-slate-900">
+                <span className="tabular-nums font-bold text-xs text-slate-900">
                   [S] SUBJETIVO (Queixa e HDA)
                 </span>
                 <button
@@ -177,7 +177,7 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
             {/* O - Objetivo */}
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-col justify-between space-y-2">
               <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                <span className="font-mono font-bold text-xs text-slate-900">
+                <span className="tabular-nums font-bold text-xs text-slate-900">
                   [O] OBJETIVO (EEM e Escalas)
                 </span>
                 <button
@@ -206,7 +206,7 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
             {/* A - Avaliação */}
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-col justify-between space-y-2">
               <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                <span className="font-mono font-bold text-xs text-slate-900">
+                <span className="tabular-nums font-bold text-xs text-slate-900">
                   [A] AVALIAÇÃO
                 </span>
                 <button
@@ -235,7 +235,7 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
             {/* P - Plano */}
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-col justify-between space-y-2">
               <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                <span className="font-mono font-bold text-xs text-slate-900">
+                <span className="tabular-nums font-bold text-xs text-slate-900">
                   [P] PLANO E CONDUTA
                 </span>
                 <button
@@ -281,7 +281,7 @@ export const PecExportModal: React.FC<PecExportModalProps> = ({
             <button
               type="button"
               onClick={handleCopyAll}
-              className="flex-1 sm:flex-initial px-5 py-2.5 bg-[#0D9488] hover:bg-[#0f766e] text-white rounded-md text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
+              className="flex-1 sm:flex-initial px-5 py-2.5 bg-[#0D9488] hover:bg-[#0f766e] text-white rounded-md text-xs font-bold tracking-wide flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
             >
               {copiedAll ? (
                 <>

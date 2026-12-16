@@ -206,7 +206,7 @@ Obrigado!`;
             <div>
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span>WhatsApp - Integração e Autoaplicação</span>
-                <span className="bg-teal-50 text-teal-700 text-[10px] font-mono px-2 py-0.5 rounded border border-teal-200">
+                <span className="bg-teal-50 text-teal-700 text-xs tabular-nums px-2 py-0.5 rounded border border-teal-200">
                   Opções A e B
                 </span>
               </h2>
@@ -228,7 +228,7 @@ Obrigado!`;
         <div className="flex border-b border-slate-200 bg-slate-50 px-4 pt-3 gap-2">
           <button
             onClick={() => setActiveTab('send')}
-            className={`pb-2.5 px-3 font-mono text-xs uppercase tracking-wider font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`pb-2.5 px-3 tabular-nums text-xs tracking-wide font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'send'
                 ? 'border-teal-600 text-teal-700'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -240,7 +240,7 @@ Obrigado!`;
 
           <button
             onClick={() => setActiveTab('import')}
-            className={`pb-2.5 px-3 font-mono text-xs uppercase tracking-wider font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`pb-2.5 px-3 tabular-nums text-xs tracking-wide font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'import'
                 ? 'border-teal-600 text-teal-700'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -257,7 +257,7 @@ Obrigado!`;
             {/* Patient Details & Scale Selection */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="font-mono text-[11px] uppercase font-bold text-slate-700 flex items-center gap-1">
+                <label className="tabular-nums text-xs uppercase font-bold text-slate-700 flex items-center gap-1">
                   <User className="w-3.5 h-3.5 text-teal-600" />
                   <span>Nome:</span>
                 </label>
@@ -271,7 +271,7 @@ Obrigado!`;
               </div>
 
               <div className="space-y-1">
-                <label className="font-mono text-[11px] uppercase font-bold text-slate-700 flex items-center gap-1">
+                <label className="tabular-nums text-xs uppercase font-bold text-slate-700 flex items-center gap-1">
                   <Phone className="w-3.5 h-3.5 text-teal-600" />
                   <span>WhatsApp:</span>
                 </label>
@@ -286,7 +286,7 @@ Obrigado!`;
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <label className="font-mono text-[11px] uppercase font-bold text-slate-700 flex items-center gap-1">
+                  <label className="tabular-nums text-xs uppercase font-bold text-slate-700 flex items-center gap-1">
                     <Globe className="w-3.5 h-3.5 text-teal-600" />
                     <span>Link Base:</span>
                   </label>
@@ -297,7 +297,7 @@ Obrigado!`;
                         setCustomDomain(window.location.origin);
                         localStorage.removeItem('nexus_custom_domain');
                       }}
-                      className="font-mono text-[10px] text-teal-700 hover:underline"
+                      className="tabular-nums text-xs text-teal-700 hover:underline"
                     >
                       Padrão
                     </button>
@@ -313,14 +313,14 @@ Obrigado!`;
                     }
                   }}
                   placeholder="https://..."
-                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600 font-mono text-[11px]"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600 tabular-nums text-xs"
                 />
               </div>
             </div>
 
             {/* Select Scale */}
             <div className="space-y-1.5">
-              <label className="font-mono text-[11px] uppercase font-bold text-slate-700 block">
+              <label className="tabular-nums text-xs uppercase font-bold text-slate-700 block">
                 Selecione a Escala a ser Enviada:
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -334,8 +334,8 @@ Obrigado!`;
                         : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
-                    <span className="font-bold text-xs font-mono">{s.acronym}</span>
-                    <span className="text-[10px] text-slate-500 truncate">{s.title}</span>
+                    <span className="font-bold text-xs tabular-nums">{s.acronym}</span>
+                    <span className="text-xs text-slate-500 truncate">{s.title}</span>
                   </button>
                 ))}
               </div>
@@ -343,9 +343,9 @@ Obrigado!`;
 
             {/* Script Presets Selector */}
             <div className="space-y-1.5 pt-1">
-              <label className="font-mono text-[11px] uppercase font-bold text-slate-700 flex items-center justify-between">
+              <label className="tabular-nums text-xs uppercase font-bold text-slate-700 flex items-center justify-between">
                 <span>Tom da Mensagem e Abordagem:</span>
-                <span className="text-[10px] text-teal-700 font-normal">Acolhimento APS</span>
+                <span className="text-xs text-teal-700 font-normal">Acolhimento APS</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                 <button
@@ -356,8 +356,8 @@ Obrigado!`;
                       : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white'
                   }`}
                 >
-                  <span className="block font-bold text-[11px]">1. Pré-Consulta</span>
-                  <span className="text-[10px] opacity-80 block mt-0.5">Preparatório e objetivo</span>
+                  <span className="block font-bold text-xs">1. Pré-Consulta</span>
+                  <span className="text-xs opacity-80 block mt-0.5">Preparatório e objetivo</span>
                 </button>
 
                 <button
@@ -368,8 +368,8 @@ Obrigado!`;
                       : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white'
                   }`}
                 >
-                  <span className="block font-bold text-[11px]">2. Cuidado e Evolução</span>
-                  <span className="text-[10px] opacity-80 block mt-0.5">Acompanhamento</span>
+                  <span className="block font-bold text-xs">2. Cuidado e Evolução</span>
+                  <span className="text-xs opacity-80 block mt-0.5">Acompanhamento</span>
                 </button>
 
                 <button
@@ -380,19 +380,19 @@ Obrigado!`;
                       : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white'
                   }`}
                 >
-                  <span className="block font-bold text-[11px]">3. Lembrete Breve</span>
-                  <span className="text-[10px] opacity-80 block mt-0.5">Mensagem Curta</span>
+                  <span className="block font-bold text-xs">3. Lembrete Breve</span>
+                  <span className="text-xs opacity-80 block mt-0.5">Mensagem Curta</span>
                 </button>
               </div>
             </div>
 
             {/* Message Preview Box */}
             <div className="space-y-1.5 pt-1">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
-                <span className="font-mono uppercase tracking-wider text-[11px]">Pré-visualização da Mensagem:</span>
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+                <span className="tabular-nums tracking-wide text-xs">Pré-visualização da Mensagem:</span>
                 <button
                   onClick={handleCopy}
-                  className="text-teal-700 hover:text-slate-900 flex items-center gap-1 font-mono font-bold text-xs cursor-pointer uppercase tracking-wider"
+                  className="text-teal-700 hover:text-slate-900 flex items-center gap-1 tabular-nums font-bold text-xs cursor-pointer tracking-wide"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-teal-600" />}
                   <span>{copied ? 'Copiado!' : 'Copiar Texto'}</span>
@@ -407,13 +407,13 @@ Obrigado!`;
             {/* Doctor Audio Script & Clinical Explanation Tip Box */}
             <div className="bg-teal-50/50 border border-teal-200 p-3.5 rounded-lg space-y-2 text-xs text-slate-700">
               <div className="flex items-center justify-between font-bold text-teal-800">
-                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase">
+                <span className="flex items-center gap-1.5 tabular-nums text-xs uppercase">
                   <Sparkles className="w-4 h-4 text-teal-600" />
                   <span>Roteiro de Fala ou Áudio para o Paciente:</span>
                 </span>
                 <button
                   onClick={() => setShowMedicalTips(!showMedicalTips)}
-                  className="font-mono text-[10px] text-teal-700 hover:underline cursor-pointer uppercase"
+                  className="tabular-nums text-xs text-teal-700 hover:underline cursor-pointer uppercase"
                 >
                   {showMedicalTips ? 'Ocultar' : 'Exibir'}
                 </button>
@@ -435,7 +435,7 @@ Obrigado!`;
                   onClose();
                   onOpenPatientSelfFill(selectedScaleId);
                 }}
-                className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg tabular-nums text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <Smartphone className="w-4 h-4 text-teal-600" />
                 <span>Simular Tela do Paciente</span>
@@ -445,7 +445,7 @@ Obrigado!`;
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-xs"
+                className="w-full sm:w-auto px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg tabular-nums font-bold text-xs tracking-wide flex items-center justify-center gap-2 transition-colors shadow-xs"
               >
                 <Send className="w-4 h-4" />
                 <span>Abrir no WhatsApp</span>
@@ -457,7 +457,7 @@ Obrigado!`;
           /* Import Tab */
           <div className="p-5 sm:p-6 space-y-4 text-xs">
             <div className="space-y-1.5">
-              <label className="font-mono text-[11px] uppercase font-bold text-slate-700 block">
+              <label className="tabular-nums text-xs uppercase font-bold text-slate-700 block">
                 1. Selecione a Escala Respondida:
               </label>
               <select
@@ -474,7 +474,7 @@ Obrigado!`;
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-mono text-[11px] uppercase font-bold text-slate-700 block">
+              <label className="tabular-nums text-xs uppercase font-bold text-slate-700 block">
                 2. Cole a Resposta Enviada pelo Paciente:
               </label>
               <textarea
@@ -482,7 +482,7 @@ Obrigado!`;
                 onChange={(e) => setImportText(e.target.value)}
                 rows={4}
                 placeholder="Exemplo 1: 2, 2, 2, 2, 1, 1, 1, 0, 0&#10;Exemplo 2: PHQ-9 respostas: [2, 2, 2, 2, 1, 1, 1, 0, 0]&#10;Exemplo 3: Cole todo o texto enviado pelo paciente"
-                className="w-full bg-white border border-slate-200 rounded-lg p-3 text-slate-800 font-mono text-xs focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600"
+                className="w-full bg-white border border-slate-200 rounded-lg p-3 text-slate-800 tabular-nums text-xs focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600"
               />
             </div>
 
@@ -502,7 +502,7 @@ Obrigado!`;
             <div className="pt-3 flex justify-end border-t border-slate-100">
               <button
                 onClick={handleParseAndImport}
-                className="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-mono font-bold uppercase tracking-wider rounded-lg text-xs flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
+                className="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white tabular-nums font-bold tracking-wide rounded-lg text-xs flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Importar para o Prontuário</span>

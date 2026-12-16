@@ -40,7 +40,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
     {
       id: 'soap' as const,
-      label: 'EEM + SOAP',
+      label: 'EEM e SOAP',
       icon: <FileText className="w-4 h-4" strokeWidth={1.75} />,
       badge: importedCount > 0 ? importedCount : undefined,
       isActive: isWorkstationActive,
@@ -86,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </span>
             <span>{{ dashboard:'Início',scales:'Escalas',soap:'SOAP',calculators:'Cálculo',bipolar:'Guias' }[item.id]}</span>
             {item.badge !== undefined && (
-              <span className="absolute top-0 right-0 font-mono text-[10px] px-1.5 rounded font-semibold bg-teal-100 text-teal-800">
+              <span className="absolute top-0 right-0 tabular-nums text-xs px-1.5 rounded font-semibold bg-teal-100 text-teal-800">
                 {item.badge}
               </span>
             )}
@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span className="truncate">{item.label}</span>
                 </div>
                 {item.badge !== undefined && (
-                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded font-medium bg-teal-50 text-teal-700 border border-teal-200/60 shrink-0">
+                  <span className="tabular-nums text-xs px-1.5 py-0.5 rounded font-medium bg-teal-50 text-teal-700 border border-teal-200/60 shrink-0">
                     {item.badge}
                   </span>
                 )}
@@ -132,7 +132,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Rodapé discreto da barra lateral */}
         <div className="pt-4 border-t border-slate-100">
           <p className="text-xs text-slate-600 leading-relaxed">
-            Nexus Clínico · Suporte à Decisão na APS
+            Saúde mental na APS
           </p>
         </div>
       </aside>
