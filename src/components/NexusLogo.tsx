@@ -25,22 +25,10 @@ export const NexusLogo: React.FC<NexusLogoProps> = ({
     xl: 'w-16 h-16',
   };
 
-  const imageSrc = '/logo.jpg';
-
   const logoIcon = (
-    <div
-      className={`relative ${sizeMap[size]} rounded-lg overflow-hidden flex items-center justify-center bg-slate-900 border border-slate-200/60 shadow-xs shrink-0 transition-opacity group-hover:opacity-90`}
-    >
-      <img
-        src={imageSrc}
-        alt="Nexus Clínico Logo"
-        referrerPolicy="no-referrer"
-        className="w-full h-full object-cover rounded-lg"
-        onError={(e) => {
-          (e.target as HTMLElement).style.display = 'none';
-        }}
-      />
-    </div>
+    <img src="/nexus.svg" width="44" height="44"
+      className={sizeMap[size]+' nx-mark shrink-0'}
+      alt={variant==='icon'?'Nexus Clínico':''}/>
   );
 
   if (variant === 'icon') {
@@ -57,24 +45,24 @@ export const NexusLogo: React.FC<NexusLogoProps> = ({
     <div className="flex flex-col min-w-0">
       <div className="flex items-center gap-1.5 sm:gap-2">
         <span
-          className={`font-sans font-semibold text-lg sm:text-xl tracking-tight leading-none truncate ${
+          className={`nx-wordmark leading-none truncate ${
             isLight ? 'text-slate-900' : 'text-white'
           }`}
         >
           Nexus{' '}
-          <span className={isLight ? 'text-teal-700 font-semibold' : 'text-teal-300 font-semibold'}>
+          <span className={isLight ? 'text-teal-700' : 'text-teal-300'}>
             Clínico
           </span>
         </span>
         {showBadge && (
           <span
-            className={`hidden md:inline-block font-mono text-[9px] font-medium uppercase tracking-wider px-1.5 py-0.2 rounded shrink-0 ${
+            className={`hidden xl:inline-block tabular-nums text-xs font-medium tracking-wide px-1.5 py-0.2 rounded shrink-0 ${
               isLight
                 ? 'bg-slate-100 text-slate-600 border border-slate-200/70'
                 : 'bg-teal-900/60 text-teal-200 border border-teal-700/60'
             }`}
           >
-            APS · SUS
+            APS
           </span>
         )}
       </div>
@@ -97,7 +85,7 @@ export const NexusLogo: React.FC<NexusLogoProps> = ({
           onClick();
         }}
         className={`flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0 min-w-0 ${className}`}
-        aria-label="Nexus Clínico - Página Inicial"
+        aria-label="Nexus Clínico, página inicial"
       >
         {logoIcon}
         {titleBlock}

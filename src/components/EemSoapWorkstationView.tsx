@@ -249,8 +249,9 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
       {/* 1. CABEÇALHO CLÍNICO DISCRETO */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
         <div>
+          <span className="nx-kicker">Registro clínico</span>
           <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
-            Exame mental e SOAP
+            Exame do estado mental e SOAP
           </h1>
           <p className="text-xs text-slate-500 font-normal mt-0.5">
             {patient.name} {patient.age ? `· ${patient.age} anos` : ''} {patient.prontuario ? `· Prontuário: ${patient.prontuario}` : ''}
@@ -334,9 +335,9 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
             <div className="flex items-center justify-between">
               <label
                 htmlFor="clinical-subjective-input"
-                className="text-xs font-semibold uppercase tracking-wider text-slate-600 flex items-center gap-1.5"
+                className="text-xs font-semibold tracking-wide text-slate-600 flex items-center gap-1.5"
               >
-                <span className="w-5 h-5 rounded bg-teal-100 text-teal-800 font-bold font-mono text-xs flex items-center justify-center shrink-0">S</span>
+                <span className="w-5 h-5 rounded bg-teal-100 text-teal-800 font-bold tabular-nums text-xs flex items-center justify-center shrink-0">S</span>
                 <span>Subjetivo</span>
               </label>
               {soapState.subjective.trim() && (
@@ -365,11 +366,11 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
           <section className="space-y-4 pt-3 border-t border-slate-200/60">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                <h2 className="text-xs font-semibold tracking-wide text-slate-700">
                   Exame do Estado Mental (EEM)
                 </h2>
                 <span className="text-xs text-slate-500">
-                  Abra apenas os domínios pertinentes para documentação
+                  Selecione os achados e complemente com texto livre.
                 </span>
               </div>
 
@@ -380,7 +381,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
                 title="Preencher padrão eutímico"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
-                <span>Padrão Eutímico</span>
+                <span>Padrão eutímico</span>
               </button>
             </div>
 
@@ -411,7 +412,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {hasFindings && (
-                          <span className="text-[11px] font-mono font-medium bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded">
+                          <span className="text-xs tabular-nums font-medium bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded">
                             {selectedValues.length || "Texto"}
                           </span>
                         )}
@@ -514,7 +515,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
           {/* INSTRUMENTOS APLICADOS NA CONSULTA */}
           <section className="space-y-3 pt-2 border-t border-slate-100">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <h2 className="text-xs font-semibold tracking-wide text-slate-500">
                 Instrumentos da Consulta
               </h2>
               <button
@@ -553,13 +554,13 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="font-semibold text-slate-900 truncate">{res.scaleTitle}</span>
-                          <span className="font-mono text-slate-500 shrink-0">
+                          <span className="tabular-nums text-slate-500 shrink-0">
                             {isIncomplete ? 'Incompleto' : `${res.totalScore}/${res.maxScore} pts`}
                           </span>
                           {res.date && <span className="text-slate-500 shrink-0">{res.date}</span>}
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className={`px-2 py-0.5 rounded border text-[11px] font-medium ${getSeverityBadgeClass(res.severityLevel)}`}>
+                          <span className={`px-2 py-0.5 rounded border text-xs font-medium ${getSeverityBadgeClass(res.severityLevel)}`}>
                             {res.classification}
                           </span>
                           {onDeleteScaleResult && (
@@ -640,7 +641,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-teal-100 text-teal-900 font-bold font-mono text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-md bg-teal-100 text-teal-900 font-bold tabular-nums text-xs flex items-center justify-center shrink-0">
                   S
                 </span>
                 <span>Subjetivo</span>
@@ -673,7 +674,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
           <div className="space-y-1.5 pt-3 border-t border-slate-100">
             <div className="flex items-center justify-between">
               <label htmlFor="soap-o-input" className="text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-sky-100 text-sky-900 font-bold font-mono text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-md bg-sky-100 text-sky-900 font-bold tabular-nums text-xs flex items-center justify-center shrink-0">
                   O
                 </span>
                 <span>Objetivo (EEM e Escalas)</span>
@@ -700,7 +701,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
           <div className="space-y-1.5 pt-3 border-t border-slate-100">
             <div className="flex items-center justify-between">
               <label htmlFor="soap-a-input" className="text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-amber-100 text-amber-950 font-bold font-mono text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-md bg-amber-100 text-amber-950 font-bold tabular-nums text-xs flex items-center justify-center shrink-0">
                   A
                 </span>
                 <span>Avaliação</span>
@@ -727,7 +728,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
           <div className="space-y-1.5 pt-3 border-t border-slate-100">
             <div className="flex items-center justify-between">
               <label htmlFor="soap-p-input" className="text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-emerald-100 text-emerald-950 font-bold font-mono text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-md bg-emerald-100 text-emerald-950 font-bold tabular-nums text-xs flex items-center justify-center shrink-0">
                   P
                 </span>
                 <span>Plano e Conduta</span>
@@ -751,7 +752,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
           </div>
 
           <div className="pt-2 text-center border-t border-slate-100">
-            <span className="text-[11px] text-slate-500 leading-tight">
+            <span className="text-xs text-slate-500 leading-tight">
               Nexus Clínico · Escala ≠ diagnóstico · Decisão permanece médica
             </span>
           </div>

@@ -109,7 +109,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
           <div className="bg-red-50 border border-red-500 text-red-900 p-3.5 rounded-lg text-xs flex items-start gap-3 shrink-0">
             <ShieldAlert className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
-              <p className="font-bold text-red-900 font-mono text-[11px] uppercase tracking-wider">Prioridade de avaliação clínica</p>
+              <p className="font-bold text-red-900 tabular-nums text-xs tracking-wide">Prioridade de avaliação clínica</p>
               <p className="text-red-900 leading-relaxed text-xs">
                 {warningMessage ||
                   'Avaliação clínica e manejo de segurança têm prioridade antes das orientações educativas.'}
@@ -125,7 +125,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
               <span>
                 Selecione ou edite as orientações potencialmente pertinentes para o caso.
               </span>
-              <span className="font-mono font-bold text-teal-700 text-[11px] bg-white px-2.5 py-0.5 rounded border border-teal-200">
+              <span className="tabular-nums font-bold text-teal-700 text-xs bg-white px-2.5 py-0.5 rounded border border-teal-200">
                 {suggestions.length} sugestões
               </span>
             </div>
@@ -155,7 +155,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
                             {item.title}
                           </span>
                           {item.isComboMatch && (
-                            <span className="bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-mono font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                            <span className="bg-teal-50 text-teal-700 border border-teal-200 text-xs tabular-nums font-bold px-2 py-0.5 rounded flex items-center gap-1">
                               <Sparkles className="w-3 h-3 text-teal-600" />
                               <span>Escala + EEM</span>
                             </span>
@@ -170,7 +170,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
 
                     <button
                       onClick={() => toggleEditing(item.id)}
-                      className={`px-2.5 py-1 rounded font-mono text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1 transition-colors shrink-0 cursor-pointer shadow-xs ${
+                      className={`px-2.5 py-1 rounded tabular-nums text-xs font-semibold tracking-wide flex items-center gap-1 transition-colors shrink-0 cursor-pointer shadow-xs ${
                         item.isEditing
                           ? 'bg-teal-600 text-white'
                           : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
@@ -185,7 +185,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
                   {/* Área de Edição da Frase do SOAP */}
                   {item.isEditing && (
                     <div className="bg-slate-50 p-3 rounded-lg border border-teal-300 space-y-1.5">
-                      <label className="font-mono text-[11px] uppercase font-bold text-teal-700 flex items-center gap-1">
+                      <label className="tabular-nums text-xs uppercase font-bold text-teal-700 flex items-center gap-1">
                         <span>Texto para o Plano (P):</span>
                       </label>
                       <textarea
@@ -198,7 +198,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
                   )}
 
                   {/* Informação Discreta: "Por que apareceu?" */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
                     <button
                       onClick={() =>
                         setExpandedReasonId(
@@ -217,7 +217,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
                     </button>
 
                     {item.matchedSources.length > 0 && (
-                      <div className="flex items-center gap-1 text-slate-500 font-mono text-[10px]">
+                      <div className="flex items-center gap-1 text-slate-500 tabular-nums text-xs">
                         {item.matchedSources.map((src, i) => (
                           <span
                             key={`src-${item.id}-${i}`}
@@ -233,7 +233,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
                   {expandedReasonId === item.id && (
                     <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
                       <p className="font-semibold text-slate-900">{item.reasonText}</p>
-                      <p className="text-[11px] text-slate-500 font-mono">
+                      <p className="text-xs text-slate-500 tabular-nums">
                         Fontes: {item.matchedSources.join(' + ') || 'Diretrizes APS'}.
                       </p>
                     </div>
@@ -248,7 +248,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
         {step === 2 && (
           <div className="space-y-4 overflow-y-auto pr-1 flex-1">
             <div className="bg-teal-50 border border-teal-200 p-4 rounded-lg text-xs text-slate-800 space-y-1">
-              <p className="font-bold flex items-center gap-1.5 text-teal-800 font-mono text-[11px] uppercase">
+              <p className="font-bold flex items-center gap-1.5 text-teal-800 tabular-nums text-xs uppercase">
                 <CheckCircle className="w-4 h-4 text-teal-600" />
                 <span>Resumo das orientações selecionadas</span>
               </p>
@@ -258,7 +258,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
             </div>
 
             <div className="bg-slate-50 border border-slate-200 p-4 rounded-lg space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-500 border-b border-slate-200 pb-2 uppercase">
+              <div className="flex items-center justify-between text-xs tabular-nums font-bold text-slate-500 border-b border-slate-200 pb-2 uppercase">
                 <span>Texto Gerado para o Plano (P):</span>
                 <span className="text-teal-700">
                   {selectedCount} de {suggestions.length} confirmadas
@@ -276,7 +276,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
               )}
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 p-3 rounded-lg text-[11px] text-slate-600 space-y-1">
+            <div className="bg-slate-50 border border-slate-200 p-3 rounded-lg text-xs text-slate-600 space-y-1">
               <p className="font-semibold text-slate-900">Confirmação Médica:</p>
               <p>
                 O conteúdo é registrado no SOAP apenas após o clique de confirmação.
@@ -289,14 +289,14 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
         <div className="flex items-center justify-between pt-3.5 border-t border-slate-100 shrink-0">
           {step === 1 ? (
             <>
-              <span className="font-mono text-xs text-slate-500">
+              <span className="tabular-nums text-xs text-slate-500">
                 {selectedCount} de {suggestions.length} selecionadas
               </span>
 
               <div className="flex gap-2.5">
                 <button
                   onClick={onClose}
-                  className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
+                  className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg tabular-nums text-xs font-semibold tracking-wide transition-colors cursor-pointer shadow-xs"
                 >
                   Ignorar todas
                 </button>
@@ -304,7 +304,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
                 <button
                   onClick={() => setStep(2)}
                   disabled={selectedCount === 0}
-                  className={`px-4 py-2 rounded-lg font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer ${
+                  className={`px-4 py-2 rounded-lg tabular-nums text-xs font-bold tracking-wide flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer ${
                     selectedCount > 0
                       ? 'bg-teal-600 hover:bg-teal-700 text-white'
                       : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
@@ -319,7 +319,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
             <>
               <button
                 onClick={() => setStep(1)}
-                className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg tabular-nums text-xs font-semibold tracking-wide flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Voltar</span>
@@ -328,7 +328,7 @@ export const ContextualEducationModal: React.FC<ContextualEducationModalProps> =
               <button
                 onClick={handleFinalConfirm}
                 disabled={!formattedPlanText}
-                className={`px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all shadow-xs cursor-pointer ${
+                className={`px-5 py-2.5 rounded-lg tabular-nums text-xs font-bold tracking-wide flex items-center gap-2 transition-all shadow-xs cursor-pointer ${
                   formattedPlanText
                     ? 'bg-teal-600 hover:bg-teal-700 text-white'
                     : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'

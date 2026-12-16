@@ -26,9 +26,9 @@ export function ConsultationHero({ hasDraft, patientName, onResume, onStart }: H
         {patientName && <p className="break-words">Em atendimento · {patientName}</p>}
       </div>
       <div className="nx-scene" aria-hidden="true">
-        <img className="nx-illustration" src="/assets/escuta.webp"
-          srcSet="/assets/escuta-compacta.webp 1140w, /assets/escuta.webp 2021w"
-          sizes="(max-width: 760px) 135vw, (max-width: 1450px) 78vw, 1152px"
+        <img className="nx-illustration" src="/assets/nexus-vale.webp"
+          srcSet="/assets/nexus-vale-mobile.webp 1140w, /assets/nexus-vale.webp 2021w"
+          sizes="(max-width: 760px) 170vw, (max-width: 1450px) 78vw, 1152px"
           alt="" width="2021" height="778" fetchPriority="high"/>
       </div>
     </section>

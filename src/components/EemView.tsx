@@ -135,7 +135,7 @@ export const EemView: React.FC<EemViewProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded uppercase tracking-wider border border-teal-200">
+              <span className="text-xs tabular-nums font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded tracking-wide border border-teal-200">
                 Semiologia Psiquiátrica APS
               </span>
               <span className="text-xs text-slate-500 font-medium">
@@ -154,7 +154,7 @@ export const EemView: React.FC<EemViewProps> = ({
           <button
             type="button"
             onClick={handleRequestStandard}
-            className={`self-start md:self-auto px-4 py-2 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition-all border cursor-pointer shadow-xs shrink-0 ${
+            className={`self-start md:self-auto px-4 py-2 rounded-lg tabular-nums text-xs font-semibold tracking-wide flex items-center gap-2 transition-all border cursor-pointer shadow-xs shrink-0 ${
               resetFeedback
                 ? 'bg-teal-600 text-white border-teal-600'
                 : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
@@ -198,7 +198,7 @@ export const EemView: React.FC<EemViewProps> = ({
                 <div>
                   <h2 className="font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2.5">
                     <span>{domain.title}</span>
-                    <span className="font-mono text-[11px] bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded font-bold">
+                    <span className="tabular-nums text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded font-bold">
                       {selectedValues.length} selecionado{selectedValues.length > 1 ? 's' : ''}
                     </span>
                   </h2>
@@ -255,7 +255,7 @@ export const EemView: React.FC<EemViewProps> = ({
         {/* Descritores Livres e Observações Complementares */}
         <div className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-3 shadow-xs">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded uppercase tracking-wider border border-teal-200">
+            <span className="text-xs tabular-nums font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded tracking-wide border border-teal-200">
               Campo Livre
             </span>
             <h2 className="text-sm font-bold text-slate-800">
@@ -292,7 +292,7 @@ export const EemView: React.FC<EemViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenEducationSuggestions}
-                className="px-3.5 py-2.5 bg-white hover:bg-slate-50 text-teal-700 border border-teal-200 rounded-md font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="px-3.5 py-2.5 bg-white hover:bg-slate-50 text-teal-700 border border-teal-200 rounded-md tabular-nums text-xs font-bold tracking-wide flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <Sparkles className="w-3.5 h-3.5 text-teal-600" />
                 <span>Sugestões Clínicas</span>
@@ -302,7 +302,7 @@ export const EemView: React.FC<EemViewProps> = ({
             <button
               type="button"
               onClick={handleCopyEem}
-              className="px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-md font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+              className="px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-md tabular-nums text-xs font-semibold tracking-wide flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copiado!' : 'Copiar Síntese'}</span>
@@ -320,7 +320,7 @@ export const EemView: React.FC<EemViewProps> = ({
         </div>
 
         <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-          <p className="text-xs text-slate-800 font-mono leading-relaxed whitespace-pre-wrap">
+          <p className="text-xs text-slate-800 tabular-nums leading-relaxed whitespace-pre-wrap">
             {eemSummaryText}
           </p>
         </div>

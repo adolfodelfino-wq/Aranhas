@@ -84,6 +84,7 @@ export const App: React.FC = () => {
   }, [selectedScaleId, selectedCalcTab]);
 
   const handleSelectScale = useCallback((scaleId: string) => {
+    window.scrollTo(0,0);
     setOpenCharts(false);
     setSelectedScaleId(scaleId);
     setCurrentView('scales');
@@ -555,7 +556,7 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-teal-700 selection:text-white w-full max-w-full overflow-x-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-teal-700 selection:text-white w-full max-w-full overflow-x-clip">
       {/* Top Header */}
       <Header
         currentView={currentView}

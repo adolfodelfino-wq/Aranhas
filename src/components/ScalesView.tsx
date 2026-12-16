@@ -341,7 +341,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                   <span className="font-semibold text-sm text-emerald-900">
                     Resultado incluído no Objetivo
                   </span>
-                  <span className="text-xs bg-emerald-100 text-emerald-800 font-mono px-2 py-0.5 rounded">
+                  <span className="text-xs bg-emerald-100 text-emerald-800 tabular-nums px-2 py-0.5 rounded">
                     {patientAutoAppliedNotification.timestamp}
                   </span>
                 </div>
@@ -361,7 +361,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
         )}
 
         {/* Tabs Navigation */}
-        <div className="flex border-b border-slate-200 pt-1 gap-2 text-xs font-medium overflow-x-auto no-scrollbar">
+        <div className="nx-subnav flex border-b border-slate-200 pt-1 gap-2 text-sm font-medium overflow-x-auto">
           <button
             onClick={() => setActiveTab('calculator')}
             className={`py-3 px-3.5 border-b-2 transition-all flex items-center gap-1.5 cursor-pointer shrink-0 min-h-[44px] ${
@@ -451,7 +451,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
             <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+                  <span className="tabular-nums text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
                     Item {currentStepIndex + 1} de {scale.questions.length}
                   </span>
                   <span className="text-xs text-slate-500 font-normal hidden sm:inline">
@@ -480,7 +480,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
               {/* Clickable Question Number Quick-Jump Pills */}
               <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">
-                <span className="text-[11px] font-mono text-slate-400 font-semibold mr-1">
+                <span className="text-xs tabular-nums text-slate-400 font-semibold mr-1">
                   Itens:
                 </span>
                 {scale.questions.map((q, idx) => {
@@ -493,7 +493,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                       key={q.id}
                       onClick={() => setCurrentStepIndex(idx)}
                       title={`Ir para item ${idx + 1}: ${q.text.slice(0, 30)}...`}
-                      className={`min-w-[28px] h-7 px-1.5 rounded text-xs font-mono font-bold transition-all flex items-center justify-center cursor-pointer border ${
+                      className={`min-w-[28px] h-7 px-1.5 rounded text-xs tabular-nums font-bold transition-all flex items-center justify-center cursor-pointer border ${
                         isCurrent
                           ? 'bg-white text-teal-800 border-teal-600 shadow-xs ring-2 ring-teal-200'
                           : isAnswered && val > 0
@@ -589,7 +589,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                     <span>Anterior</span>
                   </button>
 
-                  <div className="text-xs font-mono text-slate-400">
+                  <div className="text-xs tabular-nums text-slate-400">
                     {currentStepIndex + 1} / {scale.questions.length}
                   </div>
 
@@ -627,7 +627,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               <div className="text-center space-y-1 py-4 bg-slate-50/80 rounded-lg border border-slate-200/80">
                 {scale.questions.filter((q) => answers[q.id] !== undefined).length === 0 ? (
                   <>
-                    <div className="font-mono text-3xl sm:text-4xl font-normal text-slate-400 tracking-tight">
+                    <div className="tabular-nums text-3xl sm:text-4xl font-normal text-slate-400 tracking-tight">
                       -{' '}
                       <span className="text-sm font-normal text-slate-400">
                         / {computedResult.maxScore} pts
@@ -639,7 +639,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                   </>
                 ) : !scale.questions.every((q) => answers[q.id] !== undefined) ? (
                   <>
-                    <div className="font-mono text-3xl sm:text-4xl font-semibold text-slate-700 tracking-tight">
+                    <div className="tabular-nums text-3xl sm:text-4xl font-semibold text-slate-700 tracking-tight">
                       {computedResult.totalScore}
                       <span className="text-sm text-slate-400 font-normal"> pts (provisório)</span>
                     </div>
@@ -649,7 +649,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                   </>
                 ) : (
                   <>
-                    <div className="font-mono text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+                    <div className="tabular-nums text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                       {computedResult.totalScore}
                       <span className="text-xl sm:text-2xl text-slate-400 font-normal">
                         {' '}
@@ -667,14 +667,14 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               {scale.questions.filter((q) => answers[q.id] !== undefined).length === 0 ? (
                 <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 text-center text-xs space-y-0.5">
                   <span className="font-semibold text-slate-700 block">Ainda não respondido</span>
-                  <span className="text-slate-500 block text-[11px]">
+                  <span className="text-slate-500 block text-xs">
                     Selecione as opções dos itens para iniciar a avaliação.
                   </span>
                 </div>
               ) : !scale.questions.every((q) => answers[q.id] !== undefined) ? (
                 <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 text-center text-xs space-y-1">
                   <span className="font-semibold text-slate-700 block">Preenchimento em andamento</span>
-                  <span className="text-[11px] text-slate-500 block leading-relaxed">
+                  <span className="text-xs text-slate-500 block leading-relaxed">
                     Pontuação e classificação definitiva retidas. Faltam {scale.questions.length - scale.questions.filter((q) => answers[q.id] !== undefined).length} {scale.questions.length - scale.questions.filter((q) => answers[q.id] !== undefined).length === 1 ? 'questão' : 'questões'} para o resultado final.
                   </span>
                 </div>
@@ -719,9 +719,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                           {dims.map((d, i) => {
                             const isFull = d.score === d.max;
                             return (
-                              <div key={`dim-${i}`} className="flex items-center justify-between text-[11px] bg-white px-2 py-1 rounded border border-slate-200">
+                              <div key={`dim-${i}`} className="flex items-center justify-between text-xs bg-white px-2 py-1 rounded border border-slate-200">
                                 <span className="text-slate-700 font-medium">{d.name}</span>
-                                <span className={`font-mono font-semibold ${isFull ? 'text-emerald-700' : 'text-slate-800'}`}>
+                                <span className={`tabular-nums font-semibold ${isFull ? 'text-emerald-700' : 'text-slate-800'}`}>
                                   {d.score}/{d.max} pts
                                 </span>
                               </div>
@@ -868,7 +868,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                       </span>
                       {step.badge && (
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-medium ${
+                          className={`px-2 py-0.5 rounded text-xs font-medium ${
                             step.badgeType === 'danger'
                               ? 'bg-red-200/70 text-red-800'
                               : step.badgeType === 'warning'
@@ -900,7 +900,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {scale.monitoringGoals.map((goal, idx) => (
                   <div key={`goal-${idx}`} className="bg-slate-50 border border-slate-200 p-3.5 rounded-md space-y-1">
-                    <span className="font-bold text-slate-900 font-mono text-[11px] block">
+                    <span className="font-bold text-slate-900 tabular-nums text-xs block">
                       • {goal.title}
                     </span>
                     <p className="text-slate-700 leading-relaxed">{goal.description}</p>
@@ -958,7 +958,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                       : 'bg-emerald-50 border-emerald-200 text-emerald-950'
                   }`}
                 >
-                  <div className="flex items-center gap-2 font-bold font-mono text-[11px] uppercase">
+                  <div className="flex items-center gap-2 font-bold tabular-nums text-xs uppercase">
                     {pearl.type === 'pitfall' && <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />}
                     {pearl.type === 'evidence' && <BookOpen className="w-4 h-4 text-blue-700 shrink-0" />}
                     {pearl.type === 'pearl' && <Sparkles className="w-4 h-4 text-emerald-700 shrink-0" />}
@@ -966,7 +966,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                   </div>
                   <p className="text-slate-800">{pearl.text}</p>
                   {pearl.reference && (
-                    <div className="text-[10px] font-mono text-slate-500 pt-1 border-t border-slate-200/60">
+                    <div className="text-xs tabular-nums text-slate-500 pt-1 border-t border-slate-200/60">
                       <strong>Referência:</strong> {pearl.reference}
                     </div>
                   )}
@@ -1003,19 +1003,19 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
           <div className="space-y-3 text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-md border border-slate-200">
             <div>
-              <span className="font-bold font-mono text-slate-900 block text-[11px] uppercase mb-0.5">
+              <span className="font-bold tabular-nums text-slate-900 block text-xs uppercase mb-0.5">
                 Referência Original:
               </span>
               <p className="text-slate-800">{scale.referenceCitation || 'Estudo clínico de validação original.'}</p>
             </div>
             <div className="pt-2 border-t border-slate-200">
-              <span className="font-bold font-mono text-slate-900 block text-[11px] uppercase mb-0.5">
+              <span className="font-bold tabular-nums text-slate-900 block text-xs uppercase mb-0.5">
                 Validação e Adaptação Transcultural no Brasil:
               </span>
               <p className="text-slate-800">{scale.validationInfo || 'Confira a versão, a população e as condições de aplicação no manual original.'}</p>
             </div>
             <div className="pt-2 border-t border-slate-200">
-              <span className="font-bold font-mono text-slate-900 block text-[11px] uppercase mb-0.5">
+              <span className="font-bold tabular-nums text-slate-900 block text-xs uppercase mb-0.5">
                 Pontos de Corte e Critérios Normativos:
               </span>
               <p className="text-slate-800">{scale.cutoffInfo || 'Consulte os intervalos de pontuação.'}</p>
@@ -1049,8 +1049,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
       )}
       {/* Clinical Disclaimer Footer */}
       <footer className="pt-4 pb-2 text-center">
-        <p className="text-xs text-slate-400 font-mono tracking-wide">
-          Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão permanece médica
+        <p className="text-xs text-slate-400 tabular-nums tracking-wide">
+          Interprete o resultado em conjunto com a história e o exame clínico.
         </p>
       </footer>
     </div>

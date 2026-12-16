@@ -197,11 +197,11 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
   return (
     <div className="nx-clinic w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6 py-1 font-sans">
       {/* Header Banner */}
-      <div className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="space-y-4">
         <div className="nx-mast nx-calculator"><div><span>Apoio à decisão</span><h1>Calculadoras clínicas</h1>
           <p>Psicofármacos, função renal e risco cardiovascular</p></div></div>
         {/* Tabs Navigation */}
-        <nav aria-label="Abas de calculadoras médicas" className="flex border-b border-slate-200 pt-1 gap-2 text-xs font-medium overflow-x-auto no-scrollbar">
+        <nav aria-label="Abas de calculadoras médicas" className="nx-subnav flex border-b border-slate-200 pt-1 gap-2 text-sm font-medium overflow-x-auto">
           <button
             type="button"
             onClick={() => handleTabChange('antidepressant')}
@@ -356,7 +356,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     <span className="font-semibold text-slate-800 block">
                       Paciente em Primeiro Episódio Psicótico (PEP)
                     </span>
-                    <span className="text-[11px] text-slate-500 block leading-relaxed">
+                    <span className="text-xs text-slate-500 block leading-relaxed">
                       Sensibilidade biológica aumentada a doses reduzidas e maior risco de efeitos extrapiramidais e metabólicos.
                     </span>
                   </div>
@@ -378,7 +378,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
                     <span>Aviso de Farmacovigilância: Clozapina</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     A estimativa de CPZE tem finalidade descritiva de carga de exposição. É expressamente contraindicada qualquer substituição ou transição automática orientada por equivalências matemáticas. O fármaco exige controle hematológico regular (risco de agranulocitose).
                   </p>
                 </div>
@@ -391,14 +391,14 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     <Info className="w-4 h-4 text-blue-700 shrink-0" />
                     <span>Particularidade Clínica: Primeiro Episódio Psicótico</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     {apDetailedResult.firstEpisodeNotice}
                   </p>
                 </div>
               )}
 
               {/* Nota Metodológica Sucinta */}
-              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-slate-600 leading-relaxed text-[11px]">
+              <div className="bg-slate-50 p-3 rounded border border-slate-200 text-slate-600 leading-relaxed text-xs">
                 <strong>Metodologia Científica:</strong> O Nexus adota o método de Dose Média Clássica de <em>Leucht et al. (2015)</em> como estimativa principal, complementado pelo método de Dose Mínima Eficaz (<em>Leucht et al., 2014</em>) e Consenso Internacional (<em>Gardner et al., 2010</em>). O método DDD (<em>Leucht et al., 2016</em>) é apresentado exclusivamente como informação de utilização populacional.
               </div>
             </div>
@@ -407,10 +407,10 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
           {/* Right Column: Result, Independent Methods & SOAP (lg:col-span-5) */}
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-md space-y-4 lg:sticky lg:top-20">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-bold tracking-wide text-slate-500">
                 Resultado do Escore
               </span>
-              <span className="text-xs font-mono text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+              <span className="text-xs tabular-nums text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
                 CPZE
               </span>
             </div>
@@ -419,14 +419,14 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             <div className="text-center space-y-1 py-3 bg-slate-50 rounded-lg border border-slate-200/80">
               {apDetailedResult?.primaryResult ? (
                 <>
-                  <div className="font-mono text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+                  <div className="tabular-nums text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                     {apDetailedResult.primaryResult.equivalentCpzeMg}
                     <span className="text-base text-slate-500 font-normal"> mg/dia</span>
                   </div>
                   <div className="text-xs font-medium text-slate-600">
                     Equivalente em Clorpromazina (CPZE)
                   </div>
-                  <div className="text-[10px] text-teal-800 font-semibold pt-0.5">
+                  <div className="text-xs text-teal-800 font-semibold pt-0.5">
                     Método Principal: Dose Média Clássica (Leucht et al., 2015)
                   </div>
                 </>
@@ -435,7 +435,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                   <div className="text-sm font-bold text-slate-700">
                     Dado Primário Não Disponível
                   </div>
-                  <div className="text-[11px] text-slate-500 max-w-xs mx-auto mt-1">
+                  <div className="text-xs text-slate-500 max-w-xs mx-auto mt-1">
                     Este fármaco não possui coeficiente de dose média em RCTs na Tabela 1 de Leucht (2015).
                   </div>
                 </div>
@@ -444,7 +444,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
 
             {/* Métodos Comparativos Independentes (Seção Secundária) */}
             <div className="space-y-2 pt-1 border-t border-slate-100">
-              <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-slate-700 tracking-wide block">
                 Métodos Comparativos Independentes:
               </span>
 
@@ -457,21 +457,21 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     >
                       <div>
                         <div className="font-semibold text-slate-800">{comp.methodName}</div>
-                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5">
+                        <div className="text-xs text-slate-500 leading-tight mt-0.5">
                           {comp.sourceTableOrSection} • {comp.referenceCitation}
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="font-mono font-bold text-slate-900">
+                        <span className="tabular-nums font-bold text-slate-900">
                           {comp.equivalentCpzeMg}
                         </span>
-                        <span className="text-[10px] text-slate-500 block">mg CPZE</span>
+                        <span className="text-xs text-slate-500 block">mg CPZE</span>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-[11px] text-slate-500 italic p-2 bg-slate-50 rounded">
+                <div className="text-xs text-slate-500 italic p-2 bg-slate-50 rounded">
                   Sem dados comparativos independentes disponíveis para este fármaco.
                 </div>
               )}
@@ -483,11 +483,11 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     <span className="font-semibold text-slate-700">
                       Utilização Populacional (DDD - Leucht 2016):
                     </span>
-                    <span className="font-mono font-semibold text-slate-800">
+                    <span className="tabular-nums font-semibold text-slate-800">
                       ~{apDetailedResult.dddComplementaryInfo.equivalentCpzeMg} mg CPZE
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-500 mt-0.5 leading-relaxed">
+                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
                     Unidade técnica de consumo populacional (OMS); não reflete equivalência de dose clínica individual.
                   </p>
                 </div>
@@ -495,16 +495,16 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             </div>
 
             {/* Limitação de Dose-Resposta (Furukawa 2026 / Leucht) */}
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-600 leading-relaxed">
+            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded text-xs text-slate-600 leading-relaxed">
               <strong>Nota Clínica (Furukawa 2026):</strong> As curvas de resposta clínica e saturação D2 não são lineares entre os fármacos. A equivalência CPZE informa a exposição teórica aproximada e não deve ser usada para substituição direta de prescrição.
             </div>
 
             {/* Texto Estruturado para SOAP */}
             <div className="space-y-1 text-xs text-slate-700 bg-slate-50 p-3 rounded border border-slate-200">
-              <span className="font-sans font-semibold uppercase text-[11px] block text-slate-600">
+              <span className="font-sans font-semibold uppercase text-xs block text-slate-600">
                 Registro para Prontuário (SOAP):
               </span>
-              <p className="leading-relaxed text-[11px]">{apResult.soapText}</p>
+              <p className="leading-relaxed text-xs">{apResult.soapText}</p>
             </div>
 
             {/* Botões de Ação */}
@@ -546,7 +546,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
 
             <div className="space-y-4 text-xs">
               <div className="space-y-1.5">
-                <label className="font-mono font-bold uppercase text-slate-700">
+                <label className="tabular-nums font-bold uppercase text-slate-700">
                   Creatinina Sérica (mg/dL):
                 </label>
                 <input
@@ -559,7 +559,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-mono font-bold uppercase text-slate-700">
+                <label className="tabular-nums font-bold uppercase text-slate-700">
                   Idade do Paciente (anos):
                 </label>
                 <input
@@ -571,7 +571,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-mono font-bold uppercase text-slate-700">
+                <label className="tabular-nums font-bold uppercase text-slate-700">
                   Sexo Biológico:
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -609,16 +609,16 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
           {/* Right Column: Sticky Result (lg:col-span-5) */}
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs space-y-5 lg:sticky lg:top-20">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <span className="font-sans text-xs font-medium uppercase tracking-wider text-slate-500">
+              <span className="font-sans text-xs font-medium tracking-wide text-slate-500">
                 Resultado do Escore
               </span>
-              <span className="font-mono text-xs text-slate-400">
+              <span className="tabular-nums text-xs text-slate-400">
                 CKD-EPI 2021
               </span>
             </div>
 
             <div className="text-center space-y-1 py-3 bg-slate-50 rounded-lg border border-slate-200/80">
-              <div className="font-mono text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+              <div className="tabular-nums text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                 {egfrResult.value}
                 <span className="text-base text-slate-400 font-normal"> mL/min/1.73m²</span>
               </div>
@@ -632,7 +632,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             </div>
 
             <div className="space-y-1.5 text-xs text-slate-700 bg-slate-50 p-3 rounded border border-slate-200">
-              <span className="font-sans font-semibold uppercase text-[11px] block text-slate-600">
+              <span className="font-sans font-semibold uppercase text-xs block text-slate-600">
                 Texto para Prontuário:
               </span>
               <p className="leading-relaxed">{egfrResult.soapText}</p>
@@ -666,7 +666,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
           <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                <span className="tabular-nums text-xs font-bold tracking-wide text-slate-500 block">
                   Método de Estimativa de Risco Cardiovascular:
                 </span>
                 <span className="text-xs text-slate-700 font-medium">
@@ -722,7 +722,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     <Stethoscope className="w-4 h-4 text-teal-700" />
                     <span>1. Parâmetros Clínicos Basais</span>
                   </h2>
-                  <span className="font-mono text-[11px] text-slate-500">
+                  <span className="tabular-nums text-xs text-slate-500">
                     {cvCalcMode === 'lipid' ? 'Modo Lipídico' : cvCalcMode === 'bmi' ? 'Modo IMC (APS)' : 'Estratificação Direta'}
                   </span>
                 </div>
@@ -730,7 +730,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                 <div className="space-y-4 text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <label className="font-mono font-bold uppercase text-slate-700">
+                      <label className="tabular-nums font-bold uppercase text-slate-700">
                         Idade (30 a 74 anos):
                       </label>
                       <input
@@ -744,7 +744,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-mono font-bold uppercase text-slate-700">
+                      <label className="tabular-nums font-bold uppercase text-slate-700">
                         Sexo Biológico:
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -776,7 +776,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <label className="font-mono font-bold uppercase text-slate-700">
+                      <label className="tabular-nums font-bold uppercase text-slate-700">
                         Pressão Arterial Sistólica (PAS em mmHg):
                       </label>
                       <input
@@ -788,7 +788,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-mono font-bold uppercase text-slate-700">
+                      <label className="tabular-nums font-bold uppercase text-slate-700">
                         Tratamento Anti-hipertensivo Atual:
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -822,7 +822,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                   {cvCalcMode === 'lipid' && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 bg-blue-50/50 p-3 rounded border border-blue-100">
                       <div className="space-y-1.5">
-                        <label className="font-mono font-bold uppercase text-slate-700">
+                        <label className="tabular-nums font-bold uppercase text-slate-700">
                           Colesterol Total (mg/dL):
                         </label>
                         <input
@@ -834,7 +834,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="font-mono font-bold uppercase text-slate-700">
+                        <label className="tabular-nums font-bold uppercase text-slate-700">
                           HDL-Colesterol (mg/dL):
                         </label>
                         <input
@@ -850,7 +850,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                   {cvCalcMode === 'bmi' && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 bg-teal-50/50 p-3 rounded border border-teal-100">
                       <div className="space-y-1.5">
-                        <label className="font-mono font-bold uppercase text-slate-700">
+                        <label className="tabular-nums font-bold uppercase text-slate-700">
                           Peso Corporal (kg):
                         </label>
                         <input
@@ -863,7 +863,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="font-mono font-bold uppercase text-slate-700">
+                        <label className="tabular-nums font-bold uppercase text-slate-700">
                           Estatura (cm):
                         </label>
                         <input
@@ -927,14 +927,14 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                   )}
                 </button>
 
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   A presença de qualquer uma dessas condições dispensa o cálculo do escore e categoriza diretamente o paciente em Alto ou Muito Alto Risco.
                 </p>
 
                 {(showDirectRiskSection || cvCalcMode === 'direct') && (
                   <div className="space-y-2 pt-2 border-t border-slate-100 text-xs">
                     <div className="space-y-1.5">
-                      <span className="font-mono text-[10px] font-bold text-red-700 uppercase tracking-wider block">
+                      <span className="tabular-nums text-xs font-bold text-red-700 tracking-wide block">
                         Muito Alto Risco (Meta LDL &lt; 50 mg/dL):
                       </span>
                       <label className="flex items-start gap-2 p-2 rounded bg-red-50/60 border border-red-200 cursor-pointer">
@@ -963,7 +963,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     </div>
 
                     <div className="space-y-1.5 pt-2">
-                      <span className="font-mono text-[10px] font-bold text-orange-700 uppercase tracking-wider block">
+                      <span className="tabular-nums text-xs font-bold text-orange-700 tracking-wide block">
                         Alto Risco Direto (Meta LDL &lt; 70 mg/dL):
                       </span>
                       <label className="flex items-start gap-2 p-2 rounded bg-orange-50/60 border border-orange-200 cursor-pointer">
@@ -1038,7 +1038,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                   )}
                 </button>
 
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Na presença de 1 ou mais fatores agravantes, o paciente inicialmente de <strong>Risco Intermediário</strong> é reclassificado para <strong>ALTO RISCO</strong>.
                 </p>
 
@@ -1115,7 +1115,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                   )}
                 </button>
 
-                <p className="text-[11px] text-slate-600">
+                <p className="text-xs text-slate-600">
                   Vigilância metabólica para usuários de antipsicóticos de 2ª geração e portadores de transtornos mentais graves (Consenso ADA / APA).
                 </p>
 
@@ -1136,7 +1136,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
 
                       {usesHighRiskAntipsychotic && (
                         <div className="pl-6 space-y-1.5">
-                          <label className="font-mono text-[11px] font-bold text-slate-600 uppercase">
+                          <label className="tabular-nums text-xs font-bold text-slate-600 uppercase">
                             Selecione o Antipsicótico:
                           </label>
                           <select
@@ -1174,17 +1174,17 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             {/* Right Column: Sticky Result & Decision Support (lg:col-span-5) */}
             <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-md space-y-5 lg:sticky lg:top-20">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
+                <span className="tabular-nums text-xs font-bold tracking-wide text-slate-500">
                   Escore de Risco Cardiovascular
                 </span>
-                <span className="font-mono text-xs text-slate-400">
+                <span className="tabular-nums text-xs text-slate-400">
                   SBC / Framingham
                 </span>
               </div>
 
               {/* Numerical Score Block */}
               <div className="text-center space-y-1 py-4 bg-slate-50 rounded-lg border border-slate-200/80">
-                <div className="font-mono text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+                <div className="tabular-nums text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                   {cvResult.value}
                 </div>
                 <div className="text-xs font-sans font-medium text-slate-500">
@@ -1204,24 +1204,24 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                     : 'bg-emerald-50 text-emerald-900 border-emerald-300'
                 }`}
               >
-                <div className="uppercase tracking-wider font-semibold text-sm">
+                <div className="tracking-wide font-semibold text-sm">
                   {cvResult.riskLabel}
                 </div>
-                <p className="font-normal text-[11px] leading-relaxed opacity-90">
+                <p className="font-normal text-xs leading-relaxed opacity-90">
                   {cvResult.interpretation}
                 </p>
               </div>
 
               {/* Reclassification Badges */}
               {cvResult.isReclassified && (
-                <div className="bg-amber-50 border border-amber-300 text-amber-900 p-2.5 rounded text-[11px] font-medium flex items-center gap-2">
+                <div className="bg-amber-50 border border-amber-300 text-amber-900 p-2.5 rounded text-xs font-medium flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>Reclassificado para <strong>ALTO RISCO</strong> por fatores agravantes da SBC.</span>
                 </div>
               )}
 
               {cvResult.isDirectRisk && (
-                <div className="bg-red-50 border border-red-300 text-red-900 p-2.5 rounded text-[11px] font-medium flex items-center gap-2">
+                <div className="bg-red-50 border border-red-300 text-red-900 p-2.5 rounded text-xs font-medium flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4 text-red-700 shrink-0" />
                   <span>Classificação por <strong>Estratificação Direta da SBC</strong>.</span>
                 </div>
@@ -1229,35 +1229,35 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
 
               {/* Clinical Targets Table (SBC) */}
               <div className="space-y-2 border border-slate-200 rounded-lg p-3.5 bg-slate-50/70 text-xs">
-                <span className="font-sans text-[11px] font-semibold uppercase text-slate-700 block border-b border-slate-200 pb-1">
+                <span className="font-sans text-xs font-semibold uppercase text-slate-700 block border-b border-slate-200 pb-1">
                   Metas Terapêuticas & Condutas (SBC):
                 </span>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="bg-white p-2 rounded border border-slate-200">
-                    <span className="text-slate-500 block text-[10px] uppercase font-mono">Meta de LDL-C:</span>
+                    <span className="text-slate-500 block text-xs uppercase tabular-nums">Meta de LDL-C:</span>
                     <strong className="text-slate-900 font-bold">{cvResult.ldlTarget}</strong>
                   </div>
 
                   <div className="bg-white p-2 rounded border border-slate-200">
-                    <span className="text-slate-500 block text-[10px] uppercase font-mono">Meta Não-HDL:</span>
+                    <span className="text-slate-500 block text-xs uppercase tabular-nums">Meta Não-HDL:</span>
                     <strong className="text-slate-900 font-bold">{cvResult.nonHdlTarget}</strong>
                   </div>
 
                   <div className="bg-white p-2 rounded border border-slate-200 sm:col-span-2">
-                    <span className="text-slate-500 block text-[10px] uppercase font-mono">Meta Pressórica (PA):</span>
+                    <span className="text-slate-500 block text-xs uppercase tabular-nums">Meta Pressórica (PA):</span>
                     <strong className="text-slate-900 font-bold">{cvResult.bpTarget}</strong>
                   </div>
                 </div>
 
-                <div className="space-y-1 pt-1 text-[11px]">
+                <div className="space-y-1 pt-1 text-xs">
                   <div>
-                    <span className="text-slate-500 font-mono text-[10px] uppercase block">Estatina Recomendada:</span>
+                    <span className="text-slate-500 tabular-nums text-xs uppercase block">Estatina Recomendada:</span>
                     <p className="text-slate-800 font-medium leading-tight">{cvResult.statinRecommendation}</p>
                   </div>
 
                   <div>
-                    <span className="text-slate-500 font-mono text-[10px] uppercase block">Antiagregação (AAS):</span>
+                    <span className="text-slate-500 tabular-nums text-xs uppercase block">Antiagregação (AAS):</span>
                     <p className="text-slate-800 font-medium leading-tight">{cvResult.aspirinRecommendation}</p>
                   </div>
                 </div>
@@ -1266,12 +1266,12 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
               {/* Mental Health Surveillance Plan (if active) */}
               {cvResult.metabolicMonitoringPlan && (
                 <div className="space-y-2 border border-teal-200 rounded-lg p-3.5 bg-teal-50/60 text-xs">
-                  <span className="font-mono text-[11px] font-bold uppercase text-teal-800 flex items-center gap-1.5 border-b border-teal-200 pb-1">
+                  <span className="tabular-nums text-xs font-bold uppercase text-teal-800 flex items-center gap-1.5 border-b border-teal-200 pb-1">
                     <Flame className="w-3.5 h-3.5 text-teal-700" />
                     <span>Plano de Vigilância Metabólica (ADA / APA na APS):</span>
                   </span>
 
-                  <ul className="space-y-1.5 text-[11px] text-slate-800 list-disc list-inside leading-tight">
+                  <ul className="space-y-1.5 text-xs text-slate-800 list-disc list-inside leading-tight">
                     {cvResult.metabolicMonitoringPlan.map((step, idx) => (
                       <li key={`cv-step-${idx}`} className="pl-1 font-medium">{step}</li>
                     ))}
@@ -1281,10 +1281,10 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
 
               {/* Text for SOAP record */}
               <div className="space-y-1.5 text-xs text-slate-700 bg-slate-50 p-3 rounded border border-slate-200">
-                <span className="font-mono font-bold uppercase text-[11px] block">
+                <span className="tabular-nums font-bold uppercase text-xs block">
                   Texto Formatado para Prontuário (SOAP):
                 </span>
-                <pre className="leading-relaxed whitespace-pre-wrap font-sans text-[11px] max-h-40 overflow-y-auto bg-white p-2 rounded border border-slate-200 text-slate-800">
+                <pre className="leading-relaxed whitespace-pre-wrap font-sans text-xs max-h-40 overflow-y-auto bg-white p-2 rounded border border-slate-200 text-slate-800">
                   {cvResult.soapText}
                 </pre>
               </div>
@@ -1310,7 +1310,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
                 {onOpenEvidenceModal && (
                   <button
                     onClick={onOpenEvidenceModal}
-                    className="w-full py-1.5 text-slate-500 hover:text-slate-800 text-[11px] font-mono flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                    className="w-full py-1.5 text-slate-500 hover:text-slate-800 text-xs tabular-nums flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-slate-400" />
                     <span>Ver Diretriz SBC 2019/2021 & D'Agostino 2008</span>
@@ -1323,7 +1323,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
       )}
       {/* Clinical Disclaimer Footer */}
       <footer className="pt-4 pb-2 text-center">
-        <p className="text-xs text-slate-400 font-mono tracking-wide">
+        <p className="text-xs text-slate-400 tabular-nums tracking-wide">
           Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão permanece médica
         </p>
       </footer>

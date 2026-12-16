@@ -3,6 +3,7 @@ import React from 'react';
 import { NavView, PatientSession, SoapState, ScaleResult } from '../types';
 import { CalculatorTabId } from '../utils/navigation';
 import {
+  ArrowUpRight,
   ClipboardList,
   Calculator,
   FileText,
@@ -61,7 +62,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {tools.map(({name,icon:Icon,color,open,detail})=>(
               <button key={name} type="button" onClick={open} className="nx-tool">
                 <span className={'p-2.5 rounded-xl shrink-0 '+color}><Icon size={23} strokeWidth={1.8}/></span>
-                <span><strong>{name}</strong><span className="nx-description">{detail}</span></span>
+                <span><strong>{name}</strong><span className="nx-description">{detail}</span></span><ArrowUpRight className="nx-open" size={18} aria-hidden="true"/>
               </button>
             ))}
           </div>
@@ -71,7 +72,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="nx-catalog">
             {guides.map(g=><button type="button" className="nx-volume" key={g.id} onClick={()=>onNavigate(g.id)}>
               <img alt="" src={'/assets/'+g.image+'.webp'} width="128" height="76"/>
-              <span><strong>{g.title}</strong><span className="nx-description">{g.note}</span></span>
+              <span><strong>{g.title}</strong><span className="nx-description">{g.note}</span></span><ArrowUpRight className="nx-open" size={18} aria-hidden="true"/>
             </button>)}
           </div>
         </section>

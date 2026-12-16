@@ -1,3 +1,4 @@
+import {publicWeb} from '../utils/publicWeb';
 import React, { useState } from 'react';
 import {
   X,
@@ -150,14 +151,19 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 </div>
 
                 <h3 className="font-sans text-sm sm:text-base font-semibold text-slate-900 leading-snug">
-                  Suporte à decisão clínica e documentação estruturada no consultório.
+                  Saúde mental na atenção primária
                 </h3>
 
                 <p className="font-sans leading-relaxed text-slate-600 text-xs">
-                  O <strong>Nexus Clínico</strong> organiza o registro em consulta ambulatorial, reunindo notas no formato SOAP, Exame do Estado Mental e escalas padronizadas.
+                  O <strong>Nexus Clínico</strong> reúne guias, escalas, calculadoras e o registro da consulta em formato SOAP, incluindo o exame do estado mental.
                 </p>
 
-                <div className="pt-1.5 flex flex-wrap gap-2 text-[11px]">
+                {publicWeb&&<section className="nx-paper space-y-2">
+                  <h3>Privacidade durante a consulta</h3>
+                  <p>Use informações sem identificação pessoal. O registro da consulta fica na memória da aba e se perde ao recarregar. O navegador pode guardar preferências como o tema e o endereço escolhido para compartilhar questionários.</p>
+                  <p>Antes de copiar, exportar ou compartilhar, confira o conteúdo e o destinatário. O que sair do Nexus poderá permanecer na área de transferência ou no aplicativo escolhido.</p>
+                </section>}
+                <div className="pt-1.5 flex flex-wrap gap-2 text-xs">
                   <span className="bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded font-medium flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-teal-700" />
                     <span>Registro SOAP Estruturado</span>
@@ -190,7 +196,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                     <span>Princípio Fundamental</span>
                   </div>
                   <p className="leading-relaxed text-slate-600 text-[11px]">
-                    <em>"O Nexus mede, calcula, alerta e estrutura. O médico interpreta, revisa e decide."</em> Nenhum plano é aplicado sem a conferência do profissional.
+                    Revise as respostas, os cálculos e o plano antes de transferir o registro para o prontuário.
                   </p>
                 </div>
               </div>
