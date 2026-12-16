@@ -17,22 +17,29 @@
  const filters=get('filters');
  if(filters){
    filters.hidden=false;
+   const metas=get('metas');
+   metas.hidden=false;
+   metas.onclick=()=>{
+     metas.setAttribute('aria-pressed',String(metas.getAttribute('aria-pressed')!=='true'));
+     apply();
+   };
    const items=Array.from(document.querySelectorAll('.piece'));
    const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    const fields=['query','topic','format'].map(get);
    function apply(){
      const [q,t,f]=fields.map(el=>el.value.trim());
+     const onlyMeta=metas.getAttribute('aria-pressed')==='true';
      let n=0;
      for(const a of items){
        const text=norm(a.textContent+' '+a.dataset.format);
-       a.hidden=!!((t&&a.dataset.topic!==t)||(f&&a.dataset.format!==f)||!norm(q).split(/\s+/).every(w=>text.includes(w)));
+       a.hidden=!!((onlyMeta&&a.dataset.meta!=='true')||(t&&a.dataset.topic!==t)||(f&&a.dataset.format!==f)||!norm(q).split(/\s+/).every(w=>text.includes(w)));
        if(!a.hidden)n++;
      }
      get('count').textContent=n?(n===1?'1 leitura':n+' leituras'):'Nenhuma leitura encontrada. Tente outro termo ou limpe os filtros.';
    }
    filters.oninput=apply;
    filters.onchange=apply;
-   get('reset').onclick=()=>{fields.forEach(e=>e.value='');apply();fields[0].focus()};
+   get('reset').onclick=()=>{metas.setAttribute('aria-pressed','false');fields.forEach(e=>e.value='');apply();fields[0].focus()};
    apply();
  }
  const copy=get('copy');

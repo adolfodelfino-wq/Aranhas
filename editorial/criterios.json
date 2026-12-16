@@ -1,5 +1,5 @@
 {
-  "versao": "1.0",
+  "versao": "1.1",
   "vigencia": "2026-12-16",
   "publico": "Profissionais que atendem adultos na atenção primária brasileira.",
   "temas": [
@@ -10,7 +10,8 @@
   "formatos": [
     "Artigo comentado",
     "Revisão clínica",
-    "Atualização"
+    "Atualização",
+    "Ficha bibliográfica"
   ],
   "impacto": [
     "Reforça a prática",
@@ -19,7 +20,8 @@
   ],
   "revisarEmDias": 180,
   "selecao": [
-    "Partir de uma pergunta da atenção primária. Priorizar diretrizes, revisões sistemáticas e ensaios clínicos com desfechos relevantes para as pessoas.",
+    "Partir de uma decisão clínica da atenção primária. Priorizar metanálises de boa qualidade, revisões sistemáticas e estudos que possam mudar ou confirmar uma conduta importante para os pacientes. Considerar a magnitude e a precisão do efeito, a segurança e a aplicação no SUS.",
+    "Verificar vieses, heterogeneidade e possível duplicação de participantes. Nas metanálises em rede, conferir se as populações são comparáveis e se as estimativas diretas e indiretas são coerentes. O tamanho do estudo e o prestígio da revista, isoladamente, não definem a qualidade.",
     "Conferir a fonte original, sua data e eventuais correções ou retratações. Comparar os achados com as recomendações brasileiras. Informar se apenas o resumo estiver disponível.",
     "Identificar população, comparador, desfecho e magnitude do efeito. Descrever a incerteza e o risco absoluto quando possível. Usar GRADE apenas quando a fonte o apresentar.",
     "Distinguir resultados do estudo da interpretação editorial. Explicitar limitações, financiamento e conflitos de interesse conhecidos. Discutir a aplicabilidade ao SUS.",
@@ -32,5 +34,6 @@
     "OMS, NICE e CANMAT/ISBD",
     "Periódicos com revisão por pares"
   ],
-  "metodo": "A IA pesquisa fontes públicas e prepara minutas. O responsável editorial revisa cada versão e decide se o texto deve ser publicado, ajustado ou arquivado. As propostas não alteram automaticamente os guias ou os cálculos do aplicativo."
+  "metodo": "A IA pesquisa fontes públicas e prepara minutas. O responsável editorial revisa cada versão e decide se o texto deve ser publicado, ajustado ou arquivado. As propostas não alteram automaticamente os guias ou os cálculos do aplicativo.",
+  "ilustracoes": "Cada leitura recebe uma capa própria, criada com auxílio de IA. As cenas são ilustrativas e não representam pacientes reais ou resultados dos estudos."
 }
