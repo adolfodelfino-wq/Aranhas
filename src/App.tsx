@@ -1,3 +1,6 @@
+import { ALL_SCALES } from './data/scalesData';
+import { scaleNote } from './utils/scaleNote';
+import { guides } from './data/guides';
 import React, { useState, useEffect, useCallback } from 'react';
 import { NavView, PatientSession, SoapState, ScaleResult, EemState } from './types';
 import { Header } from './components/Header';
@@ -39,6 +42,7 @@ import {
 import { testFirestoreConnection } from './services/firebase';
 
 import { publicWeb } from './utils/publicWeb';
+const ClinicalGuide = React.lazy(()=>import('./components/ClinicalGuide'));
 const BipolarGuide = React.lazy(() => import('./components/BipolarGuide'));
 
 export const App: React.FC = () => {
@@ -63,6 +67,7 @@ export const App: React.FC = () => {
   // Centralized Navigation with History Synchronization
   const handleNavigate = useCallback((view: NavView, options?: { scaleId?: string; calcTab?: CalculatorTabId; replace?: boolean }) => {
     setCurrentView(view);
+    window.scrollTo(0,0);
     if (options?.scaleId) {
       setSelectedScaleId(options.scaleId);
     }
@@ -485,7 +490,8 @@ export const App: React.FC = () => {
 
   // Helper to import formatted text into SOAP sections
   const handleImportToSoapObjective = (text: string, title: string) => {
-    const isEem = title.toLowerCase().includes('exame do estado mental') || title.toLowerCase().includes('eem');
+    if (soapState.objective.split('\n').includes(text.trim())) return;
+    const isEem = /^eem\b/i.test(title);
     const updatedObjective = isEem
       ? formatEemIntoObjective(soapState.objective, text)
       : (soapState.objective.trim() ? `${soapState.objective.trim()}\n\n${text}` : text);
@@ -508,6 +514,14 @@ export const App: React.FC = () => {
     }));
   };
 
+  const hasWork = !!(soapState.subjective || soapState.objective || soapState.assessment || soapState.plan ||
+    scaleHistory.length || Object.values(eemState).some(value=>value?.length));
+  useEffect(()=>{
+    if (!publicWeb || !hasWork) return;
+    const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
+    window.addEventListener('beforeunload',warn);
+    return ()=>window.removeEventListener('beforeunload',warn);
+  },[hasWork]);
   if (patientUrlMode.isPatient) {
     return (
       <div className="min-h-screen bg-slate-50 text-slate-800 flex items-center justify-center p-4">
@@ -525,16 +539,11 @@ export const App: React.FC = () => {
             updateBrowserHistory('scales', { scaleId: patientUrlMode.scaleId });
           }}
           onSaveResult={(res) => {
-            const enriched: ScaleResult = {
-              ...res,
-              isSelfAdministered: true,
-              soapText:
-                res.soapText ||
-                `${res.scaleTitle}: ${res.totalScore}/${res.maxScore} pts (${res.classification}) [Autoaplicação no tablet ou computador]`,
-            };
+            const short = ALL_SCALES.find(s=>s.id===res.scaleId)?.acronym ?? res.scaleTitle;
+            const enriched = {...res,isSelfAdministered:true};
+            enriched.soapText=scaleNote(enriched,short);
             handleSaveScaleResult(enriched);
-            const soapEntry = `[Autoaplicação no tablet ou computador - ${res.scaleTitle || res.scaleId}] Pontuação: ${res.totalScore}/${res.maxScore} pts (${res.classification}) | Respostas: [${(res.answersArray || []).join(', ')}] | Registro eletrônico às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-            handleImportToSoapObjective(soapEntry, `Autoaplicação: ${res.scaleTitle || res.scaleId}`);
+            handleImportToSoapObjective(enriched.soapText,short);
           }}
         />
       </div>
@@ -570,9 +579,16 @@ export const App: React.FC = () => {
         {/* Content Area - Adjusted mobile paddings (px-2 py-3) for edge-to-edge layout without empty right margins */}
         <main className="flex-1 w-full max-w-full min-w-0 px-2 py-3 sm:px-6 sm:py-6 lg:px-8 lg:py-8 overflow-y-auto overflow-x-hidden bg-slate-50">
           <ErrorBoundary>
-            {publicWeb && <p className="text-sm text-slate-700 mb-4 mx-auto max-w-6xl bg-slate-100 px-3 py-2 rounded-lg">
-              Uso educacional · Use dados fictícios. Recarregar a página apaga o rascunho.
-            </p>}
+            {guides.some(g=>g.id===currentView) && (
+              <nav aria-label="Guias clínicos" className="nx-guide-tabs">
+                {guides.map(g=><button key={g.id} type="button" aria-current={g.id===currentView?'page':undefined} onClick={()=>handleNavigate(g.id)}>{g.title}</button>)}
+              </nav>
+            )}
+            {(currentView==='anxiety'||currentView==='depression'||currentView==='therapy') &&
+              <React.Suspense fallback={<p role="status">Abrindo guia…</p>}>
+                <ClinicalGuide key={JSON.stringify([currentView,patient.id,patient.name,patient.prontuario,patient.isDemo])} kind={currentView}
+                  go={handleNavigate} onPlan={(text,title)=>{handleImportToSoapPlan(text,title);handleNavigate('soap')}}/>
+              </React.Suspense>}
             {currentView === 'dashboard' && (
               <DashboardView
                 patient={patient}
@@ -602,7 +618,7 @@ export const App: React.FC = () => {
             )}
 
             {currentView === 'scales' && (
-              <ScalesView
+              <ScalesView key={selectedScaleId}
                 onImportToSoap={handleImportToSoapObjective}
                 onSaveScaleResult={handleSaveScaleResult}
                 onOpenEducationSuggestions={() => setShowContextualEducation(true)}

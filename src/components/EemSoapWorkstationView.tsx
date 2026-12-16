@@ -1,3 +1,5 @@
+import { scaleNote } from '../utils/scaleNote';
+import { ALL_SCALES } from '../data/scalesData';
 import React, { useState, useEffect, useRef } from 'react';
 import { EEM_DOMAINS } from '../data/eemData';
 import { EemState, SoapState, PatientSession, ScaleResult } from '../types';
@@ -120,11 +122,12 @@ export const EemSoapWorkstationView: React.FC<EemSoapWorkstationViewProps> = ({
     const domain = EEM_DOMAINS.find((d) => d.id === domainId);
     const key = domainId as keyof EemState;
     const values = Array.isArray(eemState[key]) ? (eemState[key] as string[]) : [];
-    if (!domain || values.length === 0) return 'Não registrado';
+    const note = String(eemState[(domainId+'Outros') as keyof EemState] ?? '').trim();
+    if (!domain || (!values.length && !note)) return 'Não registrado';
     const labels = values
       .map((valId) => domain.options.find((o) => o.id === valId)?.label)
       .filter(Boolean);
-    return labels.join(', ');
+    return [...labels,note].filter(Boolean).join(', ');
   };
 
   const currentEemNarrative = generateEemSummary(eemState);
@@ -150,9 +153,8 @@ export const EemSoapWorkstationView: React.FC<EemSoapWorkstationViewProps> = ({
     // A partial result must not be rendered as a final numerical assessment.
     if (scaleRes.isComplete === false || scaleRes.completionStatus === 'incomplete' || scaleRes.completionStatus === 'invalid') return;
     const currentObjective = soapState.objective ? soapState.objective.trim() : '';
-    const scaleLine = `• ${scaleRes.scaleTitle} (${scaleRes.date || 'Hoje'}): ${scaleRes.totalScore}/${scaleRes.maxScore} pts - ${scaleRes.classification}.`;
-
-    if (currentObjective.includes(scaleRes.scaleTitle)) {
+    const scaleLine = scaleNote(scaleRes, ALL_SCALES.find(s=>s.id===scaleRes.scaleId)?.acronym ?? scaleRes.scaleTitle);
+    if (currentObjective.includes(scaleLine)) {
       setInsertedScaleId(scaleRes.id || scaleRes.scaleId);
       setTimeout(() => setInsertedScaleId(null), 2000);
       return;
@@ -243,12 +245,12 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto py-6 px-4 space-y-6">
+    <div className="nx-clinic w-full max-w-6xl mx-auto space-y-5">
       {/* 1. CABEÇALHO CLÍNICO DISCRETO */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
         <div>
           <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
-            Consulta Clínica
+            Exame mental e SOAP
           </h1>
           <p className="text-xs text-slate-500 font-normal mt-0.5">
             {patient.name} {patient.age ? `· ${patient.age} anos` : ''} {patient.prontuario ? `· Prontuário: ${patient.prontuario}` : ''}
@@ -256,7 +258,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
         </div>
 
         {/* Grupo de Ações Primárias e Secundárias */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Assistente PEC (Secundário) */}
           <button
             type="button"
@@ -389,25 +391,28 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
                 const stateKey = domain.id as keyof EemState;
                 const selectedValues = Array.isArray(eemState[stateKey]) ? (eemState[stateKey] as string[]) : [];
                 const currentFindingSummary = getDomainSummary(domain.id);
-                const hasFindings = selectedValues.length > 0;
+                const noteKey = (domain.id + 'Outros') as keyof EemState;
+                const note = String(eemState[noteKey] ?? '');
+                const hasFindings = selectedValues.length > 0 || !!note.trim();
 
                 return (
                   <div key={domain.id} className="border border-slate-200/80 rounded-lg overflow-hidden bg-white text-xs shadow-2xs">
                     <button
                       type="button"
+                      aria-expanded={isExpanded} data-domain={domain.id}
                       onClick={() => toggleDomainCollapse(domain.id)}
                       className="w-full flex items-center justify-between p-3 hover:bg-slate-50/80 text-left transition-colors cursor-pointer gap-2"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-semibold text-slate-800 shrink-0 text-xs sm:text-sm">{domain.title}</span>
-                        <span className="text-xs text-slate-500 truncate">
+                        <span className="font-semibold text-slate-800 text-sm">{domain.title}</span>
+                        <span className="hidden sm:inline text-xs text-slate-500 truncate">
                           · {currentFindingSummary}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {hasFindings && (
                           <span className="text-[11px] font-mono font-medium bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded">
-                            {selectedValues.length}
+                            {selectedValues.length || "Texto"}
                           </span>
                         )}
                         {isExpanded ? (
@@ -426,7 +431,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
                             <button
                               key={opt.id}
                               type="button"
-                              onClick={() => toggleEemOption(stateKey, opt.id)}
+                              aria-pressed={isSelected} onClick={() => toggleEemOption(stateKey, opt.id)}
                               className={`px-3 py-1.5 rounded-md text-xs transition-colors cursor-pointer border ${
                                 isSelected
                                   ? 'bg-teal-700 text-white border-teal-700 font-medium shadow-2xs'
@@ -437,6 +442,14 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
                             </button>
                           );
                         })}
+                        <label className="block w-full mt-1 text-sm font-medium text-slate-700">
+                          Observação livre
+                          <textarea rows={2} value={note} data-eem-note={domain.id}
+                            aria-label={'Observação livre em ' + domain.title}
+                            placeholder="Descreva outros achados desta dimensão"
+                            className="mt-1 w-full px-3 py-2 text-base font-normal text-slate-800 bg-white rounded-lg border border-slate-300 resize-y"
+                            onChange={event=>onUpdateEem({...eemState,[noteKey]:event.target.value})}/>
+                        </label>
                       </div>
                     )}
                   </div>

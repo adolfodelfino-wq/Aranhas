@@ -1,3 +1,4 @@
+import { canSelfFill, scaleNote } from '../utils/scaleNote';
 import React, { useState } from 'react';
 import { ALL_SCALES, TCR_SCALES } from '../data/scalesData';
 import { ScaleResult } from '../types';
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 
 interface WhatsappShareModalProps {
+  initialId?: string;
   patientName: string;
   onClose: () => void;
   onOpenPatientSelfFill: (scaleId: string) => void;
@@ -25,13 +27,13 @@ interface WhatsappShareModalProps {
 }
 
 export const WhatsappShareModal: React.FC<WhatsappShareModalProps> = ({
-  patientName,
+  initialId, patientName,
   onClose,
   onOpenPatientSelfFill,
   onSaveScaleResult,
 }) => {
   const [activeTab, setActiveTab] = useState<'send' | 'import'>('send');
-  const [selectedScaleId, setSelectedScaleId] = useState<string>('phq-9');
+  const [selectedScaleId, setSelectedScaleId] = useState<string>(initialId || 'phq-9');
   const [phone, setPhone] = useState<string>('');
   const [customName, setCustomName] = useState<string>(patientName || '');
   const [copied, setCopied] = useState<boolean>(false);
@@ -86,7 +88,7 @@ Para preparar a nossa próxima consulta, peço que responda a este questionário
 *Acessar Questionário:*
 ${patientFillUrl}
 
-Leva menos de 2 minutos e ajuda a organizar nossa conversa sobre seu sono, disposição e humor nas últimas duas semanas.
+Leia as instruções do questionário antes de responder. Vamos conversar sobre o resultado na consulta.
 
 Se preferir, você também pode enviar por aqui apenas os números de cada resposta (Ex: 2, 2, 1, 0...). Qualquer dúvida, estou à disposição.`;
     } else if (scriptPreset === 'treatment_monitoring') {
@@ -139,7 +141,12 @@ Obrigado!`;
       return;
     }
 
-    const extractedNumbers = importText.match(/\d+/g)?.map(Number) || [];
+    const raw = importText.match(/\[([\d,\s;]+)\]/)?.[1] ?? importText.trim();
+    const extractedNumbers = /^[\d,\s;]+$/.test(raw) ? raw.trim().split(/[,;\s]+/).map(Number) : [];
+    if (extractedNumbers.length !== scale.questions.length || scale.questions.some((q,i)=>!q.options.some(o=>o.value===extractedNumbers[i]))) {
+      setImportError('Confira o instrumento e informe uma resposta válida por item, na ordem da escala.');
+      return;
+    }
 
     if (extractedNumbers.length === 0) {
       setImportError('Nenhum número válido identificado. Exemplo aceito: "2, 2, 2, 2, 1, 1, 1, 0, 0"');
@@ -148,7 +155,7 @@ Obrigado!`;
 
     const answers: Record<string, number> = {};
     scale.questions.forEach((q, idx) => {
-      answers[q.id] = extractedNumbers[idx] !== undefined ? Math.min(3, Math.max(0, extractedNumbers[idx])) : 0;
+      answers[q.id] = extractedNumbers[idx];
     });
 
     const computed = scale.calculateResult(answers);
@@ -176,6 +183,8 @@ Obrigado!`;
     };
 
     if (onSaveScaleResult) {
+      fullResult.isSelfAdministered = true;
+      fullResult.soapText = scaleNote(fullResult,scale.acronym);
       onSaveScaleResult(fullResult);
     }
 
@@ -315,7 +324,7 @@ Obrigado!`;
                 Selecione a Escala a ser Enviada:
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {TCR_SCALES.map((s) => (
+                {ALL_SCALES.filter(s=>canSelfFill(s.id)).map((s) => (
                   <button
                     key={s.id}
                     onClick={() => setSelectedScaleId(s.id)}
@@ -413,7 +422,7 @@ Obrigado!`;
               {showMedicalTips && (
                 <div className="space-y-2 pt-1 border-t border-teal-200 text-slate-700">
                   <p className="italic bg-white p-2.5 rounded-lg border border-slate-200 text-xs leading-relaxed">
-                    <strong className="text-teal-800 font-semibold">Exemplo de áudio:</strong> "Oi, {customName || 'Maria'}, tudo bem? Estou enviando o link de um questionário rápido. Ele ajuda a entender como esteve seu sono, disposição e humor nas últimas duas semanas. Responda com calma, e se tiver dúvida pode me avisar."
+                    <strong className="text-teal-800 font-semibold">Exemplo de áudio:</strong> "Oi, {customName || 'Maria'}, tudo bem? Estou enviando o link de um questionário rápido. Leia as instruções de cada pergunta. Responda com calma, e se tiver dúvida pode me avisar."
                   </p>
                 </div>
               )}
@@ -456,7 +465,7 @@ Obrigado!`;
                 onChange={(e) => setSelectedScaleId(e.target.value)}
                 className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600"
               >
-                {TCR_SCALES.map((s) => (
+                {ALL_SCALES.filter(s=>canSelfFill(s.id)).map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.acronym} - {s.title} ({s.questions.length} itens)
                   </option>

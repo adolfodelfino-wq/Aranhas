@@ -1,3 +1,4 @@
+import { canSelfFill } from '../utils/scaleNote';
 import React, { useState } from 'react';
 import { ALL_SCALES } from '../data/scalesData';
 import { ScaleResult } from '../types';
@@ -109,12 +110,12 @@ Obrigado!`;
   };
 
   const handleFinishAndReturn = () => {
-    if (result && onSaveResult) {
-      onSaveResult(result, answers);
-    }
     onClose();
   };
 
+  if (!canSelfFill(scale.id) || normalizedScaleId.replaceAll('-', '') !== scale.id.replaceAll('-', '')) {
+    return <div className="bg-white p-6 rounded-xl">Instrumento indisponível para autoaplicação. Consulte o profissional responsável.</div>;
+  }
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white border border-slate-200 text-slate-800 w-full max-w-md rounded-xl shadow-2xl overflow-hidden flex flex-col my-auto min-h-[500px] font-sans">
@@ -276,7 +277,7 @@ Obrigado!`;
               </div>
               <h3 className="text-xl font-semibold text-slate-900">Questionário Concluído!</h3>
               <p className="text-xs text-slate-600 max-w-sm">
-                Obrigado, {patientName}. Suas respostas foram computadas e estão salvas no sistema para avaliação do médico.
+                Obrigado, {patientName}. Mostre as respostas ao profissional. Fora da consulta, combine com a equipe como compartilhar o resultado.
               </p>
             </div>
 

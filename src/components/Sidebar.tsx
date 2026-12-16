@@ -55,9 +55,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
     {
       id: 'bipolar' as const,
-      label: 'Transtorno bipolar',
+      label: 'Guias clínicos',
       icon: <BookOpen className="w-4 h-4" strokeWidth={1.75} />,
-      isActive: currentView === 'bipolar',
+      isActive: ['bipolar','therapy','anxiety','depression'].includes(currentView),
       onClick: () => onSelectView('bipolar'),
     },
   ];
@@ -84,7 +84,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className={item.isActive ? 'text-teal-700' : 'text-slate-400'}>
               {item.icon}
             </span>
-            <span>{{ dashboard:'Início',scales:'Escalas',soap:'SOAP',calculators:'Cálculo',bipolar:'Guia TB' }[item.id]}</span>
+            <span>{{ dashboard:'Início',scales:'Escalas',soap:'SOAP',calculators:'Cálculo',bipolar:'Guias' }[item.id]}</span>
             {item.badge !== undefined && (
               <span className="absolute top-0 right-0 font-mono text-[10px] px-1.5 rounded font-semibold bg-teal-100 text-teal-800">
                 {item.badge}

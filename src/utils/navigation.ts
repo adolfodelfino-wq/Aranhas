@@ -72,6 +72,12 @@ export function parseCurrentLocation(): RouteState {
 
   if (primarySegment === 'bipolaridade' || (primarySegment === 'guias' && secondarySegment === 'transtorno-bipolar')) {
     view = 'bipolar';
+  } else if (primarySegment === 'guias' && secondarySegment === 'ansiedade') {
+    view = 'anxiety';
+  } else if (primarySegment === 'guias' && secondarySegment === 'depressao') {
+    view = 'depression';
+  } else if ((primarySegment === 'guias' && secondarySegment === 'psicoterapia') || primarySegment === 'psicoterapia') {
+    view = 'therapy';
   } else if (primarySegment === 'escalas' || primarySegment === 'escala' || primarySegment === 'scales') {
     view = 'scales';
     if (secondarySegment) {
@@ -115,6 +121,9 @@ export function buildCanonicalPath(
   let path = '/';
 
   switch (view) {
+    case 'anxiety': path = '/guias/ansiedade'; break;
+    case 'depression': path = '/guias/depressao'; break;
+    case 'therapy': path = '/guias/psicoterapia'; break;
     case 'bipolar':
       path = '/guias/transtorno-bipolar';
       break;

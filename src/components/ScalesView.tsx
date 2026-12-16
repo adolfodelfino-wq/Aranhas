@@ -1,3 +1,4 @@
+import { scaleNote, canSelfFill } from '../utils/scaleNote';
 import React, { useState, useEffect } from 'react';
 import { ALL_SCALES, TCR_SCALES, hasTcrConductSuggestions } from '../data/scalesData';
 import { ScaleDefinition, ScaleResult } from '../types';
@@ -109,13 +110,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
       soapText: res.soapText || `${scale.acronym}: ${res.totalScore}/${res.maxScore} pts (${res.classification}) [Autoaplicação no computador ou tablet]`,
     };
 
-    if (onSaveScaleResult) {
-      onSaveScaleResult(enrichedResult);
-    }
 
-    const answersArr = enrichedResult.answersArray || scale.questions.map((q) => (rawAnswers ? rawAnswers[q.id] : 0) ?? 0);
-    const soapEntry = `[Autoaplicação pelo Paciente no computador ou tablet - ${scale.acronym}] ${scale.title}: ${res.totalScore}/${res.maxScore} pts (${res.classification}) | Itens: [${answersArr.join(', ')}] | Registro eletrônico às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-    onImportToSoap(soapEntry, `Autoaplicação: ${scale.acronym}`);
+
+    enrichedResult.soapText = scaleNote(enrichedResult, scale.acronym);
+    onSaveScaleResult?.(enrichedResult);
+    onImportToSoap(enrichedResult.soapText, scale.acronym);
+    setImported(true);
 
     setPatientAutoAppliedNotification({
       scaleAcronym: scale.acronym,
@@ -141,6 +141,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
     setCurrentStepIndex(0);
     setImported(false);
     setCopied(false);
+    setPatientAutoAppliedNotification(null);
   }, [selectedScaleId, patientName]);
 
   // Compute result in real time
@@ -202,23 +203,21 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   };
 
   const handleCopyResult = () => {
-    navigator.clipboard.writeText(computedResult.soapText);
+    navigator.clipboard.writeText(scaleNote(computedResult,scale.acronym));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleExportToSoap = () => {
-    onImportToSoap(computedResult.soapText, computedResult.scaleTitle);
+    onImportToSoap(scaleNote(computedResult,scale.acronym), scale.acronym);
     setImported(true);
-    if (onSaveScaleResult) {
-      onSaveScaleResult(computedResult);
-    }
+
     setTimeout(() => setImported(false), 3000);
   };
 
   // Check for critical items (e.g., PHQ-9 Q9 suicidal ideation)
-  const hasCriticalItem =
-    scale.id === 'phq-9' && answers['q9'] !== undefined && answers['q9'] > 0;
+  const safetyItem = ({'phq-9':9,'epds':10,'srq-20':17} as Record<string,number>)[scale.id];
+  const hasCriticalItem = !!(safetyItem && answers['q'+safetyItem] > 0) || !!computedResult.hasCriticalAlert;
 
   // Severity color mapping
   const getSeverityBadgeClass = (severity: string) => {
@@ -235,33 +234,32 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   };
 
   return (
-    <div className="w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6 py-1 font-sans">
-      {/* Top Scale Selector & Header Editorial */}
+    <div className="nx-clinic w-full min-w-0 max-w-7xl mx-auto space-y-4 sm:space-y-6 py-1 font-sans">
+      <div className="nx-mast"><div><span>Instrumentos clínicos</span><h2>Escalas e questionários</h2>
+        <p>{ALL_SCALES.length} instrumentos disponíveis. Selecione um para iniciar.</p></div></div>
       <div className="bg-white border border-slate-200/80 rounded-xl p-5 sm:p-6 shadow-xs space-y-4">
         {/* Selector Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div className="flex items-center gap-2">
-            <label className="text-xs font-semibold text-slate-600">
-              Instrumento Clínico:
-            </label>
+          <div className="flex-1 min-w-0 w-full sm:basis-72">
+            <label htmlFor="scale-choice" className="sr-only">Instrumento clínico</label>
             <select
-              value={selectedScaleId}
+              id="scale-choice" value={scale.id}
               onChange={(e) => {
                 const newId = e.target.value;
                 setSelectedScaleId(newId);
                 if (onSelectScaleId) onSelectScaleId(newId);
               }}
-              className="bg-slate-50/80 border border-slate-200 rounded-md px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-hidden focus:border-teal-700 cursor-pointer"
+              className="w-full min-w-0 bg-slate-50/80 border border-slate-200 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 focus:outline-hidden focus:border-teal-700 cursor-pointer"
             >
-              {TCR_SCALES.map((s) => (
+              {ALL_SCALES.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.acronym} - {s.title} ({s.questions.length} itens)
+                  {s.title} ({s.questions.length} itens)
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
+          {canSelfFill(scale.id) ? <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setShowWhatsappModal(true)}
@@ -278,9 +276,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               title="Abrir escala para o paciente responder neste computador ou tablet"
             >
               <Smartphone className="w-3.5 h-3.5 text-slate-500" />
-              <span>Autoaplicação (PC ou Tablet)</span>
+              <span>Autoaplicação</span>
             </button>
-          </div>
+          </div> : <span className="text-sm text-teal-800">Aplicação orientada pelo profissional</span>}
         </div>
 
         {/* Scale Title & Editorial Header */}
@@ -728,10 +726,10 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 <div className="bg-red-50 border border-red-300 text-red-950 p-3.5 rounded-lg space-y-1 text-xs">
                   <div className="font-semibold text-red-900 flex items-center gap-1.5 text-xs">
                     <ShieldAlert className="w-4 h-4 text-red-600 shrink-0" />
-                    <span>Alerta Crítico: Item 9 Positivo</span>
+                    <span>{safetyItem ? 'Item ' + safetyItem + ' positivo' : 'Avaliação de segurança'}</span>
                   </div>
                   <p className="text-red-900/90 leading-relaxed text-xs">
-                    O paciente pontuou positivamente para pensamentos de autoextermínio. Realize anamnese ativa de segurança e risco imediato.
+                    Avalie diretamente pensamentos de morte, autoagressão, intenção e segurança atual. Em perigo imediato, organize atendimento de emergência e mantenha acompanhamento presencial.
                   </p>
                 </div>
               )}
@@ -1001,7 +999,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               <span className="font-bold font-mono text-slate-900 block text-[11px] uppercase mb-0.5">
                 Validação e Adaptação Transcultural no Brasil:
               </span>
-              <p className="text-slate-800">{scale.validationInfo || 'Validado no Brasil para a Atenção Primária à Saúde.'}</p>
+              <p className="text-slate-800">{scale.validationInfo || 'Confira a versão, a população e as condições de aplicação no manual original.'}</p>
             </div>
             <div className="pt-2 border-t border-slate-200">
               <span className="font-bold font-mono text-slate-900 block text-[11px] uppercase mb-0.5">
@@ -1015,10 +1013,11 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
       {/* WhatsApp Modal */}
       {showWhatsappModal && (
-        <WhatsappShareModal
+        <WhatsappShareModal initialId={scale.id}
           patientName={patientName}
           onClose={() => setShowWhatsappModal(false)}
-          onOpenPatientSelfFill={() => {
+          onOpenPatientSelfFill={(id) => {
+            if(id!==scale.id){setSelectedScaleId(id);onSelectScaleId?.(id)}
             setShowWhatsappModal(false);
             setShowSelfFillModal(true);
           }}

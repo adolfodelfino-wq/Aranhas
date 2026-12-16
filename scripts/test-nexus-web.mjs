@@ -1,3 +1,4 @@
+import {readFile} from 'node:fs/promises';
 // Verifica o pacote web compilado usando apenas uma consulta sintética.
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
@@ -22,7 +23,7 @@ try {
     await page.goto(origin);
     const main = page.locator('main');
     await main.getByRole('heading',{name:'Consulta em saúde mental'}).waitFor();
-    for (const art of ['consulta','mente']) {
+    for (const art of ['consulta','mente','ansiedade','depressao','psicoterapia']) {
       const img = main.locator('img[src="/assets/'+art+'.webp"]');
       await img.evaluate(el=>el.decode());
       assert.ok(await img.evaluate(async el=>{const actual=new Image();actual.src=el.currentSrc;await actual.decode();return actual.naturalWidth>=700}));
@@ -79,15 +80,24 @@ try {
     await button('Monitorização').click();
     await page.locator('main summary').first().click();
     await button('Comorbidades').click();
+    assert.equal(await page.locator('.nx-matrix tbody tr').count(),9);
+    await page.getByRole('searchbox').fill('compulsao');
+    assert.equal(await page.locator('.nx-matrix tbody tr').count(),1);
     await button('Fontes').click();
     await page.getByRole('heading',{name:'Fontes e critérios'}).waitFor();
     await button('Fase clínica').click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('link',{name:'Fluxograma',exact:true}).click(),
+      page.getByRole('link',{name:'Baixar PDF',exact:true}).click(),
     ]);
-    assert.equal(download.suggestedFilename(), 'Fluxograma-TB-adultos.png');
+    assert.equal(download.suggestedFilename(), 'Fluxograma-TB-adultos.pdf');
     assert.equal(await download.failure(),null);
+    const bytes = await readFile(await download.path());
+    assert.equal(bytes.length,1420568);
+    assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+    assert.ok(bytes.subarray(-80).toString().includes('%%EOF'));
+    const png=await page.request.get(origin+'/Fluxograma-TB-adultos.png');
+    assert.equal((await png.body()).subarray(1,4).toString(),'PNG');
     await button('Plano SOAP').click();
     const insert = button('Adicionar ao Plano e abrir SOAP');
     const plan = page.getByLabel('Conduta definida pelo médico');
@@ -104,6 +114,42 @@ try {
     assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(k=>k.startsWith('nexus_'))), []);
     await page.reload();
     assert.equal(await page.locator('#soap-p-input').inputValue(), '');
+    await button('Ativar modo escuro').click();
+    await page.goto(origin+'/guias/ansiedade');
+    await button('Ativar modo claro').waitFor();
+    for(const title of ['Ansiedade','Depressão']){
+      await page.locator('.nx-guide-tabs').getByText(title,{exact:true}).click();
+      await main.getByRole('heading',{name:title,exact:true}).waitFor();
+      for(const option of await main.locator('.nx-chapters button').all()) await option.click();
+      assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    }
+    await button('Escolher psicoterapia').click();
+    await button('Há risco imediato').click();
+    assert.equal(await page.locator('.nx-inputs').count(),0);
+    await button('Sim, após avaliação').click();
+    await page.locator('.nx-inputs select').first().selectOption({index:1});
+    await page.locator('.nx-option input').first().check();
+    await button('Preparar encaminhamento').click();
+    assert.ok(await button('Copiar encaminhamento').isDisabled());
+    await page.locator('.nx-clinical input[type="checkbox"]').check();
+    assert.ok(await button('Copiar encaminhamento').isEnabled());
+    await button('Ativar modo claro').click();
+    await page.goto(origin+'/escalas/phq-9');
+    await page.locator('#scale-choice').waitFor();
+    assert.equal(await page.locator('#scale-choice option').count(),21);
+    await page.locator('#scale-choice').selectOption('mdq');
+    await page.waitForURL(origin+'/escalas/mdq');
+    await page.goto(origin+'/eem');
+    const ds=main.locator('button[data-domain]');
+    await ds.first().waitFor();
+    assert.equal(await ds.count(),13);
+    for(const el of await ds.all()){
+      const key=await el.getAttribute('data-domain');
+      if(await el.getAttribute('aria-expanded')!=='true') await el.click();
+      const note=main.locator('textarea[data-eem-note="'+key+'"]');
+      await note.fill('Observação sintética '+key);
+      assert.equal(await note.inputValue(),'Observação sintética '+key);
+    }
     assert.deepEqual(failures, []);
     console.log('Nexus web validado em',width,'px');
     await page.close();

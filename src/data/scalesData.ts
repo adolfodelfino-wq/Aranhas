@@ -1651,11 +1651,11 @@ export const CSSRS_SCALE: ScaleDefinition = {
   title: 'Avaliação de Risco de Suicídio e Segurança (C-SSRS Adaptada APS)',
   acronym: 'C-SSRS / Suicídio',
   targetGroup: 'Qualquer paciente na APS com ideação, sofrimento psíquico intenso ou comportamento autolesivo',
-  description: 'Protocolo padronizado de triagem de ideação e comportamento suicida da Universidade de Columbia, adaptado para a Atenção Primária para estratificação de risco imediata e construção de plano de segurança.',
+  description: 'Roteiro adaptado para investigar ideação e comportamento suicida. Explore o contexto de cada resposta e avalie a segurança diretamente.',
   shortInstruction: 'Aplique de forma direta, empática e acolhedora, sem emitir julgamentos morais.',
   instructions: 'Pergunte diretamente ao paciente de forma empática e sem tabus. Se a resposta for SIM, investigue o detalhamento de plano, meios e histórico prévio.',
   referenceCitation: 'Posner K, Brown GK, Stanley B, et al. Am J Psychiatry. 2011; 168(12):1266-77. Recomendado pelo Ministério da Saúde e Associação Brasileira de Psiquiatria (ABP).',
-  validationInfo: 'Instrumento padrão-ouro global com alta confiabilidade preditiva para comportamento e ideação suicida.',
+  validationInfo: 'Adaptação local. Não utilizar o escore para prever suicídio ou decidir alta e acesso ao tratamento.',
   cutoffInfo: 'Gravidade da Ideação (Itens 1-5): Nível 0 a 5 | Comportamento Suicida (Item 6): Presença / Ausência | Avaliação Clínica Direta Indicada',
   estimatedMinutes: 2,
   questions: [
@@ -1781,10 +1781,10 @@ export const CSSRS_SCALE: ScaleDefinition = {
     const interpretation = `C-SSRS (Versão de Triagem APS):
 • Gravidade da Ideação: ${ideationSeverityText}
 • Comportamento Suicida: ${behaviorText}
-• Necessidade de Avaliação Clínica: ${clinicalActionRequired ? 'Avaliação clínica presencial imediata indicada' : ideationSeverityNumber > 0 ? 'Avaliação clínica ambulatorial da ideação indicada' : 'Acompanhamento longitudinal habitual'}
+• Necessidade de Avaliação Clínica: ${clinicalActionRequired ? 'Avaliação clínica presencial imediata indicada' : ideationSeverityNumber > 0 ? 'Avaliar a ideação diretamente nesta consulta' : 'Acompanhamento longitudinal habitual'}
 • Nota de Governança: O C-SSRS descreve os achados semiológicos e não substitui o julgamento clínico médico integral, nem determina automaticamente internação ou alta.`;
 
-    const soapText = `C-SSRS (Columbia APS): Ideação: ${ideationSeverityText} | Comportamento: ${hasSuicidalBehavior ? 'Positivo' : 'Negativo'} | Necessidade de Avaliação Clínica: ${clinicalActionRequired ? 'Imediata/Prioritária' : 'Ambulatorial de Rotina'} | Fonte: Posner et al., 2011 (Recomendações ABP/MS)`;
+    const soapText = `C-SSRS (Columbia APS): Ideação: ${ideationSeverityText} | Comportamento: ${hasSuicidalBehavior ? 'Positivo' : 'Negativo'} | Necessidade de Avaliação Clínica: ${clinicalActionRequired ? 'Imediata/Prioritária' : 'Avaliar segurança e contexto diretamente'} | Fonte: Posner et al., 2011 (Recomendações ABP/MS)`;
 
     return {
       scaleId: 'cssrs',
@@ -1808,30 +1808,8 @@ export const CSSRS_SCALE: ScaleDefinition = {
     };
   },
   clinicalConductSteps: [
-    {
-      title: 'Nível 0 — Sem Ideação Suicida Ativa',
-      description: 'Manter postura de acolhimento e escuta empática. Reforçar fatores protetores pessoais e manter canal aberto para que o paciente procure a UBS caso ocorra agravamento do sofrimento emocional.',
-      badge: 'Nível 0: Sem Risco Imediato',
-      badgeType: 'neutral',
-    },
-    {
-      title: 'Níveis 1 e 2 — Risco Baixo (Desejo Passivo ou Pensamentos Não Específicos)',
-      description: '1. Elaborar o Plano de Segurança Pessoal; 2. Identificar rede de apoio socioafetivo; 3. Fornecer contatos de emergência (CVV 188, UBS, SAMU 192); 4. Agendar retorno em 1 a 2 semanas na APS.',
-      badge: 'Níveis 1-2: Risco Baixo',
-      badgeType: 'neutral',
-    },
-    {
-      title: 'Nível 3 — Risco Moderado (Ideação Ativa com Método, sem Intenção Imediata)',
-      description: '1. Envolver familiar ou pessoa de confiança (com consentimento); 2. Bloquear e remover imediatamente o acesso a meios letais no domicílio (guardar medicamentos sob chave, recolher armas/objetos perfurocortantes); 3. Pactuar contato telefônico ou retorno em 24-48h; 4. Discussão com Apoio Matricial / Saúde Mental.',
-      badge: 'Nível 3: Risco Moderado',
-      badgeType: 'warning',
-    },
-    {
-      title: 'Níveis 4 a 6 — Risco Alto / Emergência em Saúde Mental',
-      description: '⚠️ NUNCA DEIXAR O PACIENTE SOZINHO. Manter acolhido na unidade com vigilância contínua da equipe. Remover imediatamente quaisquer objetos cortantes ou medicamentos. Acionar familiar responsável e organizar encaminhamento regulado para emergência psiquiátrica (CAPS III, UPA ou Hospital de Referência).',
-      badge: 'Níveis 4-6: Risco Alto / Emergência',
-      badgeType: 'danger',
-    },
+    { title: 'Avaliar a segurança na consulta',description: 'Verifique ideação atual, intenção, planos, meios disponíveis, tentativas anteriores, episódios recentes e suporte. Uma resposta negativa não exclui risco.',badge:'Avaliação direta',badgeType:'neutral' },
+    { title: 'Perigo imediato',description:'Mantenha supervisão contínua e organize atendimento de emergência. Articule a rede de apoio e restrinja o acesso a meios letais com segurança.',badge:'Urgência',badgeType:'danger' },
     {
       title: 'Construção do Plano de Segurança em 6 Etapas (Stanley & Brown)',
       description: '1. Reconhecer sinais precoces de crise; 2. Estratégias internas de distração (caminhada, música); 3. Pessoas e ambientes sociais para distração; 4. Familiares para pedir ajuda; 5. Profissionais e serviços de crise; 6. Segurança do ambiente domiciliar.',
@@ -1856,8 +1834,8 @@ export const CSSRS_SCALE: ScaleDefinition = {
   clinicalPearls: [
     {
       type: 'evidence',
-      title: 'Padrão-Ouro Global Recomendado pela ABP e Ministério da Saúde',
-      text: 'O Columbia-Suicide Severity Rating Scale (C-SSRS; Posner et al., Am J Psychiatry, 2011) é o instrumento preditivo padrão-ouro mundial para estratificação do comportamento suicida, reduzindo a sobrecarga nas emergências e identificando precocemente pacientes de risco.',
+      title: 'Limites da avaliação',
+      text: 'A entrevista descreve ideação e comportamento. A versão adaptada não tem validação própria demonstrada. O planejamento de segurança deve ser individualizado.',
       reference: 'Posner K et al. Am J Psychiatry. 2011; 168(12):1266-77.',
     },
     {
@@ -2291,14 +2269,14 @@ export const EUROHIS_QOL_SCALE: ScaleDefinition = {
 
 export const WHOQOL_SRPB_SCALE: ScaleDefinition = {
   id: 'whoqol-srpb',
-  title: 'WHOQOL-SRPB (Espiritualidade, Religiosidade e Crenças Pessoais)',
-  acronym: 'WHOQOL-SRPB',
+  title: 'Espiritualidade e crenças · roteiro de quatro perguntas',
+  acronym: 'Espiritualidade (adaptado)',
   targetGroup: 'Pacientes interessados na exploração de recursos existenciais e de enfrentamento',
-  description: 'Módulo da OMS para avaliação neutra do papel do sentido de vida, esperança, fé e paz interior como suporte emocional e resiliência.',
+  description: 'Roteiro local inspirado no WHOQOL-SRPB para conversar sobre crenças e recursos de enfrentamento.',
   shortInstruction: 'Avalie o quanto seus valores, fé ou crenças pessoais auxiliam no seu dia a dia.',
   instructions: 'Para cada pergunta abaixo, avalie de forma voluntária o quanto seus recursos espirituais ou crenças pessoais ajudam a lidar com momentos difíceis.',
   referenceCitation: 'WHOQOL SRPB Group. Soc Sci Med. 2006; 62(6):1486-97. Validação brasileira: Panzini RG, Maganha C, Rocha NS, Bandeira DR, Fleck MP. Rev Saude Publica. 2011; 45(1):153-65.',
-  validationInfo: 'Versão brasileira validada por Panzini & Fleck (UFRGS). Escore de 4 a 20 pontos.',
+  validationInfo: 'Este roteiro abreviado não equivale ao instrumento validado. A soma é descritiva, sem corte diagnóstico.',
   cutoffInfo: 'Mede recursos existenciais de enfrentamento e resiliência pessoal.',
   estimatedMinutes: 2,
   questions: [
@@ -2319,11 +2297,11 @@ export const WHOQOL_SRPB_SCALE: ScaleDefinition = {
       totalScore += val;
     });
 
-    const soapText = `WHOQOL-SRPB: ${totalScore}/20 pts | Recursos existenciais e crenças pessoais reconhecidos no plano terapêutico | Fonte: OMS (Validação BR: Panzini & Fleck, 2011)`;
+    const soapText = `Espiritualidade (roteiro adaptado): ${totalScore}/20 pts | Recursos existenciais e crenças pessoais reconhecidos no plano terapêutico | Fonte: OMS (Validação BR: Panzini & Fleck, 2011)`;
 
     return {
       scaleId: 'whoqol-srpb',
-      scaleTitle: 'WHOQOL-SRPB',
+      scaleTitle: 'Espiritualidade (adaptado)',
       totalScore,
       maxScore: 20,
       classification: 'Avaliação de suporte existencial e crenças concluída',
