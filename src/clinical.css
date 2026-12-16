@@ -113,7 +113,9 @@
 [data-theme=dark] .nx-mode{color:#ffdc8d}
 [data-theme=dark] .nx-scene{filter:brightness(.67)}
 [data-theme=dark] .nx-hero{background:var(--surface)}
-[data-theme=dark] .nx-copy{background:linear-gradient(to right,#10252cef 70%,transparent);box-shadow:inset 0 0 0 100vw #10252c70}
+[data-theme=dark] .nx-copy{background:none}
+[data-theme=dark] .nx-illustration{mask-image:linear-gradient(to right,transparent 24%,#000 55%)}
+@container (max-width:700px){[data-theme=dark] .nx-illustration{mask-image:none}}
 [data-theme=dark] .nx-copy :is(h1,p){color:#f3fcff}
 [data-theme=dark] .nx-copy h1 em,[data-theme=dark] .nx-caption{color:var(--nx-deep)}
 [data-theme=dark] :is(.text-teal-500,.text-teal-600,.text-teal-700,.text-teal-800){color:var(--color-teal-900)}

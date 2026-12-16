@@ -23,42 +23,25 @@ try {
     await page.goto(origin);
     const main = page.locator('main');
     await main.getByRole('heading',{name:'Consulta em saúde mental'}).waitFor();
-    for (const art of ['consulta','mente','ansiedade','depressao','psicoterapia']) {
+    for (const art of ['escuta','mente','ansiedade','depressao','psicoterapia']) {
       const img = main.locator('img[src="/assets/'+art+'.webp"]');
       await img.evaluate(el=>el.decode());
       assert.ok(await img.evaluate(async el=>{const actual=new Image();actual.src=el.currentSrc;await actual.decode();return actual.naturalWidth>=700}));
     }
-    const palette = main.getByRole('radio');
-    assert.equal(await palette.count(),4);
-    const layers = main.locator('.nx-pigment img');
-    assert.equal(await layers.count(), 4);
-    await layers.evaluateAll(images => Promise.all(images.map(img => img.decode())));
-    const geometry = () => page.evaluate(() =>
-      [...document.querySelectorAll('.nx-hero, .nx-copy h1, .nx-copy p, .nx-start, .nx-scene, .nx-swatches, .nx-tool')]
-        .map(el => {const {x,y,width,height} = el.getBoundingClientRect();return [x,y,width,height]}));
-    const initial = await geometry();
-    const colors = new Set();
-    const active = main.locator('.nx-pigment img[data-visible=true]');
-    for (const id of ['mata','lago','iris','argila']) {
-      await main.locator('input[value="'+id+'"]').check();
-      await main.locator('img[data-color="'+id+'"][data-visible=true]').waitFor({ state:'attached' });
-      assert.deepEqual(await geometry(),initial);
-      colors.add(await main.locator('.nx-start').evaluate(el=>getComputedStyle(el).getPropertyValue('--nx-hero-accent')));
-      assert.deepEqual(await active.evaluate(el=>{const s=getComputedStyle(el);return [s.transitionDuration,s.transitionTimingFunction]}),['0.4s','ease-out']);
-    }
-    assert.equal(colors.size,4);
-    await palette.last().press('ArrowLeft');
-    await main.locator('img[data-color=iris][data-visible=true]').waitFor({state:'attached'});
-    await palette.evaluateAll(inputs=>[3,0,1,2,1].forEach(i=>inputs[i].click()));
-    await main.locator('img[data-color=lago][data-visible=true]').waitFor({state:'attached'});
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector('img[data-color=lago]')).opacity==='1');
-    assert.deepEqual(await geometry(),initial);
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await palette.first().check();
-    await main.locator('img[data-color=mata][data-visible=true]').waitFor({state:'attached'});
-    assert.equal(await active.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
-    await page.emulateMedia({reducedMotion:'no-preference'});
-    console.log('Paletas e geometria verificadas em',width);
+    const hero=main.locator('.nx-hero');
+    assert.equal(await hero.locator('input[type="radio"],.nx-swatches,.nx-pigment').count(),0);
+    assert.equal(await hero.locator('img').count(),1);
+    assert.ok(await hero.evaluate(el=>{
+      const box=el.getBoundingClientRect();
+      const img=el.querySelector('img').getBoundingClientRect();
+      const button=el.querySelector('button').getBoundingClientRect();
+      const faceLeft=img.x+img.width*.52,faceRight=img.x+img.width*.92;
+      return img.height>100 && Math.abs(img.width/img.height-2021/778)<.02 &&
+        faceLeft>box.left && faceRight<box.right && img.top>=box.top-1 &&
+        (button.right<faceLeft || button.bottom<=img.top+2) &&
+        !performance.getEntriesByType('resource').some(r=>r.name.includes('/assets/hero/'));
+    }));
+    console.log('Escuta sem seletor de cores, com os dois rostos visíveis em',width);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await main.getByRole('button', {name:/Transtorno bipolar/}).click();
