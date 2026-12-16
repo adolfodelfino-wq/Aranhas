@@ -27,6 +27,37 @@ try {
       await img.evaluate(el=>el.decode());
       assert.ok(await img.evaluate(async el=>{const actual=new Image();actual.src=el.currentSrc;await actual.decode();return actual.naturalWidth>=700}));
     }
+    const palette = main.getByRole('radio');
+    assert.equal(await palette.count(),4);
+    const layers = main.locator('.nx-pigment img');
+    assert.equal(await layers.count(), 4);
+    await layers.evaluateAll(images => Promise.all(images.map(img => img.decode())));
+    const geometry = () => page.evaluate(() =>
+      [...document.querySelectorAll('.nx-hero, .nx-copy h1, .nx-copy p, .nx-start, .nx-scene, .nx-swatches, .nx-tool')]
+        .map(el => {const {x,y,width,height} = el.getBoundingClientRect();return [x,y,width,height]}));
+    const initial = await geometry();
+    const colors = new Set();
+    const active = main.locator('.nx-pigment img[data-visible=true]');
+    for (const id of ['mata','lago','iris','argila']) {
+      await main.locator('input[value="'+id+'"]').check();
+      await main.locator('img[data-color="'+id+'"][data-visible=true]').waitFor({ state:'attached' });
+      assert.deepEqual(await geometry(),initial);
+      colors.add(await main.locator('.nx-start').evaluate(el=>getComputedStyle(el).getPropertyValue('--nx-hero-accent')));
+      assert.deepEqual(await active.evaluate(el=>{const s=getComputedStyle(el);return [s.transitionDuration,s.transitionTimingFunction]}),['0.4s','ease-out']);
+    }
+    assert.equal(colors.size,4);
+    await palette.last().press('ArrowLeft');
+    await main.locator('img[data-color=iris][data-visible=true]').waitFor({state:'attached'});
+    await palette.evaluateAll(inputs=>[3,0,1,2,1].forEach(i=>inputs[i].click()));
+    await main.locator('img[data-color=lago][data-visible=true]').waitFor({state:'attached'});
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('img[data-color=lago]')).opacity==='1');
+    assert.deepEqual(await geometry(),initial);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await palette.first().check();
+    await main.locator('img[data-color=mata][data-visible=true]').waitFor({state:'attached'});
+    assert.equal(await active.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    console.log('Paletas e geometria verificadas em',width);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await main.getByRole('button', {name:/Transtorno bipolar/}).click();

@@ -55,17 +55,40 @@
 
 /* Início. As dimensões acompanham a área de trabalho ao lado do menu. */
 .nx-home { container-type:inline-size; }
-.nx-hero { position:relative; isolation:isolate; overflow:hidden; background:#d9efe9; border-radius:22px; }
-.nx-scene { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 42%; }
+:root { --nx-hero-accent:#096a60; --nx-hero-surface:#d9efe9; }
+.nx-hero { position:relative; isolation:isolate; overflow:hidden; background:var(--nx-hero-surface); border-radius:22px; transition:background-color 400ms ease-out; }
+.nx-scene { position:absolute; inset:0; z-index:-1; width:100%; height:100%; --scene-position:50% 42%; pointer-events:none; }
+.nx-illustration,.nx-pigment,.nx-pigment img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--scene-position);}
+.nx-pigment {isolation:isolate;}
+.nx-pigment img {mix-blend-mode:plus-lighter; opacity:0; transition:opacity 400ms ease-out;}
+.nx-pigment img[data-visible="true"] {opacity:1;}
+.nx-swatches {position:absolute; right:1.25rem; bottom:1.25rem; display:flex; align-items:center; border:1px solid #ffffffc9; border-radius:999px; padding:2px 5px 2px 14px; color:#213337; background:#fffffff5; box-shadow:0 3px 14px #142f3926;}
+.nx-color-name {width:3.2rem; font-size:.92rem; font-weight:600; text-align:center; margin-right:.25rem;}
+.nx-swatches label {display:grid; place-items:center; position:relative; width:42px; height:42px; cursor:pointer;}
+.nx-swatches input {position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer;}
+.nx-swatches label span {display:grid; place-items:center; width:25px; height:25px; border-radius:50%; color:white; pointer-events:none;}
+.nx-swatches svg {visibility:hidden;}
+.nx-swatches input:checked + span {outline:2px solid var(--nx-hero-accent);outline-offset:3px;}
+.nx-swatches input:checked + span svg {visibility:visible;}
+.nx-swatches input:focus-visible + span {box-shadow:0 0 0 6px white,0 0 0 8px #172b39;}
+.nx-swatches label:hover span {box-shadow:0 0 0 3px #17354c20;}
+.nx-copy h1 em,.nx-copy .nx-caption,.nx-start,.nx-new {transition:color 400ms ease-out,background-color 400ms ease-out;}
+@media (prefers-reduced-motion:reduce) {
+  .nx-hero,.nx-hero .nx-pigment img,.nx-copy h1 em,.nx-copy .nx-caption,.nx-start,.nx-new { transition:none; }
+}
+@media (forced-colors: active) {
+  .nx-swatches label span {forced-color-adjust:none;}
+  .nx-swatches input:focus-visible + span {outline:3px dashed Highlight;}
+}
 .nx-copy { width:44%; min-height:32cqw; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:3cqw 1cqw 3cqw 4cqw; gap:1.12rem; }
-.nx-caption { display:flex; align-items:center; gap:.55rem; font-size:.79rem; font-weight:650; text-transform:uppercase; letter-spacing:.13em; color:#096457; }
+.nx-caption { display:flex; align-items:center; gap:.55rem; font-size:.79rem; font-weight:650; text-transform:uppercase; letter-spacing:.13em; color:var(--nx-hero-accent); }
 .nx-copy h1 { color:#123835; font:normal clamp(2.35rem,5.1cqw,3.65rem)/1.01 Georgia,serif; letter-spacing:-.045em; }
-.nx-copy h1 em { display:block; color:#12675d; }
+.nx-copy h1 em { display:block; color:var(--nx-hero-accent); }
 .nx-copy p { font-size:clamp(1rem,1.6cqw,1.125rem); line-height:1.42; color:#2f504f; max-width:36ch; }
 .nx-start,.nx-new { cursor:pointer; display:inline-flex; align-items:center; gap:.5rem; padding:.72rem 1.15rem; border-radius:11px; font-size:1rem; font-weight:600; }
-.nx-start { background:#096a60; color:white; }
-.nx-start:hover { background:#074f48; }
-.nx-new { color:#0f514a; background:white; }
+.nx-start { background:var(--nx-hero-accent); color:white; }
+.nx-start:hover { background:color-mix(in srgb,var(--nx-hero-accent) 82%,#172534); }
+.nx-new { color:var(--nx-hero-accent); background:white; }
 .nx-workspace { display:grid; grid-template-columns:1.65fr 1fr; gap:1.45rem; margin-top:1.55rem; }
 .nx-workspace section { display:flex; flex-direction:column; min-width:0; }
 .nx-workspace h2 { font-weight:600; font-size:1.3rem; color:#172f37; letter-spacing:-.025em; margin-bottom:.7rem; }
@@ -84,14 +107,16 @@
   .nx-workspace { grid-template-columns:1.4fr 1fr; gap:1rem; }
   .nx-tool { padding:.85rem; gap:.6rem; }
   .nx-workspace strong {font-size:1.04rem}
-  .nx-scene {object-position:47% center}
+  .nx-scene {--scene-position:47% center}
 }
 @container (max-width: 700px) {
   .nx-hero {display:flex; flex-direction:column; border-radius:16px;}
   .nx-copy {width:100%; padding:1.35rem; gap:.9rem;}
   .nx-copy h1 {font-size:clamp(2.25rem,9cqw,2.9rem)}
   .nx-copy p {max-width:50ch}
-  .nx-scene {position:static; align-self:flex-end; width:165%; max-width:none; height:clamp(160px,54cqw,295px); object-position:right 40%; object-fit:cover;}
+  .nx-scene {position:relative; align-self:flex-end; width:165%; max-width:none; height:clamp(160px,54cqw,295px); --scene-position:right 40%;}
+  .nx-swatches {right:.8rem;bottom:.8rem;}
+  .nx-swatches label {width:44px;height:44px;}
   .nx-workspace { grid-template-columns:1fr; gap:1.25rem; margin-top:1rem; }
   .nx-guide img { flex:auto; height:clamp(145px,43cqw,220px); }
   .nx-tools {gap:.65rem}
