@@ -161,6 +161,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
     return {
       ...computed,
+      isSelfAdministered: !!patientAutoAppliedNotification,
       scaleId: scale.id,
       scaleTitle: scale.title,
       answersSummary,
@@ -168,11 +169,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
       soapText,
       date: new Date().toLocaleDateString('pt-BR'),
     };
-  }, [scale, answers]);
+  }, [scale, answers, patientAutoAppliedNotification]);
 
   const handleSelectOption = (questionId: string, value: number) => {
     const updated = { ...answers, [questionId]: value };
     setAnswers(updated);
+    setPatientAutoAppliedNotification(null);
     setImported(false);
 
     if (currentStepIndex < scale.questions.length - 1) {
@@ -212,7 +214,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
     onImportToSoap(scaleNote(computedResult,scale.acronym), scale.acronym);
     setImported(true);
 
-    setTimeout(() => setImported(false), 3000);
+
   };
 
   // Check for critical items (e.g., PHQ-9 Q9 suicidal ideation)
@@ -762,7 +764,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 <button
                   type="button"
                   onClick={handleExportToSoap}
-                  disabled={scale.questions.filter((q) => answers[q.id] !== undefined).length === 0}
+                  disabled={imported || scale.questions.filter((q) => answers[q.id] !== undefined).length === 0}
                   className={`w-full py-2.5 font-sans font-medium rounded-lg text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     scale.questions.every((q) => answers[q.id] !== undefined)
                       ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-xs'

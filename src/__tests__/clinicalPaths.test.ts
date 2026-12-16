@@ -4,7 +4,7 @@ import {MDQ_SCALE} from '../data/additionalScalesData';
 import {scaleNote} from '../utils/scaleNote';
 import {ALL_SCALES} from '../data/scalesData';
 it('confere cada referência dos guias e do encaminhamento',()=>{
- const ids=[...Object.values(paths).flatMap(chapters=>chapters.flatMap(c=>c.refs)),...therapyOptions.map(o=>o[4])];
+ const ids=[...Object.values(paths).flatMap(chapters=>chapters.flatMap(c=>c.refs)),...therapyOptions.flatMap(o=>o[4].split(' '))];
  for(const id of ids) expect(links[id]?.[1]).toMatch(/^https:/);
 });
 it('exige simultaneidade e prejuízo no MDQ sem somar os dois critérios',()=>{

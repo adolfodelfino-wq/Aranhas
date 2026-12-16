@@ -618,7 +618,7 @@ export const App: React.FC = () => {
             )}
 
             {currentView === 'scales' && (
-              <ScalesView key={selectedScaleId}
+              <ScalesView
                 onImportToSoap={handleImportToSoapObjective}
                 onSaveScaleResult={handleSaveScaleResult}
                 onOpenEducationSuggestions={() => setShowContextualEducation(true)}
