@@ -20,18 +20,25 @@ const normalize = (text:string) => text.normalize('NFD').replace(/[\u0300-\u036f
 const synonyms: Record<string,string> = {
   F31:'tab transtorno bipolar',
   F32:'depressao maior tdm', F33:'depressao recorrente tdm',
-  F410:'panico', F411:'tag transtorno de ansiedade generalizada',
+  F313:'depressao bipolar', F314:'depressao bipolar', F315:'depressao bipolar',
+  F41:'ansiedade', F410:'panico', F411:'tag transtorno de ansiedade generalizada',
   F42:'toc obsessivo compulsivo', F431:'tept estresse pos traumatico',
   F603:'borderline', F90:'tdah deficit de atencao hiperatividade',
   F840:'tea autismo espectro autista', F841:'tea autismo atipico', F510:'insonia', G470:'insonia',
   I10:'has hipertensao arterial', E11:'dm2 diabetes tipo 2'
 };
 
+const alternative=new Map([
+  ['moderado','moderada'],['moderada','moderado'],['especificado','especificada'],
+  ['maniaco','mania'],['hipomaniaco','hipomania'],['stress','estresse']
+]);
+
 export function indexCid(data:CidData):CidEntry[] {
   return data.codes.map(([compact,title,mark])=>{
     const category=compact.slice(0,3);
     const text=normalize(title);
-    const extra=[data.categories[category]??'',synonyms[category]??'',synonyms[compact]??''].join(' ');
+    const variants=text.split(' ').map(word=>alternative.get(word)??'');
+    const extra=[data.categories[category]??'',synonyms[category]??'',synonyms[compact]??'',...variants].join(' ');
     return {code: compact.length===4 ? compact.slice(0,3)+'.'+compact[3] : compact,
       compact,title,mark,text,keywords:text+' '+normalize(extra)};
   });
@@ -53,7 +60,10 @@ export function findCid(list:CidEntry[],input:string):CidEntry[]{
   const hits:{entry:CidEntry;rank:number}[]=[];
   for(const entry of list){
     if(!terms.every(t=>entry.keywords.includes(t)))continue;
+    if(terms.includes('com')&&!entry.text.split(' ').includes('com'))continue;
+    if(terms.includes('sem')&&!entry.text.split(' ').includes('sem'))continue;
     const rank=entry.text===query?0:
+      terms.includes('depressao')&&!terms.includes('bipolar')&&entry.compact.startsWith('F31')?5:
       (' '+(synonyms[entry.compact]??synonyms[entry.compact.slice(0,3)]??'')+' ').includes(' '+query+' ')?1:
       entry.text.startsWith(query)?2:
       terms.every(t=>entry.text.includes(t))?3:4;

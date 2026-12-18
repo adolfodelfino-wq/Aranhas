@@ -271,7 +271,12 @@ try {
     await field.fill('F41.1');
     await cid.locator('[data-code="F41.1"]').waitFor();
     const called=[];
-    const inspectCidRequest=request=>called.push(request.url());
+    const inspectCidRequest=request=>{
+      // Abrir a coluna do SOAP pode carregar a fonte local usada nos campos vazios.
+      if(request.resourceType()==='font'&&request.method()==='GET'&&
+        request.url()===origin+'/fonts/source-sans-3-italic.woff2')return;
+      called.push(request.url());
+    };
     page.on('request',inspectCidRequest);
     await field.fill('termo_sintetico_48');
     await cid.getByText(/Nenhum resultado/).waitFor();

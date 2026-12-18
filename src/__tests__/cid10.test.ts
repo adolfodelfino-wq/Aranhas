@@ -32,6 +32,12 @@ describe('CID-10 no SOAP',()=>{
     expect(search('')).toHaveLength(0);
     expect(search('zzzzyyyy')).toHaveLength(0);
   });
+  it('considera variantes clínicas sem confundir com e sem',()=>{
+    expect(search('depressão moderada').map(r=>r.code)).toEqual(expect.arrayContaining(['F32.1','F33.1']));
+    expect(search('ansiedade não especificada').some(r=>r.code==='F41.9')).toBe(true);
+    expect(search('bipolar mania sem sintomas psicóticos').map(r=>r.code)).toEqual(['F31.1']);
+    expect(search('bipolar mania com sintomas psicóticos').map(r=>r.code)).toEqual(['F31.2']);
+  });
   it('anexa apenas o item escolhido sem alterar o texto prévio',()=>{
     const row=search('F411')[0];
     const text=addCid('Texto livre',row);
