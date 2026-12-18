@@ -1,6 +1,6 @@
+import { RenalCalculator } from './RenalCalculator';
 import React, { useState, useEffect } from 'react';
 import {
-  calculateEgfr,
   calculateCardiovascularRisk,
   calculateAntipsychoticEquivalence,
   DetailedCardiovascularResult,
@@ -70,11 +70,6 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
   const handleImportPlan = onImportToSoapPlan || onImportToSoap || (() => {});
   const handleImportObj = onImportToSoapObjective || onImportToSoap || (() => {});
 
-  // eGFR Inputs
-  const [creatinine, setCreatinine] = useState('1.0');
-  const [egfrAge, setEgfrAge] = useState('45');
-  const [egfrGender, setEgfrGender] = useState<'male' | 'female'>('female');
-
   // CV Risk Inputs & Modes
   const [cvCalcMode, setCvCalcMode] = useState<'lipid' | 'bmi' | 'direct'>('lipid');
   const [cvAge, setCvAge] = useState('52');
@@ -115,12 +110,6 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
   const [showDirectRiskSection, setShowDirectRiskSection] = useState(false);
   const [showAggravatorsSection, setShowAggravatorsSection] = useState(false);
   const [showPsychSection, setShowPsychSection] = useState(true);
-
-  const egfrResult: CalculatorResult = calculateEgfr(
-    parseFloat(creatinine) || 1.0,
-    parseInt(egfrAge, 10) || 45,
-    egfrGender
-  );
 
   const cvResult: DetailedCardiovascularResult = calculateCardiovascularRisk({
     age: parseInt(cvAge, 10) || 52,
@@ -205,7 +194,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
           <option value="antidepressant">Troca de antidepressivos</option>
           <option value="benzodiazepine">Retirada de benzodiazepínicos</option>
           <option value="antipsychotic">Equivalência de antipsicóticos</option>
-          <option value="egfr">Função renal (CKD-EPI)</option>
+          <option value="egfr">Função renal (KDIGO)</option>
           <option value="cv">Risco cardiovascular</option>
         </select>
         <nav aria-label="Abas de calculadoras médicas" className="nx-calc-tabs nx-subnav flex border-b border-slate-200 pt-1 gap-2 text-sm font-medium overflow-x-auto">
@@ -262,7 +251,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             }`}
           >
             <Activity className="w-4 h-4 text-blue-600" />
-            <span>Função renal (CKD-EPI)</span>
+            <span>Função renal (KDIGO)</span>
           </button>
 
           <button
@@ -542,129 +531,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
         </div>
       )}
 
-      {/* Tab 3: Renal Function (CKD-EPI) */}
-      {activeTab === 'egfr' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Form (lg:col-span-7) */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">
-              Parâmetros para CKD-EPI (2021 race-free)
-            </h2>
-
-            <div className="space-y-4 text-xs">
-              <div className="space-y-1.5">
-                <label className="tabular-nums font-bold uppercase text-slate-700">
-                  Creatinina Sérica (mg/dL):
-                </label>
-                <input
-                  type="number"
-                  step="0.1"
-                  value={creatinine}
-                  onChange={(e) => setCreatinine(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded p-2.5 text-xs font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="tabular-nums font-bold uppercase text-slate-700">
-                  Idade do Paciente (anos):
-                </label>
-                <input
-                  type="number"
-                  value={egfrAge}
-                  onChange={(e) => setEgfrAge(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded p-2.5 text-xs font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="tabular-nums font-bold uppercase text-slate-700">
-                  Sexo Biológico:
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setEgfrGender('female')}
-                    className={`py-2 rounded-lg text-xs font-medium border cursor-pointer transition-colors ${
-                      egfrGender === 'female'
-                        ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    Feminino
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEgfrGender('male')}
-                    className={`py-2 rounded-lg text-xs font-medium border cursor-pointer transition-colors ${
-                      egfrGender === 'male'
-                        ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    Masculino
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-slate-700 text-xs leading-relaxed">
-                <strong className="text-slate-900 font-semibold">Relevância na APS:</strong> A taxa de filtração glomerular estimada (eGFR) é fundamental antes do início ou titulação de <strong>Carbonato de Lítio</strong>, <strong>Pregabalina</strong>, <strong>Gabapentina</strong> e <strong>Topiramato</strong>.
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Sticky Result (lg:col-span-5) */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs space-y-5 lg:sticky lg:top-20">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <span className="font-sans text-xs font-medium tracking-wide text-slate-500">
-                Resultado do Escore
-              </span>
-              <span className="tabular-nums text-xs text-slate-400">
-                CKD-EPI 2021
-              </span>
-            </div>
-
-            <div className="text-center space-y-1 py-3 bg-slate-50 rounded-lg border border-slate-200/80">
-              <div className="tabular-nums text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-                {egfrResult.value}
-                <span className="text-base text-slate-400 font-normal"> mL/min/1.73m²</span>
-              </div>
-              <div className="text-xs font-sans font-medium text-slate-500">
-                Taxa de Filtração Glomerular Estimada
-              </div>
-            </div>
-
-            <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 p-3 rounded text-center text-xs font-medium">
-              {egfrResult.interpretation}
-            </div>
-
-            <div className="space-y-1.5 text-xs text-slate-700 bg-slate-50 p-3 rounded border border-slate-200">
-              <span className="font-sans font-semibold uppercase text-xs block text-slate-600">
-                Texto para Prontuário:
-              </span>
-              <p className="leading-relaxed">{egfrResult.soapText}</p>
-            </div>
-
-            <div className="space-y-2 pt-2 border-t border-slate-100">
-              <button
-                onClick={() => handleExport(egfrResult)}
-                className="w-full py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-sans font-medium rounded-lg text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
-              >
-                <FileCheck className="w-4 h-4 text-teal-200" />
-                <span>{imported[egfrResult.id] ? 'Importado!' : 'Copiar para Prontuário (SOAP)'}</span>
-              </button>
-
-              <button
-                onClick={() => handleCopy(egfrResult)}
-                className="w-full py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-sans font-medium rounded-lg text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                {copied[egfrResult.id] ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
-                <span>{copied[egfrResult.id] ? 'Copiado!' : 'Copiar Texto Simples'}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {activeTab === 'egfr' && <RenalCalculator onExport={handleImportObj} />}
 
       {/* Tab 4: Cardiovascular Risk (SBC / Framingham Global) */}
       {activeTab === 'cv' && (
