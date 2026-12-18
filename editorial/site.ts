@@ -17,7 +17,12 @@ const common=z.object({
   fontes:z.array(z.tuple([clean,z.url({protocol:/^https$/})])).min(1),
 });
 const card=common.extend({etapa:z.literal('bibliografia')}).strict();
-const article=common.extend({etapa:z.literal('publicado'),impacto:z.enum(rules.impacto),chave:clean,
+const comparison=z.object({
+ secao:z.number().int().nonnegative(),titulo:clean,fonte:clean,url:z.url({protocol:/^https$/}),
+ grupos:z.array(z.object({nome:clean,eventos:z.number().int().nonnegative(),total:z.number().int().positive()})
+   .strict().refine(g=>g.eventos<=g.total)).min(2)
+}).strict();
+const article=common.extend({etapa:z.literal('publicado'),impacto:z.enum(rules.impacto),chave:clean,comparacao:comparison.optional(),
   corpo:z.array(z.array(clean).min(2)).min(1),limite:clean,aps:clean,nota:clean,
   aprovacao:z.object({responsavel:clean,data:stamp,versao:z.number().int().positive(),sha256:z.string().regex(/^[0-9a-f]{64}$/)}).strict()
 }).strict();
@@ -36,6 +41,7 @@ export function selectPublic(input:unknown){
    slugs.add(item.slug);
    if(item.versao>1&&!item.historico.length) throw Error('Falta descrever a alteração');
    if(item.etapa==='publicado'){
+     if(item.comparacao && item.comparacao.secao>=item.corpo.length)throw Error('Seção do gráfico ausente');
      const {aprovacao,...content}=item;
      if(aprovacao.versao!==item.versao||aprovacao.data!==item.data||digest(content)!==aprovacao.sha256) throw Error('Revisar a versão e a data da aprovação');
    }
@@ -80,24 +86,34 @@ function index(list:Entry[]){
  <div class="resultbar"><p id="count" role="status"></p><button type="button" id="metas" aria-pressed="false" hidden>Metanálises</button></div>
  <div class="grid">${list.map(tile).join('')}</div>
  <aside><h2>Da leitura à consulta</h2>
- <p>As fichas reúnem as fontes de cada pauta. Artigos comentados, revisões clínicas e atualizações recebem identificação do responsável pela revisão antes da publicação.</p>
+ <p>As fichas reúnem as fontes de cada pauta. Nos artigos comentados, o Nexus apresenta os resultados, os limites da evidência e as implicações para a consulta. Cada texto identifica quem autorizou a publicação.</p>
  <a href="/editorial/criterios/">Conheça o processo de revisão →</a></aside>`);
+}
+function comparisonView(fig:z.infer<typeof comparison>){
+ return `<figure class="outcome"><figcaption>${esc(fig.titulo)}</figcaption>
+ ${fig.grupos.map(g=>{
+   const pct=Math.round(100*g.eventos/g.total);
+   return `<div class="arm"><div><strong>${esc(g.nome)}</strong><b>${pct}%</b></div>
+     <div class="bartrack" aria-hidden="true"><span style="width:${100*g.eventos/g.total}%"></span></div>
+     <small>${g.eventos} de ${g.total} participantes</small></div>`;
+ }).join('')}
+ <a href="${esc(fig.url)}" target="_blank" rel="noopener noreferrer">${esc(fig.fonte)} ↗</a></figure>`;
 }
 function detail(e:Entry,others:Entry[]){
  const content=e.etapa==='bibliografia'?e.formato==='Ficha bibliográfica'?'':`<aside><strong>${esc(e.formato)} em preparação</strong><p>A análise do Nexus aguarda revisão. Os links abaixo levam às fontes originais.</p></aside>`:
  `<aside><strong>${esc(e.impacto)}</strong><p>${esc(e.chave)}</p></aside>
- ${e.corpo.map(([h,...ps])=>'<h2>'+esc(h)+'</h2>'+ps.map(p=>'<p>'+esc(p)+'</p>').join('')).join('')}
+ ${e.corpo.map(([h,...ps],i)=>'<h2>'+esc(h)+'</h2>'+ps.map((p,j)=>'<p>'+esc(p)+'</p>'+(j===0&&e.comparacao?.secao===i?comparisonView(e.comparacao):'')).join('')).join('')}
  <h2>Limites da evidência</h2><p>${esc(e.limite)}</p><h2>O que muda na APS?</h2><p>${esc(e.aps)}</p>
- <h2>Transparência</h2><p>${esc(e.nota)}</p><p>Preparado com auxílio de IA. Aprovação editorial de ${esc(e.aprovacao.responsavel)} em ${date(e.aprovacao.data)}.</p>`;
+ <h2>Transparência</h2><p>${esc(e.nota)}</p><p>Preparado com auxílio de IA. Publicação autorizada por ${esc(e.aprovacao.responsavel)} em ${date(e.aprovacao.data)}.</p>`;
  return wrapper(to(e),e.titulo,e.linha,`<div class="trail"><a href="/editorial/">← Editorial</a><span>${esc(label(e))} · ${esc(e.tema)}</span></div>
- <article><div class="mast"><div><span class="eyebrow">${esc(e.tipo)}</span><h1>${esc(e.titulo)}</h1><p>${esc(e.linha)}</p></div>${art(e,true)}</div>
+ <article><div class="mast"><div><span class="eyebrow">${esc(e.tipo)}${e.etapa==='publicado'?' · '+esc(e.formato):''}</span><h1>${esc(e.titulo)}</h1><p>${esc(e.linha)}</p></div>${art(e,true)}</div>
  <div class="prose"><div class="tools"><span>${date(e.data)} · versão ${e.versao}</span><button id="copy" type="button" hidden>Copiar link</button><span id="copied" role="status"></span></div>
  ${content}
- ${e.amostra?'<h2>Amostra</h2><p>'+esc(e.amostra)+'</p>':''}
- ${e.desfechos?'<h2>Desfechos avaliados</h2><p>'+esc(e.desfechos)+'</p>':''}
+ ${e.etapa==='bibliografia'&&e.amostra?'<h2>Amostra</h2><p>'+esc(e.amostra)+'</p>':''}
+ ${e.etapa==='bibliografia'&&e.desfechos?'<h2>Desfechos avaliados</h2><p>'+esc(e.desfechos)+'</p>':''}
  ${e.correcao?'<aside><strong>Correção da publicação original</strong><p>'+esc(e.correcao)+'</p></aside>':''}
  <section id="fontes"><h2>Fontes para leitura</h2><ol>${e.fontes.map(([title,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></li>`).join('')}</ol></section>
- ${e.historico.length?'<h2>Histórico de correções</h2>'+e.historico.map(s=>'<p>'+esc(s)+'</p>').join(''):''}
+ ${e.historico.length?'<h2>Histórico de versões</h2>'+e.historico.map(s=>'<p>'+esc(s)+'</p>').join(''):''}
  <a href="/editorial/criterios/#correcoes">Sugerir uma correção</a></div></article>
  ${others.length?'<section class="related"><h2>Continue lendo</h2>'+others.map(o=>'<a href="'+to(o)+'">'+esc(o.titulo)+' →</a>').join('')+'</section>':''}`,root+'capas/'+e.slug+'.jpg',e.descricaoCapa);
 }

@@ -1,7 +1,7 @@
 [
   {
-    "titulo": "ANTLER · Manutenção ou retirada de antidepressivos",
-    "linha": "Lewis et al. · The New England Journal of Medicine, 2021",
+    "titulo": "Quando a pessoa melhora, o que muda ao retirar o antidepressivo?",
+    "linha": "O ensaio ANTLER ajuda a conversar sobre o risco de recaída. Para interpretar os números, vale começar por quem entrou no estudo.",
     "slug": "antidepressivos-e-recaida",
     "tipo": "Ensaio randomizado",
     "fontes": [
@@ -24,15 +24,57 @@
     ],
     "tema": "Depressão",
     "formato": "Artigo comentado",
-    "etapa": "bibliografia",
-    "versao": 2,
-    "data": "2026-12-16",
+    "etapa": "publicado",
+    "versao": 3,
+    "data": "2026-12-17",
     "historico": [
-      "Inclusão de capa própria, tamanho da amostra e desfechos avaliados."
+      "Inclusão de capa própria, tamanho da amostra e desfechos avaliados.",
+      "17/12/2026 · Publicação do primeiro comentário sobre o ANTLER, com gráfico de recaídas em 52 semanas."
     ],
     "descricaoCapa": "Cartela de comprimidos sobre uma agenda amarela ao lado de um copo de água.",
     "amostra": "478 participantes",
-    "desfechos": "Tempo até a primeira recaída depressiva em 52 semanas. O ensaio comparou manutenção e retirada gradual de antidepressivos na atenção primária britânica."
+    "desfechos": "Tempo até a primeira recaída depressiva em 52 semanas. O ensaio comparou manutenção e retirada gradual de antidepressivos na atenção primária britânica.",
+    "impacto": "Reforça a prática",
+    "chave": "Em um ano, a cada 100 pessoas, houve cerca de 17 recaídas a mais no grupo sorteado para retirada gradual. Esse número descreve uma média do estudo.",
+    "corpo": [
+      [
+        "A pergunta que chega ao consultório",
+        "A pessoa se sente bem há algum tempo e quer saber se ainda precisa do antidepressivo. Antes de responder, vale fazer duas perguntas. O que aconteceu nos episódios anteriores? O que levou a pessoa a querer parar agora?",
+        "O ANTLER incluiu 478 adultos atendidos na atenção primária britânica que se sentiam em condições de interromper o tratamento. Tinham histórico de pelo menos dois episódios depressivos ou usavam antidepressivo havia pelo menos dois anos. O sorteio definiu quem manteria o medicamento e quem faria retirada gradual até chegar a placebo."
+      ],
+      [
+        "O que aconteceu em 52 semanas",
+        "Houve recaída em 92 de 238 pessoas no grupo de manutenção (39%) e em 135 de 240 no grupo de retirada (56%). Na análise do tempo até a recaída, a razão de riscos instantâneos foi de 2,06 (IC 95% de 1,56 a 2,70).",
+        "Esse 2,06 não significa que a proporção de pessoas que recaíram em um ano dobrou. Para conversar sobre o que ocorreu ao longo daquele ano, prefiro mostrar as duas proporções. Elas também deixam claro que houve recaídas durante a manutenção e que parte do grupo de retirada passou o ano sem recair."
+      ]
+    ],
+    "limite": "Os grupos foram comparados conforme o sorteio. Algumas pessoas voltaram a usar antidepressivos. Sintomas de retirada foram mais frequentes no grupo que reduziu a dose e podem se confundir com sintomas depressivos. O resultado não estima o risco de um primeiro episódio tratado por poucos meses nem compara todos os ritmos possíveis de redução.",
+    "aps": "Se a pessoa optar pela redução, vale combinar a próxima avaliação e registrar os sinais que marcaram episódios anteriores. No retorno, reconstruir quando os sintomas começaram em relação à mudança da dose ajuda a investigar retirada e recaída. A decisão sobre o ritmo precisa considerar a tolerância e a preferência da pessoa.",
+    "nota": "Ensaio financiado pelo programa britânico de avaliação de tecnologias em saúde do NIHR. As proporções vêm do relatório do estudo. A diferença aproximada usa as porcentagens arredondadas. A proposta de conversa é uma interpretação editorial, apoiada pela diretriz NICE NG222.",
+    "comparacao": {
+      "secao": 1,
+      "titulo": "Recaída depressiva em 52 semanas",
+      "grupos": [
+        {
+          "nome": "Manutenção",
+          "eventos": 92,
+          "total": 238
+        },
+        {
+          "nome": "Retirada gradual",
+          "eventos": 135,
+          "total": 240
+        }
+      ],
+      "fonte": "Relatório ANTLER · Resultados",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK575496/"
+    },
+    "aprovacao": {
+      "data": "2026-12-17",
+      "versao": 3,
+      "responsavel": "Adolfo Aranha",
+      "sha256": "13796e1347a1257596f32a60f313a07905cb49cf438c46993da2468e294c0ed3"
+    }
   },
   {
     "titulo": "Transtorno de pânico na atenção primária",

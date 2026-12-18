@@ -200,8 +200,15 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
       <div className="space-y-4">
         <div className="nx-mast nx-calculator"><div><span>Apoio à decisão</span><h1>Calculadoras clínicas</h1>
           <p>Psicofármacos, função renal e risco cardiovascular</p></div></div>
-        {/* Tabs Navigation */}
-        <nav aria-label="Abas de calculadoras médicas" className="nx-subnav flex border-b border-slate-200 pt-1 gap-2 text-sm font-medium overflow-x-auto">
+        <select className="nx-calc-choice" aria-label="Escolher calculadora" value={activeTab}
+          onChange={event=>handleTabChange(event.target.value as CalculatorTabId)}>
+          <option value="antidepressant">Troca de antidepressivos</option>
+          <option value="benzodiazepine">Retirada de benzodiazepínicos</option>
+          <option value="antipsychotic">Equivalência de antipsicóticos</option>
+          <option value="egfr">Função renal (CKD-EPI)</option>
+          <option value="cv">Risco cardiovascular</option>
+        </select>
+        <nav aria-label="Abas de calculadoras médicas" className="nx-calc-tabs nx-subnav flex border-b border-slate-200 pt-1 gap-2 text-sm font-medium overflow-x-auto">
           <button
             type="button"
             onClick={() => handleTabChange('antidepressant')}
@@ -213,7 +220,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             }`}
           >
             <Pill className="w-4 h-4 text-teal-600" />
-            <span>Troca de Antidepressivos (Maudsley)</span>
+            <span>Troca de antidepressivos</span>
           </button>
 
           <button
@@ -227,7 +234,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             }`}
           >
             <Pill className="w-4 h-4 text-amber-600" />
-            <span>Desmame Benzodiazepínicos (Maudsley e Ashton)</span>
+            <span>Benzodiazepínicos</span>
           </button>
 
           <button
@@ -241,7 +248,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             }`}
           >
             <Pill className="w-4 h-4 text-emerald-600" />
-            <span>Equivalência Antipsicóticos (CPZE)</span>
+            <span>Antipsicóticos</span>
           </button>
 
           <button
@@ -255,7 +262,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             }`}
           >
             <Activity className="w-4 h-4 text-blue-600" />
-            <span>Função Renal (CKD-EPI 2021)</span>
+            <span>Função renal (CKD-EPI)</span>
           </button>
 
           <button
@@ -269,7 +276,7 @@ export const CalculatorsView: React.FC<CalculatorsViewProps> = ({
             }`}
           >
             <Heart className="w-4 h-4 text-rose-600" />
-            <span>Risco Cardiovascular (SBC e Framingham)</span>
+            <span>Risco cardiovascular</span>
           </button>
         </nav>
       </div>

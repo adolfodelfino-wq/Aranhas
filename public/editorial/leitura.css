@@ -21,3 +21,15 @@ aside,.related{padding:clamp(20px,3vw,32px);margin:36px 0;border-radius:18px;bac
 #metas[aria-pressed=true]::before{content:'✓ '}
 .sample{font-size:15px;color:var(--dim);margin:-12px 0 20px}
 @media print{.resultbar{display:none}}
+
+.outcome{margin:1.4em 0;padding:clamp(16px,4vw,30px);border-radius:18px;border:1px solid var(--line);background:var(--paper);break-inside:avoid}
+.outcome figcaption{font:normal 1.45rem/1.22 var(--title);letter-spacing:-.025em}
+.outcome .arm{margin:1.1em 0;font-size:1.07rem}
+.outcome .arm>div:first-child{display:flex;gap:.4rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.outcome b{font:600 1.4rem Source,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.bartrack{height:14px;background:var(--line);border-radius:8px;margin:.45rem 0 .25rem}
+.bartrack span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.arm+.arm .bartrack span{background:#cc8024}
+.outcome small,.outcome a{font-size:1rem}
+.outcome small{color:var(--dim)}
+@media print{.bartrack{print-color-adjust:exact}}

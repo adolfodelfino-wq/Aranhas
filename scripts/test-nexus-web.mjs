@@ -60,7 +60,76 @@ try {
     await page.getByLabel('Buscar no Nexus').fill('filtracao');
     await page.locator('.nx-matches button').filter({hasText:'CKD-EPI'}).click();
     await page.waitForURL(origin+'/calculadoras/egfr');
-    await page.locator('button[aria-selected=true]').filter({hasText:/TFG|CKD|Renal|Filtração/i}).first().waitFor();
+    if(width<768){
+      await page.locator('.nx-calc-choice').waitFor();
+      assert.equal(await page.locator('.nx-calc-choice').inputValue(),'egfr');
+      await page.locator('.nx-calc-choice').selectOption('antidepressant');
+    }else{
+      await page.locator('button[aria-selected=true]').filter({hasText:/TFG|CKD|Renal|Filtração/i}).first().waitFor();
+      await page.locator('.nx-calc-tabs button').first().click();
+    }
+    const sw=main.locator('.nx-switch');
+    await sw.waitFor();
+    const current=sw.locator('#sw-current'),target=sw.locator('#sw-target');
+    const noSpill=async()=>{
+      await page.evaluate(()=>document.fonts.ready);
+      const spill=await sw.evaluate(el=>{
+        const nodes=[el,...el.querySelectorAll('div,section,select,input,button,table,tr,td,th,h2,h3,p,li')];
+        return nodes.filter(e=>{
+          const b=e.getBoundingClientRect();
+          return b.width>0&&(b.left< -1||b.right>innerWidth+1||e.scrollWidth>e.clientWidth+2);
+        }).map(e=>[e.tagName,e.className,e.scrollWidth,e.clientWidth]).slice(0,6);
+      });
+      assert.deepEqual(spill,[],JSON.stringify({width,spill}));
+      assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    };
+    await noSpill();
+    await sw.getByRole('button',{name:'Ver equivalências'}).click();
+    assert.ok(await sw.locator('.sw-equivalence tbody tr').count()>=10);
+    await noSpill();
+    await sw.getByRole('button',{name:'Ocultar equivalências'}).click();
+    await sw.locator('#sw-dose').fill('');
+    await sw.locator('#sw-error').waitFor();
+    assert.equal(await sw.locator('.sw-plan,.sw-summary,.sw-notes').count(),0);
+    assert.ok(await sw.locator('.sw-swap').isDisabled());
+    await sw.locator('#sw-dose').fill('100');
+    await target.selectOption('paroxetina');
+    await sw.locator('.sw-timeline tbody tr').first().waitFor();
+    await noSpill();
+    await sw.getByRole('button',{name:'Inverter medicamentos'}).click();
+    assert.equal(await current.inputValue(),'paroxetina');
+    assert.equal(await target.inputValue(),'sertralina');
+    await current.selectOption('fluoxetina');
+    await sw.locator('#sw-dose').fill('40');
+    await target.selectOption('tranilcipromina');
+    await sw.locator('.sw-risk[data-critical=true]').first().waitFor();
+    const stages=sw.locator('.sw-timeline tbody tr');
+    assert.ok(await stages.count()>=2);
+    if(width<768){
+      assert.equal(await sw.locator('.sw-timeline thead').isVisible(),false);
+      assert.equal(await stages.first().locator('.sw-from b').textContent(),'Desmame · Fluoxetina');
+      assert.equal(await stages.first().locator('.sw-to b').textContent(),'Introdução · Tranilcipromina');
+      assert.ok(await stages.first().locator('.sw-from b').isVisible());
+    }
+    await noSpill();
+    await target.selectOption('clomipramina');
+    await sw.getByText('Sem cronograma automático para esta combinação',{exact:true}).waitFor();
+    assert.equal(await sw.locator('.sw-timeline').count(),0);
+    await noSpill();
+    await current.selectOption('bupropiona');
+    await target.selectOption('venlafaxina');
+    await noSpill();
+    if(width===360){
+      await page.setViewportSize({width:320,height:700});
+      await page.locator('.nx-mode').click();
+      await current.selectOption('fluoxetina');
+      await target.selectOption('tranilcipromina');
+      await sw.getByRole('button',{name:'Ver equivalências'}).click();
+      await noSpill();
+      await page.locator('.nx-mode').click();
+      await page.setViewportSize({width,height:900});
+    }
+    console.log('Troca de antidepressivos validada em',width);
     await checkType();
     await page.getByRole('link',{name:'Nexus Clínico, página inicial'}).click();
     await main.getByRole('button', {name:/Transtorno bipolar/}).click();
@@ -231,7 +300,10 @@ try {
     }
     await page.locator('#theme').click();
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
-    await page.locator('.piece').first().click();
+    await page.locator('.piece[href$="/antidepressivos-e-recaida/"]').click();
+    await page.locator('.outcome').waitFor();
+    assert.deepEqual(await page.locator('.outcome b').allTextContents(),['39%','56%']);
+    assert.equal(await page.getByText(/aguarda revisão/).count(),0);
     await page.locator('#fontes').waitFor();
     await page.locator('.mast img').evaluate(el=>el.decode());
     if(width===360){
