@@ -50,7 +50,10 @@ export function RenalCalculator({onExport}:{onExport:(text:string,title:string)=
   const aki=acuteKidney({current,baseline,recent,urine,hours,weight,acuteRrt:!!d.acuteRrt});
   const priorCr=number('priorCr'),followCr=number('followCr'),priorGfr=number('priorGfr'),followGfr=number('followGfr');
   const course=kidneyCourse({priorCr,followCr,priorGfr,followGfr,injury:!!d.injury,kidneyDamage:!!d.damage,recentChange:!!d.new});
-  const partial=mode==='acute' ? ((!!(baseline||recent||current)&&aki.crStage===null) ||
+  const oldCys=number('oldCys'), newCys=number('newCys');
+  const cysRatio=oldCys&&newCys ? fmt(newCys/oldCys,4)+' ×' : '';
+  const cysText=cysRatio?'Cistatina C de '+fmt(oldCys!,4)+' para '+fmt(newCys!,4)+' mg/L ('+cysRatio+' a basal).':'';
+  const partial=mode==='acute' ? ((!!(baseline||recent)&&aki.crStage===null) ||
     ((urine!==undefined||!!hours||!!weight)&&aki.uStage===null)) :
     mode==='course' ? (!!priorCr!==!!followCr || (!!priorGfr&&!followGfr)) : false;
   const shift=aki.delta===undefined?'':'Variação em até 48 h de '+signed(aki.delta)+' mg/dL';
@@ -75,15 +78,18 @@ export function RenalCalculator({onExport}:{onExport:(text:string,title:string)=
     flow&&'Diurese de '+fmt(urine!,4)+' mL em '+fmt(hours!,4)+' h'+(weight?' para '+fmt(weight,4)+' kg':'')+' ('+flow+').',
     'Creatinina: '+grade(aki.crStage)+'. Diurese: '+grade(aki.uStage)+'.',
     d.acuteRrt&&'Terapia renal substitutiva iniciada por LRA.',
+    cysText,
     d.time&&'Duração da alteração: '+d.time+'.'
   ]:mode==='course'&&course.compatible!==null ? [
     'Evolução renal em até 3 meses (KDIGO 2021). '+outcome+'.',
+    cysText,
     change&&'Creatinina de '+fmt(priorCr!,4)+' para '+fmt(followCr!,4)+' mg/dL ('+change+').',
     followGfr&&'TFG '+(priorGfr?'de '+fmt(priorGfr,4)+' para ':'')+fmt(followGfr,4)+' '+gfrUnit+(filtration?' ('+filtration+')':'')+'.',
     course.reasons.length?'Achados: '+course.reasons.join(', ')+'.':'Dados limitados aos parâmetros informados.',
     d.cause&&'Causa informada: '+d.cause+'.'
   ]:[]).filter(Boolean).join(' ');
-  const ready=!!note&&!bad&&!partial;
+  const incomplete=partial||!!oldCys!==!!newCys;
+  const ready=!!note&&!bad&&!incomplete;
   const urgent=mode==='acute'&&((aki.stage??0)>=2 || urine===0);
   const risk=mode==='acute'?!!aki.stage:mode==='course'?course.compatible:g&&(g.gfr<30||alb==='A3');
   const item=(title:string,value:string)=><div className="rn-row"><span>{title}</span><b>{value}</b></div>;
@@ -140,6 +146,11 @@ export function RenalCalculator({onExport}:{onExport:(text:string,title:string)=
           <div className="rn-pair">{field('priorGfr','TFG basal','')}{field('followGfr','TFG no controle','')}</div>
           {cause}
         </>}
+        {mode!=='stable'&&<details className="rn-series">
+          <summary>Cistatina C seriada · opcional</summary>
+          <div className="rn-pair">{field('oldCys','Basal','mg/L')}{field('newCys','Atual','mg/L')}</div>
+          <p>Use resultados comparáveis. A razão entre os exames é descritiva e não altera a classificação.</p>
+        </details>}
         <button className="rn-jump" type="button" onClick={()=>document.getElementById('rn-report')?.focus()}><ArrowDown size={16}/>Ver resultado</button>
       </div>
       <div className="rn-stack">
@@ -158,8 +169,9 @@ export function RenalCalculator({onExport}:{onExport:(text:string,title:string)=
               {course.compatible===null?<span>Confirme o período e informe pelo menos um critério avaliável.</span>:course.reasons.map(r=><span key={r}>{r}</span>)}
             </>}
           </div>
+          {cysRatio&&item('Cistatina C atual / basal',cysRatio)}
           {bad&&<p className="rn-error" role="alert">Há valores inválidos. Confira os campos destacados antes de interpretar.</p>}
-          {partial&&<p className="rn-error">Há uma comparação incompleta. Complete os dados ou apague os campos parciais antes de exportar.</p>}
+          {incomplete&&<p className="rn-error">Há uma comparação incompleta. Complete os dados ou apague os campos parciais antes de exportar.</p>}
           {mode==='stable'?<>
             {g&&<div>
               {cys&&item('TFGe só com creatinina',fmt(g.creat,2)+' '+gfrUnit)}
@@ -177,6 +189,7 @@ export function RenalCalculator({onExport}:{onExport:(text:string,title:string)=
               {item('Diurese',grade(aki.uStage))}
               {flow&&item('Débito médio',flow)}
               {d.acuteRrt&&item('Suporte renal agudo','Estágio 3')}
+              {d.time&&item('Duração informada',d.time)}
             </div>
             {hours!==undefined&&hours<6&&<p>Com menos de 6 horas, a coleta não permite estadiar pela diurese.</p>}
             {current!==undefined&&current>=4&&!aki.crStage&&<p className="rn-error">Creatinina elevada. Verifique a evolução com prioridade. O valor isolado não define LRA estágio 3.</p>}
@@ -216,6 +229,7 @@ export function RenalCalculator({onExport}:{onExport:(text:string,title:string)=
       <p><b>Referência basal.</b> A proposta prioriza valores ambulatoriais representativos da estabilidade, idealmente entre 8 e 365 dias antes do evento. A data do exame e o início da alteração são informações distintas.</p>
       <p><b>Detecção.</b> O texto propõe incluir a elevação da cistatina C para pelo menos 1,5 vez a basal em até 7 dias, usar peso ideal no cálculo da diurese e considerar biomarcadores de dano renal apenas para indicações validadas e autorizadas.</p>
       <p><b>Gravidade e evolução.</b> A minuta separa os componentes de creatinina, diurese e biomarcador (C, U e B). Diferencia alterações transitórias de persistentes em 48 h e propõe avaliar a recuperação em relação à basal em 7 dias e em 3 meses.</p>
+      <p><b>Recuperação.</b> Na proposta para LRA, a relação entre o marcador no controle e a basal em até 7 dias seria inferior a 1,2 para recuperação completa e de 1,2 a menos de 1,5 para parcial. A tabela 10 prevê critérios próprios para DRA. O Nexus não atribui recuperação automaticamente.</p>
       <p><b>Doença renal aguda.</b> A tabela 9 propõe queda absoluta de TFG ≥35 {gfrUnit}. O consenso de 2021 usa queda relativa ≥35%. Os dois critérios não são equivalentes.</p>
       <a href="https://kdigo.org/wp-content/uploads/2026/03/KDIGO-2026-AKI-AKD-Guideline-Public-Review-Draft-March-2026.pdf#page=15" target="_blank" rel="noreferrer">Consultar a minuta · tabelas 1, 6, 7, 9 e 10</a>
     </details>

@@ -58,3 +58,5 @@ details.rn-card p{margin-top:.7rem}
  .rn-pair{grid-template-columns:minmax(0,1fr)}
  .rn-out,.rn-callout{padding:.75rem}
 }
+.rn-series{border-top:1px solid var(--nx-line);padding-top:.8rem}
+.rn-series .rn-pair{margin-top:.8rem}

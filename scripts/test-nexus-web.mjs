@@ -65,6 +65,7 @@ try {
     await page.waitForURL(origin+'/calculadoras/egfr');
     const rn=main.locator('.renal-work');
     await rn.waitFor();
+    if(width===360) await page.setViewportSize({width:320,height:780});
     const renalWidth=async()=>{
       const spill=await rn.evaluate(root=>[root,...root.querySelectorAll('.rn-card,.rn-out,.rn-modes button,.rn-pair,.rn-note,.rn-field,.rn-actions button')].filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+2).map(el=>[el.className,el.scrollWidth,el.clientWidth]));
       assert.deepEqual(spill,[]);
@@ -92,6 +93,14 @@ try {
     assert.match(await rn.locator('.rn-out').innerText(),/estágio 3/);
     assert.doesNotMatch(await rn.locator('.rn-note').innerText(),/CKD-EPI|2026/);
     for(const s of await rn.locator('details summary').all()) await s.click();
+    await fillRenal('oldCys','1');
+    await fillRenal('newCys','1,5');
+    await fillRenal('urine','500');
+    await fillRenal('weight','70');
+    assert.match(await rn.locator('.rn-out').innerText(),/estágio 1/);
+    assert.match(await rn.locator('.rn-note').innerText(),/Cistatina C de 1 para 1,5 mg/);
+    await renalMode('Inserir no SOAP');
+    await rn.getByText('Inserido no Objetivo.',{exact:true}).waitFor();
     await renalWidth();
     await renalMode('Evolução e DRA');
     await fillRenal('priorGfr','40');
@@ -101,7 +110,18 @@ try {
     await renalWidth();
     await renalMode('Limpar esta avaliação');
     assert.equal(await rn.locator('.rn-note').count(),0);
-    console.log('Renal validado em',width);
+    await page.locator('nav button:visible,aside button:visible').filter({hasText:'SOAP'}).first().click();
+    await page.locator('#soap-o-input').waitFor({state:'attached'});
+    const renalNote=await page.locator('#soap-o-input').inputValue();
+    assert.match(renalNote,/LRA estágio 1/);
+    assert.doesNotMatch(renalNote,/2026|CKD-EPI|Compatível com DRA/);
+    await page.goBack();
+    await rn.waitFor();
+    await page.getByRole('button',{name:'Ativar modo claro',exact:true}).click();
+    await renalWidth();
+    await page.getByRole('button',{name:'Ativar modo escuro',exact:true}).click();
+    if(width===360){await page.setViewportSize({width,height:900});await renalWidth()}
+    console.log('Renal validado em',width===360?'320 e 360':width);
     if(width<768){
       await page.locator('.nx-calc-choice').waitFor();
       assert.equal(await page.locator('.nx-calc-choice').inputValue(),'egfr');
