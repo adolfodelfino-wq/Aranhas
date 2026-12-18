@@ -91,7 +91,7 @@ export function CidSearch({assessment,onInsert,onClose}:Props){
                 <button type="button" aria-label={'Copiar código '+row.code} onClick={()=>copyCode(row.code)}>
                   {copy===row.code?<Check size={16}/>:<Copy size={16}/>}{copy===row.code?'Copiado':'Copiar código'}</button>
                 <button className="cid-add" type="button" disabled={added} aria-label={added?row.code+' já inserido':'Inserir '+row.code+' na Avaliação'}
-                  onClick={()=>onInsert(addCid(assessment,row))}>{added?<Check size={16}/>:<Plus size={16}/>}{added?'Já inserido':'Inserir na Avaliação'}</button>
+                  onClick={()=>{modal.current?.close();onInsert(addCid(assessment,row))}}>{added?<Check size={16}/>:<Plus size={16}/>}{added?'Já inserido':'Inserir na Avaliação'}</button>
               </div>
               {failed===row.code&&<small role="alert">Não foi possível copiar. Selecione o código {row.code} manualmente.</small>}
             </li>;

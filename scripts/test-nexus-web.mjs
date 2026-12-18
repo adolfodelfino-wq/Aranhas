@@ -293,6 +293,7 @@ try {
     assert.equal(await assessment.inputValue(),'');
     await cid.getByRole('button',{name:'Inserir F41.1 na Avaliação'}).click();
     await assessment.waitFor();
+    assert.ok(await assessment.evaluate(el=>document.activeElement===el&&el.selectionStart===el.value.length));
     assert.equal(await assessment.inputValue(),'CID-10 F41.1 · Ansiedade generalizada');
     assert.equal(await main.locator('#soap-o-input').inputValue(),priorObjective);
     await assessment.fill('Texto sintético de avaliação\nCID-10 F41.1 · Ansiedade generalizada');

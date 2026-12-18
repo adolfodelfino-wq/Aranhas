@@ -56,6 +56,18 @@ export const EemSoapWorkstationView: React.FC<EemSoapWorkstationViewProps> = ({
   const [showClearModal, setShowClearModal] = useState(false);
   const [scaleToDelete, setScaleToDelete] = useState<{ id?: string; index?: number; title: string } | null>(null);
   const [showCid, setShowCid] = useState(false);
+  const focusAfterInsert=useRef(false);
+  const assessmentInput=useRef<HTMLTextAreaElement>(null);
+  React.useLayoutEffect(()=>{
+    if(showCid || !focusAfterInsert.current)return;
+    focusAfterInsert.current=false;
+    const field=assessmentInput.current;
+    if(!field)return;
+    field.focus({preventScroll:true});
+    field.setSelectionRange(field.value.length,field.value.length);
+    field.scrollTop=field.scrollHeight;
+    field.scrollIntoView({block:'center'});
+  },[showCid]);
   // Domains start collapsed by default
   const [collapsedDomains, setCollapsedDomains] = useState<Record<string, boolean>>({});
   const [eemCopied, setEemCopied] = useState(false);
@@ -706,7 +718,7 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
               </button>
             </div>
             <textarea
-              id="soap-a-input"
+              id="soap-a-input" ref={assessmentInput}
               value={soapState.assessment}
               onChange={(e) => handleSoapChange('assessment', e.target.value)}
               placeholder="Impressão diagnóstica, estratificação de gravidade e hipóteses sob julgamento médico..."
@@ -872,18 +884,11 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
 
       {showCid&&<CidSearch assessment={soapState.assessment} onClose={()=>setShowCid(false)}
         onInsert={value=>{
+          focusAfterInsert.current=true;
           handleSoapChange('assessment',value);
           setActiveMobileView('soap');
           setShowCid(false);
-          requestAnimationFrame(()=>{
-            const field=document.getElementById('soap-a-input') as HTMLTextAreaElement|null;
-            if(!field)return;
-            field.focus({preventScroll:true});
-            field.setSelectionRange(value.length,value.length);
-            field.scrollTop=field.scrollHeight;
-            field.scrollIntoView({block:'center'});
-          });
-        }}/>} 
+        }}/>}
     </div>
   );
 };
