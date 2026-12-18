@@ -1,52 +1,17 @@
 import { CalculatorResult } from '../types';
 import { ANTIDEPRESSANTS_DB } from './antidepressantSwitching';
 
-/**
- * Calculadora de Função Renal (CKD-EPI 2021 race-free eGFR)
- * Vital para ajuste de Lítio, Pregabalina, Gabapentina e Antidepressivos em idosos.
- */
-export function calculateEgfr(
-  creatinine: number, // mg/dL
-  age: number,
-  gender: 'male' | 'female'
-): CalculatorResult {
-  const isFemale = gender === 'female';
-  const kappa = isFemale ? 0.7 : 0.9;
-  const alpha = isFemale ? -0.241 : -0.302;
-  const genderMultiplier = isFemale ? 1.012 : 1.0;
+import { stableGfr, gfrUnit, fmt } from './renal';
 
-  const scrOverKappa = creatinine / kappa;
-  const minPart = Math.min(scrOverKappa, 1) ** alpha;
-  const maxPart = Math.max(scrOverKappa, 1) ** -1.2;
-  const agePart = 0.9938 ** age;
-
-  const egfr = Math.round(142 * minPart * maxPart * agePart * genderMultiplier);
-
-  let interpretation = '';
-  if (egfr >= 90) {
-    interpretation = 'Função renal normal / G1. Sem necessidade de ajuste de dose por TFG.';
-  } else if (egfr >= 60) {
-    interpretation = 'Declínio leve da TFG / G2. Monitorar função renal se em uso de Lítio ou Lítio + AINEs.';
-  } else if (egfr >= 45) {
-    interpretation = 'Declínio moderado (G3a). Atentar para ajuste de dose de Lítio, Pregabalina e Gabapentina.';
-  } else if (egfr >= 30) {
-    interpretation = 'Declínio moderadamente grave (G3b). Reduzir doses de fármacos de excreção renal e evitar nefrotóxicos.';
-  } else if (egfr >= 15) {
-    interpretation = 'Declínio grave (G4). Contraindicação formal para Lítio em APS ou necessidade de manejo especialista conjunto.';
-  } else {
-    interpretation = 'Falência renal (G5). Risco imediato, discussão urgente com Nefrologia/CAPS.';
-  }
-
-  const soapText = `Avaliada Função Renal (CKD-EPI 2021): Creatinina ${creatinine} mg/dL, TFG estimada de ${egfr} mL/min/1,73m² (${interpretation.split('.')[0]}).`;
-
+export function calculateEgfr(creatinine:number, age:number, gender:'male'|'female'):CalculatorResult {
+  const result = stableGfr(creatinine,age,gender);
+  if (!result) throw new RangeError('Confira a idade adulta, o sexo e a creatinina.');
+  const interpretation = result.category + '. Confirmar estabilidade, cronicidade e marcadores de dano renal.';
   return {
-    id: 'egfr-ckdepi',
-    title: 'Função Renal (CKD-EPI 2021)',
-    value: egfr,
-    unit: 'mL/min/1,73m²',
-    interpretation,
-    soapText,
-    details: { creatinine, age, gender },
+    id:'egfr-ckdepi', title:'Função Renal (CKD-EPI 2021)', value:Math.round(result.gfr),
+    unit:gfrUnit, interpretation,
+    soapText:'Creatinina '+fmt(creatinine)+' mg/dL. TFGe (CKD-EPI 2021) '+fmt(result.gfr,2)+' '+gfrUnit+', '+interpretation,
+    details:{creatinine,age,gender},
   };
 }
 

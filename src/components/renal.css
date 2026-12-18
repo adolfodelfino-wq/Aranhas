@@ -1,0 +1,60 @@
+.renal-work{container:renal / inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;color:var(--nx-text);font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.renal-work *{min-width:0}
+.renal-work svg{flex:none}
+.rn-top,.rn-row,.rn-actions,.rn-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem}
+.renal-work h2{font:normal clamp(1.7rem,3.3cqi,2.25rem)/1.16 var(--font-serif);letter-spacing:-.03em}
+.renal-work h3,.renal-work summary{font-size:1.1rem;line-height:1.28;font-weight:650}
+.renal-work h3,.rn-out b{display:flex;align-items:center;gap:.48rem}
+.renal-work h3:not(:first-child){border-top:1px solid var(--nx-line);padding-top:1rem}
+.renal-work p,.rn-field small,.rn-row span{font-size:.96rem;color:var(--nx-muted);font-weight:400}
+.rn-field small{font-size:.86rem}
+.renal-work :is(button,select,input:not([type=checkbox])){font:inherit;background:var(--surface);border:1px solid var(--nx-line);color:var(--nx-text);border-radius:10px;min-height:44px;max-width:100%;padding:.55rem .68rem}
+.renal-work :is(select,input:not([type=checkbox])){width:100%;font-size:1rem;font-weight:400;border-color:color-mix(in srgb,var(--nx-muted) 42%,var(--nx-line));font-variant-numeric:tabular-nums}
+.renal-work button{display:inline-flex;align-items:center;justify-content:center;color:var(--nx-deep);gap:.4rem;cursor:pointer;font-size:.96rem;font-weight:600;line-height:1.2}
+.renal-work button:hover{border-color:var(--nx-deep)}
+.renal-work :is(button[aria-pressed=true],.rn-primary){background:var(--nx-accent);border-color:var(--nx-accent);color:white}
+.renal-work :focus-visible{outline:3px solid var(--nx-deep);outline-offset:2px}
+.rn-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.28rem;padding:.3rem;border:1px solid var(--nx-line);background:var(--nx-tint);border-radius:14px}
+.rn-grid,.rn-stack,.rn-card,.rn-out,.rn-field,.rn-pair,.rn-note{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+.rn-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}
+.rn-card{padding:clamp(14px,2cqi,24px);border-radius:18px;border:1px solid var(--nx-line);background:var(--surface);box-shadow:var(--nx-shadow)}
+details.rn-card{display:block}
+.rn-card summary{cursor:pointer;color:var(--nx-deep);font-size:1rem}
+details.rn-card p{margin-top:.7rem}
+.rn-field{gap:.28rem;align-content:space-between;font-weight:600;font-size:.97rem}
+.rn-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.rn-check{display:flex;gap:.65rem;align-items:flex-start;font-size:.97rem;cursor:pointer;padding:.35rem 0}
+.rn-check input{width:1.15rem;height:1.15rem;flex:none;accent-color:var(--nx-accent);margin-top:.14rem}
+.rn-out,.rn-callout{background:var(--nx-tint);color:var(--nx-deep);padding:1rem;border-radius:13px;gap:.38rem;border:1px solid var(--nx-line)}
+.rn-out strong{font-size:clamp(1.35rem,2.6cqi,1.95rem);line-height:1.2;letter-spacing:-.02em}
+.rn-out strong small{font-size:1rem;letter-spacing:normal;font-weight:500;white-space:nowrap}
+.rn-out b{font-size:1.12rem}
+.rn-watch{background:var(--color-amber-50);border-color:var(--color-amber-300);color:var(--color-amber-900)}
+.rn-urgent{background:var(--color-red-50);border-color:var(--color-red-500);color:var(--color-red-900)}
+.rn-callout{display:flex;align-items:flex-start;font-size:.95rem;gap:.65rem}
+.rn-callout svg{margin-top:.15rem}
+.renal-work .rn-error{color:var(--color-red-900);background:var(--color-red-50);font-weight:600;border-radius:8px;padding:.55rem}
+.renal-work input[aria-invalid=true]{border-color:var(--color-red-500)}
+.rn-row{padding:.58rem 0;line-height:1.25;border-bottom:1px solid var(--nx-line);font-variant-numeric:tabular-nums}
+.rn-row b{font-weight:600}
+.rn-actions button{flex:1 1 auto}
+.rn-note{padding-top:1rem;border-top:1px solid var(--nx-line);gap:.55rem}
+.rn-note p{color:var(--nx-text)}
+.rn-links{justify-content:flex-start;gap:.65rem 1.15rem}
+.renal-work a{display:inline-block;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;color:var(--nx-deep)}
+.rn-review a{margin-top:.8rem}
+.renal-work .rn-jump{display:none}
+#rn-report{scroll-margin-top:1rem}
+@container renal (max-width:830px){
+ .rn-grid{grid-template-columns:minmax(0,1fr)}
+ .renal-work .rn-jump{display:flex}
+}
+@container renal (max-width:460px){
+ .rn-modes button{font-size:.9rem;padding:.44rem .24rem}
+ .rn-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .rn-modes{padding:.2rem;gap:.15rem}
+}
+@container renal (max-width:355px){
+ .rn-pair{grid-template-columns:minmax(0,1fr)}
+ .rn-out,.rn-callout{padding:.75rem}
+}

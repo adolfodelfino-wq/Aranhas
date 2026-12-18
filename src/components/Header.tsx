@@ -139,9 +139,9 @@ export const Header: React.FC<HeaderProps> = ({
     },
     {
       id: 'egfr',
-      title: 'Taxa de Filtração Glomerular (CKD-EPI)',
-      acronym: 'CKD-EPI',
-      category: 'Função Renal e Ajuste',
+      title: 'Função renal e filtração glomerular (CKD-EPI)',
+      acronym: 'KDIGO',
+      category: 'LRA DRA DRC AKI AKD RAC · Creatinina, diurese e albuminúria',
     },
     {
       id: 'cv',
