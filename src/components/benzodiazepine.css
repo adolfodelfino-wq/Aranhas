@@ -93,3 +93,9 @@
  .bz-presets button{padding:.4rem .18rem}
  .bz-options button{padding:.45rem .34rem}
 }
+
+.bz-work .bz-jump{display:none}
+.bz-work :is(#bz-preview,#bz-parameters){scroll-margin-block-start:1rem}
+@container bzd (max-width:850px){
+ .bz-work .bz-jump{display:flex;width:100%}
+}

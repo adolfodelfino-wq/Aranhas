@@ -67,9 +67,7 @@ export const NexusLogo: React.FC<NexusLogoProps> = ({
         )}
       </div>
       <span
-        className={`hidden sm:inline font-sans text-xs font-normal truncate mt-0.5 ${
-          isLight ? 'text-slate-500' : 'text-slate-300'
-        }`}
+        className="nx-brand-note hidden sm:inline font-sans text-xs font-normal truncate mt-0.5 text-[var(--nx-muted)]"
       >
         Apoio à decisão clínica
       </span>

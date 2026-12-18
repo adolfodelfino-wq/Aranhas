@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {Activity,BookOpen,Check,ChevronDown,Clipboard,FileCheck,Info,ShieldAlert,TriangleAlert} from 'lucide-react';
+import {Activity,ArrowUp,ArrowDown,BookOpen,Check,ChevronDown,Clipboard,FileCheck,Info,ShieldAlert,TriangleAlert} from 'lucide-react';
 import {BZD_DATABASE,calculateDiazepamEquivalent} from '../utils/benzodiazepineTapering';
 import type {BzdTaperStrategy} from '../utils/benzodiazepineTapering';
 import {mg,parseDailyDose,projectTaper,strategies,weeks} from '../utils/bzdConsultation';
@@ -108,6 +108,11 @@ function Timeline({plan,insert}:{plan:Projection;insert?:BenzodiazepineTaperCalc
 }
 
 export function BenzodiazepineTaperCalculator({onImportToSoap,onOpenEvidenceModal}:BenzodiazepineTaperCalculatorProps){
+  const moveTo=(target:string)=>{
+    const section=document.getElementById(target);
+    section?.focus({preventScroll:true});
+    section?.scrollIntoView({block:'start'});
+  };
   const [id,setId]=useState('clonazepam');
   const [raw,setRaw]=useState('');
   const [strategy,setStrategy]=useState<BzdTaperStrategy>('maudsley_hyperbolic');
@@ -129,7 +134,7 @@ export function BenzodiazepineTaperCalculator({onImportToSoap,onOpenEvidenceModa
     </div>
     <div className="bz-emergency"><ShieldAlert size={20}/><p><strong>Evite a suspensão abrupta.</strong> Convulsão, confusão aguda ou dificuldade respiratória exigem avaliação de emergência.</p></div>
     <div className="bz-grid">
-      <section aria-label="Parâmetros da retirada" className="bz-panel bz-form">
+      <section id="bz-parameters" tabIndex={-1} aria-label="Parâmetros da retirada" className="bz-panel bz-form">
         <div className="bz-block">
           <h3><span>1</span>Medicamento em uso</h3>
           <label htmlFor="bzd-drug-select">Princípio ativo</label>
@@ -177,12 +182,14 @@ export function BenzodiazepineTaperCalculator({onImportToSoap,onOpenEvidenceModa
           {!zDrug&&<p className="bz-help">A ASAM sugere considerar 5% a 10% a cada 2 a 4 semanas no início. Individualize o ritmo conforme a resposta. Os atalhos são simulações.</p>}
           {!zDrug&&((percent>10)||(interval===1))&&<div className="bz-notice bz-attention"><TriangleAlert size={18}/><p>Ritmo acima da referência inicial. Revise a tolerância e o risco de abstinência.</p></div>}
         </div>
+        {plan&&<button className="bz-btn bz-jump" type="button" onClick={()=>moveTo('bz-preview')}>Ver cronograma<ArrowDown size={16}/></button>}
       </section>
-      <section className="bz-panel bz-results" aria-label="Projeção da retirada">
+      <section id="bz-preview" tabIndex={-1} className="bz-panel bz-results" aria-label="Projeção da retirada">
         <h3><Activity size={19}/>Cronograma</h3>
         {plan?<Timeline key={[id,dose,percent,interval,strategy].join('-')} plan={plan} insert={onImportToSoap}/>:
           <div className="bz-empty"><h4>{!dose?'Informe a dose atual':!percent?'Escolha a redução por etapa':'Escolha o intervalo'}</h4>
           <p>O cronograma aparece quando a dose, o percentual e o intervalo estiverem preenchidos.</p></div>}
+        {plan&&<button className="bz-btn bz-jump" type="button" onClick={()=>moveTo('bz-parameters')}><ArrowUp size={16}/>Ajustar parâmetros</button>}
         <div className="bz-safety"><h4>Antes de avançar</h4>
           <p>Reveja o tempo de uso, as tentativas anteriores e a história de convulsões ou abstinência grave. Considere risco de quedas em idosos e o uso concomitante de álcool ou opioides.</p>
           <p>Se a retirada causar sintomas importantes, reavalie o plano e considere uma pausa ou um ritmo mais lento.</p>
