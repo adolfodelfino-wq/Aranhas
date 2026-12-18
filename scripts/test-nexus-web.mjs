@@ -88,6 +88,11 @@ try {
     assert.ok(await sw.locator('.sw-equivalence tbody tr').count()>=10);
     await noSpill();
     await sw.getByRole('button',{name:'Ocultar equivalências'}).click();
+    await sw.locator('#sw-dose').fill('');
+    await sw.locator('#sw-error').waitFor();
+    assert.equal(await sw.locator('.sw-plan,.sw-summary,.sw-notes').count(),0);
+    assert.ok(await sw.locator('.sw-swap').isDisabled());
+    await sw.locator('#sw-dose').fill('100');
     await target.selectOption('paroxetina');
     await sw.locator('.sw-timeline tbody tr').first().waitFor();
     await noSpill();

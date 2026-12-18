@@ -90,3 +90,5 @@
  .sw-risk h4{align-items:flex-start}
  .sw-notes h3{font-size:1rem}
 }
+.nx-switch button:disabled{opacity:.55;cursor:default}
+.nx-switch #sw-dose[aria-invalid=true]{border-color:var(--color-amber-600)}

@@ -135,7 +135,9 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
                   type="number"
                   min={1}
                   max={600}
-                  value={sourceDose}
+                  value={sourceDose || ''}
+                  aria-invalid={!plan.isValidInput}
+                  aria-describedby={plan.isValidInput ? undefined : 'sw-error'}
                   onChange={(e) => setSourceDose(parseFloat(e.target.value) || 0)}
             />
           </div>
@@ -146,7 +148,7 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
           </div>
           <p>Faixa de referência de {plan.sourceDrug.minTherapeuticDose} a {plan.sourceDrug.maxRecommendedDose} mg/dia</p>
         </div>
-        <button className="sw-btn sw-swap" type="button" onClick={handleSwap} aria-label="Inverter medicamentos" title="Inverter medicamentos">
+        <button className="sw-btn sw-swap" type="button" disabled={!plan.isValidInput} onClick={handleSwap} aria-label="Inverter medicamentos" title="Inverter medicamentos">
           <ArrowLeftRight size={18}/><span>Inverter medicamentos</span>
         </button>
         <div className="sw-panel">
@@ -160,131 +162,140 @@ export const AntidepressantSwitchCalculator: React.FC<AntidepressantSwitchCalcul
           </dl>
         </div>
       </section>
-      <section className="sw-panel sw-summary">
-        <div className="sw-heading">
-          <h3 className="sw-pair"><span>{plan.sourceDrug.name} · {plan.sourceDoseMg} mg/dia</span>
-            <ArrowRight size={18} aria-label="para"/><span>{plan.targetDrug.name}</span></h3>
-          {onOpenEvidenceModal&&<button type="button" className="sw-btn" onClick={onOpenEvidenceModal}><BookOpen size={17}/>Evidências</button>}
-        </div>
-        <div className="sw-risk" data-critical={critical} data-warning={!plan.hasValidatedProtocol||plan.strategyType==='washout'}>
-          <div className="sw-label">
-            <h4>{critical?<ShieldAlert size={19}/>:!plan.hasValidatedProtocol?<AlertTriangle size={19}/>:<Info size={18}/>}
-              {plan.hasValidatedProtocol?plan.strategyTitle:'Transição individualizada'}</h4>
-            {plan.hasValidatedProtocol&&plan.durationWeeks>0&&<span>≈ {plan.durationWeeks} {plan.durationWeeks===1?'semana':'semanas'}</span>}
-          </div>
-          {critical&&<strong>Risco crítico de síndrome serotoninérgica</strong>}
+      {!plan.isValidInput ? (
+        <div id="sw-error" role="alert" className="sw-risk" data-warning="true">
+          <h4><AlertTriangle size={18}/>Confira a dose atual</h4>
           <p>{plan.strategySummary}</p>
         </div>
-        <div className="sw-metrics">
-          <div><h4>Dose de introdução</h4><strong>{plan.recommendedStartingDoseMg} mg/dia</strong>
-            <p>Confira o momento de início e os alertas da transição.</p></div>
-          <div><h4>Faixa terapêutica de referência</h4>
-            <strong>{plan.referenceTherapeuticRange.min} a {plan.referenceTherapeuticRange.max} {plan.referenceTherapeuticRange.unit}</strong>
-            <p>{plan.referenceTherapeuticRange.clinicalNotes||'Referência em adultos (Maudsley).'}</p></div>
-          <div><h4>Equivalência nos ensaios</h4>
-            <strong>{plan.estimatedEquivalence.available?plan.estimatedEquivalence.valueText:'Não disponível'}</strong>
-            <p>{plan.estimatedEquivalence.available?'Estimativa descritiva. Não use como dose inicial automática.':'Sem estimativa na análise primária de Hayasaka (2015).'}</p></div>
-        </div>
-      </section>
-      <section className="sw-panel sw-plan">
-        <div className="sw-heading">
-          <h3><Calendar size={19}/>{plan.hasValidatedProtocol?'Cronograma de transição':'Planejamento individual'}</h3>
-          <div className="sw-actions">
-            <button type="button" className="sw-btn" onClick={handleCopyPlan}>
-              {copied?<Check size={17}/>:<Copy size={17}/>}{copied?'Copiado':'Copiar registro'}
-            </button>
-            {onImportToSoap&&<button type="button" className="sw-btn sw-primary" onClick={handleExportSoap}>
-              <FileCheck size={17}/>{imported?'Inserido no SOAP':'Inserir no plano SOAP'}
-            </button>}
-          </div>
-        </div>
-        {plan.hasValidatedProtocol?(
-          <table className="sw-table sw-timeline" aria-label="Etapas da transição">
-            <thead><tr>
-              <th scope="col">Período</th>
-              <th scope="col">Desmame · {plan.sourceDrug.name}</th>
-              <th scope="col">Introdução · {plan.targetDrug.name}</th>
-              <th scope="col">Conduta clínica</th>
-              <th scope="col">O que monitorar</th>
-            </tr></thead>
-            <tbody>{plan.timelineSteps.map(step=>(
-              <tr key={step.stepNumber}>
-                <th scope="row">{step.periodLabel}</th>
-                <td className="sw-from"><b>Desmame · {plan.sourceDrug.name}</b>{step.sourceDose}</td>
-                <td className="sw-to"><b>Introdução · {plan.targetDrug.name}</b>{step.targetDose}</td>
-                <td><b>Conduta clínica</b>{step.clinicalAction}</td>
-                <td><b>O que monitorar</b>{step.symptomsToMonitor}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        ):(
-          <div className="sw-risk" data-warning="true" data-critical={critical}>
-            <h4><AlertTriangle size={18}/>Sem cronograma automático para esta combinação</h4>
-            <p>O planejamento exige avaliação individualizada pelo médico assistente ou psiquiatra, considerando meias-vidas, interações e gravidade dos sintomas prévios.</p>
-          </div>
-        )}
-      </section>
-      <div className="sw-notes">
-        {/* Racional */}
-        <div className="sw-panel">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
-            <Activity className="w-4 h-4 text-teal-700" />
-            <h3 className="font-semibold text-slate-900 text-xs uppercase tabular-nums">
-              Fundamentos farmacológicos
-            </h3>
-          </div>
-          <ul className="space-y-2 text-xs text-slate-700 leading-relaxed">
-            {plan.pharmacologicalRationale.map((rat, i) => (
-              <li key={`rat-${i}`} className="flex items-start gap-2">
-                <span className="text-teal-700 font-bold">•</span>
-                <span>{rat}</span>
-              </li>
-            ))}
-            {plan.clinicalRisks.cypInteractions.map((cyp, i) => (
-              <li key={`cyp-${i}`} className="flex items-start gap-2 text-amber-900 bg-amber-50 p-2.5 rounded border border-amber-200">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                <span><strong>Interação CYP450:</strong> {cyp}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Alertas */}
-        <div className="sw-panel">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
-            <ShieldAlert className="w-4 h-4 text-amber-600" />
-            <h3 className="font-bold text-slate-900 text-xs uppercase tabular-nums">
-              Alertas e monitoramento
-            </h3>
-          </div>
-
-          <div className="space-y-2 text-xs">
-            <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-1">
+      ) : (
+        <>
+          <section className="sw-panel sw-summary">
+            <div className="sw-heading">
+              <h3 className="sw-pair"><span>{plan.sourceDrug.name} · {plan.sourceDoseMg} mg/dia</span>
+                <ArrowRight size={18} aria-label="para"/><span>{plan.targetDrug.name}</span></h3>
+              {onOpenEvidenceModal&&<button type="button" className="sw-btn" onClick={onOpenEvidenceModal}><BookOpen size={17}/>Evidências</button>}
+            </div>
+            <div className="sw-risk" data-critical={critical} data-warning={!plan.hasValidatedProtocol||plan.strategyType==='washout'}>
               <div className="sw-label">
-                <strong className="text-slate-800">Síndrome de descontinuação (FINISH)</strong>
-                <span className="text-xs px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                  {plan.clinicalRisks.discontinuationSyndrome.risk}
-                </span>
+                <h4>{critical?<ShieldAlert size={19}/>:!plan.hasValidatedProtocol?<AlertTriangle size={19}/>:<Info size={18}/>}
+                  {plan.hasValidatedProtocol?plan.strategyTitle:'Transição individualizada'}</h4>
+                {plan.hasValidatedProtocol&&plan.durationWeeks>0&&<span>≈ {plan.durationWeeks} {plan.durationWeeks===1?'semana':'semanas'}</span>}
               </div>
-              <p className="text-slate-500 text-xs leading-relaxed">
-                {plan.clinicalRisks.discontinuationSyndrome.note}
-              </p>
+              {critical&&<strong>Risco crítico de síndrome serotoninérgica</strong>}
+              <p>{plan.strategySummary}</p>
+            </div>
+            <div className="sw-metrics">
+              <div><h4>Dose de introdução</h4><strong>{plan.recommendedStartingDoseMg} mg/dia</strong>
+                <p>Confira o momento de início e os alertas da transição.</p></div>
+              <div><h4>Faixa terapêutica de referência</h4>
+                <strong>{plan.referenceTherapeuticRange.min} a {plan.referenceTherapeuticRange.max} {plan.referenceTherapeuticRange.unit}</strong>
+                <p>{plan.referenceTherapeuticRange.clinicalNotes||'Referência em adultos (Maudsley).'}</p></div>
+              <div><h4>Equivalência nos ensaios</h4>
+                <strong>{plan.estimatedEquivalence.available?plan.estimatedEquivalence.valueText:'Não disponível'}</strong>
+                <p>{plan.estimatedEquivalence.available?'Estimativa descritiva. Não use como dose inicial automática.':'Sem estimativa na análise primária de Hayasaka (2015).'}</p></div>
+            </div>
+          </section>
+          <section className="sw-panel sw-plan">
+            <div className="sw-heading">
+              <h3><Calendar size={19}/>{plan.hasValidatedProtocol?'Cronograma de transição':'Planejamento individual'}</h3>
+              <div className="sw-actions">
+                <button type="button" className="sw-btn" onClick={handleCopyPlan}>
+                  {copied?<Check size={17}/>:<Copy size={17}/>}{copied?'Copiado':'Copiar registro'}
+                </button>
+                {onImportToSoap&&<button type="button" className="sw-btn sw-primary" onClick={handleExportSoap}>
+                  <FileCheck size={17}/>{imported?'Inserido no SOAP':'Inserir no plano SOAP'}
+                </button>}
+              </div>
+            </div>
+            {plan.hasValidatedProtocol?(
+              <table className="sw-table sw-timeline" aria-label="Etapas da transição">
+                <thead><tr>
+                  <th scope="col">Período</th>
+                  <th scope="col">Desmame · {plan.sourceDrug.name}</th>
+                  <th scope="col">Introdução · {plan.targetDrug.name}</th>
+                  <th scope="col">Conduta clínica</th>
+                  <th scope="col">O que monitorar</th>
+                </tr></thead>
+                <tbody>{plan.timelineSteps.map(step=>(
+                  <tr key={step.stepNumber}>
+                    <th scope="row">{step.periodLabel}</th>
+                    <td className="sw-from"><b>Desmame · {plan.sourceDrug.name}</b>{step.sourceDose}</td>
+                    <td className="sw-to"><b>Introdução · {plan.targetDrug.name}</b>{step.targetDose}</td>
+                    <td><b>Conduta clínica</b>{step.clinicalAction}</td>
+                    <td><b>O que monitorar</b>{step.symptomsToMonitor}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            ):(
+              <div className="sw-risk" data-warning="true" data-critical={critical}>
+                <h4><AlertTriangle size={18}/>Sem cronograma automático para esta combinação</h4>
+                <p>O planejamento exige avaliação individualizada pelo médico assistente ou psiquiatra, considerando meias-vidas, interações e gravidade dos sintomas prévios.</p>
+              </div>
+            )}
+          </section>
+          <div className="sw-notes">
+            {/* Racional */}
+            <div className="sw-panel">
+              <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
+                <Activity className="w-4 h-4 text-teal-700" />
+                <h3 className="font-semibold text-slate-900 text-xs uppercase tabular-nums">
+                  Fundamentos farmacológicos
+                </h3>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-700 leading-relaxed">
+                {plan.pharmacologicalRationale.map((rat, i) => (
+                  <li key={`rat-${i}`} className="flex items-start gap-2">
+                    <span className="text-teal-700 font-bold">•</span>
+                    <span>{rat}</span>
+                  </li>
+                ))}
+                {plan.clinicalRisks.cypInteractions.map((cyp, i) => (
+                  <li key={`cyp-${i}`} className="flex items-start gap-2 text-amber-900 bg-amber-50 p-2.5 rounded border border-amber-200">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                    <span><strong>Interação CYP450:</strong> {cyp}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-1">
-              <div className="sw-label">
-                <strong className="text-slate-800">Síndrome serotoninérgica</strong>
-                <span data-critical={critical}>
-                  {plan.clinicalRisks.serotoninSyndrome.risk}
-                </span>
+            {/* Alertas */}
+            <div className="sw-panel">
+              <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
+                <ShieldAlert className="w-4 h-4 text-amber-600" />
+                <h3 className="font-bold text-slate-900 text-xs uppercase tabular-nums">
+                  Alertas e monitoramento
+                </h3>
               </div>
-              <p className="text-slate-500 text-xs leading-relaxed">
-                {plan.clinicalRisks.serotoninSyndrome.note}
-              </p>
+
+              <div className="space-y-2 text-xs">
+                <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-1">
+                  <div className="sw-label">
+                    <strong className="text-slate-800">Síndrome de descontinuação (FINISH)</strong>
+                    <span className="text-xs px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                      {plan.clinicalRisks.discontinuationSyndrome.risk}
+                    </span>
+                  </div>
+                  <p className="text-slate-500 text-xs leading-relaxed">
+                    {plan.clinicalRisks.discontinuationSyndrome.note}
+                  </p>
+                </div>
+
+                <div className="bg-slate-50 p-2.5 rounded border border-slate-200 space-y-1">
+                  <div className="sw-label">
+                    <strong className="text-slate-800">Síndrome serotoninérgica</strong>
+                    <span data-critical={critical}>
+                      {plan.clinicalRisks.serotoninSyndrome.risk}
+                    </span>
+                  </div>
+                  <p className="text-slate-500 text-xs leading-relaxed">
+                    {plan.clinicalRisks.serotoninSyndrome.note}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 };
