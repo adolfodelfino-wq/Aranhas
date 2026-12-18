@@ -49,8 +49,12 @@ export function selectPublic(input:unknown){
  return entries.sort((a,b)=>b.data.localeCompare(a.data));
 }
 const wrapper=(url:string,title:string,lead:string,inside:string,img='/assets/nexus-clinico-aps.jpg',description='Nexus Clínico · Saúde mental na APS')=>`<!doctype html>
-<html lang="pt-BR"><head>
+<html lang="pt-BR" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#101a23">
+    <style>html[data-theme="dark"]{background:#101a23;color-scheme:dark}html[data-theme="light"]{background:#f8fafc;color-scheme:light}</style>
+    <script src="/tema.js"></script>
 <meta name="referrer" content="no-referrer"><title>${esc(title)} | Nexus Clínico</title>
 <link rel="canonical" href="${host+url}"><meta name="description" content="${esc(lead)}">
 <meta property="og:type" content="${url===root?'website':'article'}"><meta property="og:locale" content="pt_BR">
@@ -60,7 +64,7 @@ const wrapper=(url:string,title:string,lead:string,inside:string,img='/assets/ne
 <link rel="alternate" type="application/rss+xml" title="Nexus Clínico" href="/editorial/feed.xml">
 <link rel="stylesheet" href="/editorial/leitura.css"><script src="/editorial/leitura.js" defer></script>
 </head><body><a class="skip" href="#texto">Ir para o conteúdo</a>
-<header><div class="frame bar"><button id="theme" type="button" aria-label="Ativar modo escuro" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button>
+<header><div class="frame bar"><button id="theme" type="button" aria-label="Ativar modo claro" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button>
 <a class="brand" href="/editorial/"><img width="39" height="39" src="/nexus.svg" alt="">Nexus <i>Clínico</i></a><a class="back" href="/" target="_blank" rel="noopener noreferrer">Abrir Nexus ↗</a></div></header>
 <main class="frame" id="texto">${inside}</main>
 <footer><div class="frame foot"><span>Nexus Clínico · Saúde mental na APS</span><nav><a href="/editorial/">Editorial</a><a href="/editorial/criterios/">Critérios e correções</a><a href="/editorial/feed.xml">RSS</a></nav></div></footer></body></html>`;

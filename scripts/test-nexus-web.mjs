@@ -20,7 +20,10 @@ try {
       failures.push(url.hostname);
       return route.abort();
     });
+    await page.emulateMedia({colorScheme:'light'});
     await page.goto(origin);
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    await page.getByRole('button',{name:'Ativar modo claro',exact:true}).waitFor();
     const main = page.locator('main');
     await main.getByRole('heading',{name:'Consulta em saúde mental'}).waitFor();
     for (const art of ['nexus-vale','mente','ansiedade','depressao','psicoterapia']) {
@@ -130,6 +133,60 @@ try {
       await page.setViewportSize({width,height:900});
     }
     console.log('Troca de antidepressivos validada em',width);
+    await page.goto(origin+'/calculadoras/benzodiazepine');
+    const bz=main.locator('.bz-work');
+    await bz.waitFor();
+    const assertBz=async()=>{
+      const spill=await bz.evaluate(el=>[el,...el.querySelectorAll('section,div,button,li,summary,label,fieldset,input,select')].filter(n=>{
+        const b=n.getBoundingClientRect();
+        return b.width&&(b.x < -1||b.right>innerWidth+1||n.scrollWidth>n.clientWidth+2);
+      }).map(n=>[n.tagName,n.className,n.clientWidth,n.scrollWidth]).slice(0,6));
+      assert.deepEqual(spill,[],JSON.stringify({width,spill}));
+      assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    };
+    const bzDose=bz.locator('#bzd-dose-input');
+    const bzDrug=bz.locator('#bzd-drug-select');
+    const bzMethod=bz.getByLabel('Estratégia de retirada');
+    const bzPreset=bz.getByRole('button',{name:'10% · 3 sem.',exact:true});
+    assert.equal(await bz.locator('.bz-steps').count(),0);
+    await bzDose.fill('2');
+    await bzPreset.click();
+    assert.equal(await bz.locator('.bz-steps li').count(),10);
+    assert.match(await bz.locator('.bz-steps li').first().innerText(),/1,8 mg/);
+    for(const detail of await bz.locator('.bz-reference summary').all())await detail.click();
+    await assertBz();
+    await bzDose.fill('0');
+    assert.equal(await bz.locator('.bz-actions,.bz-steps').count(),0);
+    await bzDose.fill('0,5');
+    await bzMethod.selectOption('direct_taper');
+    await assertBz();
+    await bzDrug.selectOption('zolpidem');
+    assert.equal(await bzDose.inputValue(),'');
+    assert.equal(await bzMethod.locator('option[value="maudsley_ashton_switch"]').count(),0);
+    await bzDrug.selectOption('alprazolam');
+    await bzDose.fill('1');
+    await bzMethod.selectOption('maudsley_ashton_switch');
+    await bzPreset.click();
+    await bz.locator('.bz-patient summary').click();
+    const both='Alprazolam 0,5 mg/dia + Diazepam 10 mg/dia';
+    assert.ok((await bz.locator('.bz-script').innerText()).includes(both));
+    if(width===360)await page.setViewportSize({width:320,height:690});
+    await assertBz();
+    await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin});
+    await bz.getByRole('button',{name:'Copiar orientação'}).click();
+    await bz.getByText('Orientação copiada',{exact:true}).waitFor();
+    assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(both));
+    await bz.getByRole('button',{name:'Inserir no plano SOAP'}).click();
+    await bz.getByText('Inserido no SOAP',{exact:true}).waitFor();
+    if(width===360)await page.setViewportSize({width,height:900});
+    await page.getByRole('button',{name:'Ativar modo claro',exact:true}).click();
+    await assertBz();
+    await page.locator('nav button:visible,aside button:visible').filter({hasText:'SOAP'}).first().click();
+    await page.locator('#soap-p-input').waitFor({state:'attached'});
+    assert.ok((await page.locator('#soap-p-input').inputValue()).includes(both));
+    await page.goto(origin);
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    console.log('BZD e temas validados em',width);
     await checkType();
     await page.getByRole('link',{name:'Nexus Clínico, página inicial'}).click();
     await main.getByRole('button', {name:/Transtorno bipolar/}).click();
@@ -357,10 +414,17 @@ try {
       assert.ok(!sources.has(source));
       sources.add(source);
     }
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
     await page.locator('#theme').click();
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
     await page.locator('.piece[href$="/antidepressivos-e-recaida/"]').click();
     await page.locator('.outcome').waitFor();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    if(width===390){
+      await page.evaluate(()=>localStorage.removeItem('nx-theme'));
+      await page.reload();
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    }
     assert.deepEqual(await page.locator('.outcome b').allTextContents(),['39%','56%']);
     assert.equal(await page.getByText(/aguarda revisão/).count(),0);
     await page.locator('#fontes').waitFor();
