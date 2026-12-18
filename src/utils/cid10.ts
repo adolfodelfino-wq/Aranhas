@@ -54,7 +54,7 @@ export function findCid(list:CidEntry[],input:string):CidEntry[]{
   for(const entry of list){
     if(!terms.every(t=>entry.keywords.includes(t)))continue;
     const rank=entry.text===query?0:
-      (synonyms[entry.compact]??synonyms[entry.compact.slice(0,3)]??'').split(' ').includes(query)?1:
+      (' '+(synonyms[entry.compact]??synonyms[entry.compact.slice(0,3)]??'')+' ').includes(' '+query+' ')?1:
       entry.text.startsWith(query)?2:
       terms.every(t=>entry.text.includes(t))?3:4;
     hits.push({entry,rank});
