@@ -2,15 +2,13 @@
  const get=id=>document.getElementById(id);
  const theme=get('theme');
  function set(dark){
-   document.documentElement.classList.toggle('dark',dark);
+   document.documentElement.dataset.theme=dark?'dark':'light';
    theme.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro');
  }
- let mode;
- try{mode=localStorage.getItem('nx-theme')}catch{}
- set(mode?mode==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
+ set(document.documentElement.dataset.theme!=='light');
  theme.hidden=false;
  theme.onclick=()=>{
-   const dark=!document.documentElement.classList.contains('dark');
+   const dark=document.documentElement.dataset.theme!=='dark';
    set(dark);
    try{localStorage.setItem('nx-theme',dark?'dark':'light')}catch{}
  };

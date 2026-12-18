@@ -222,7 +222,7 @@ export const Header: React.FC<HeaderProps> = ({
         <NexusLogo
           variant="full"
           size="lg"
-          theme="light"
+          theme={dark?'dark':'light'}
           showBadge={false}
           onClick={() => onNavigate && onNavigate('dashboard')}
         />
