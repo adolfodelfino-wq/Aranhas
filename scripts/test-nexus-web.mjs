@@ -260,6 +260,65 @@ try {
     assert.equal(narrative.match(/Observação sintética/g)?.length,13);
     await button('Inserir no Objetivo').first().click();
     assert.equal((await objective.inputValue()).match(/Observação sintética/g)?.length,13);
+    // A pesquisa é local. O navegador só baixa a tabela ao abrir o diálogo.
+    assert.equal(await page.getByText('Assistente PEC',{exact:true}).count(),0);
+    const priorObjective=await objective.inputValue();
+    const cidOpen=main.locator('.cid-top-actions .cid-launch');
+    const assessment=main.locator('#soap-a-input');
+    await cidOpen.click();
+    const cid=page.locator('dialog.cid-dialog[open]');
+    const field=cid.getByRole('textbox');
+    await field.fill('F41.1');
+    await cid.locator('[data-code="F41.1"]').waitFor();
+    const called=[];
+    const inspectCidRequest=request=>{
+      // Abrir a coluna do SOAP pode carregar a fonte local usada nos campos vazios.
+      if(request.resourceType()==='font'&&request.method()==='GET'&&
+        request.url()===origin+'/fonts/source-sans-3-italic.woff2')return;
+      called.push(request.url());
+    };
+    page.on('request',inspectCidRequest);
+    await field.fill('termo_sintetico_48');
+    await cid.getByText(/Nenhum resultado/).waitFor();
+    await field.fill('panico');
+    await cid.locator('[data-code="F41.0"]').waitFor();
+    await field.fill('F411');
+    assert.equal(await cid.locator('li').count(),1);
+    assert.ok(await cid.evaluate(el=>[el,...el.querySelectorAll('div,li,button')].every(n=>
+      n.scrollWidth<=n.clientWidth+2&&n.getBoundingClientRect().right<=window.innerWidth+1)));
+    await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin});
+    await cid.getByRole('button',{name:'Copiar código F41.1'}).click();
+    await cid.getByText('Copiado',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'F41.1');
+    assert.equal(await assessment.inputValue(),'');
+    await cid.getByRole('button',{name:'Inserir F41.1 na Avaliação'}).click();
+    await assessment.waitFor();
+    assert.ok(await assessment.evaluate(el=>document.activeElement===el&&el.selectionStart===el.value.length));
+    assert.equal(await assessment.inputValue(),'CID-10 F41.1 · Ansiedade generalizada');
+    assert.equal(await main.locator('#soap-o-input').inputValue(),priorObjective);
+    await assessment.fill('Texto sintético de avaliação\nCID-10 F41.1 · Ansiedade generalizada');
+    await main.locator('.cid-assessment .cid-launch').click();
+    assert.equal(await field.inputValue(),'');
+    await field.fill('TAG');
+    assert.ok(await cid.getByRole('button',{name:'F41.1 já inserido'}).isDisabled());
+    await field.fill('I10');
+    await cid.getByRole('button',{name:'Inserir I10 na Avaliação'}).click();
+    assert.equal(await assessment.inputValue(),'Texto sintético de avaliação\nCID-10 F41.1 · Ansiedade generalizada\nCID-10 I10 · Hipertensão essencial (primária)');
+    await main.locator('.cid-assessment .cid-launch').click();
+    await field.fill('bipolar');
+    await cid.locator('[data-code="F31.1"]').waitFor();
+    await page.keyboard.press('Escape');
+    await cid.waitFor({state:'hidden'});
+    page.off('request',inspectCidRequest);
+    assert.deepEqual(called,[]);
+    assert.ok(!/F31/.test(await assessment.inputValue()));
+    await main.getByRole('button',{name:'Copiar Avaliação'}).click();
+    await page.waitForFunction(async()=>await navigator.clipboard.readText()===document.getElementById('soap-a-input').value);
+    await main.locator('.cid-top-actions').getByRole('button',{name:'Copiar SOAP'}).click();
+    await page.waitForFunction(async()=>{const value=await navigator.clipboard.readText();return value.includes('F41.1')&&value.includes('I10')&&value.includes('Observação sintética')});
+    assert.ok(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    console.log('CID validado sem chamadas de busca em',width);
+
     await page.goto(origin);
     await main.locator('.nx-tool').filter({hasText:'Evolução'}).click();
     await main.getByRole('heading',{name:'Evolução longitudinal',exact:true}).waitFor();

@@ -8,9 +8,8 @@ import {
   Sparkles,
   AlertTriangle,
   CheckCircle2,
-  Building2,
 } from 'lucide-react';
-import { PecExportModal } from './PecExportModal';
+import { CidButton, CidSearch } from './CidSearch';
 
 interface SoapViewProps {
   soapState: SoapState;
@@ -28,7 +27,7 @@ export const SoapView: React.FC<SoapViewProps> = ({
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [copiedFull, setCopiedFull] = useState(false);
   const [showClearModal, setShowClearModal] = useState(false);
-  const [showPecModal, setShowPecModal] = useState(false);
+  const [showCid, setShowCid] = useState(false);
 
   const handleTextChange = (field: keyof SoapState, value: string) => {
     onUpdateSoap({
@@ -127,15 +126,7 @@ ${soapState.plan || 'Sem registros.'}`;
               <span>{copiedFull ? 'Copiado!' : 'Copiar SOAP'}</span>
             </button>
 
-            {/* Assistente de cópia para PEC (e-SUS APS) */}
-            <button
-              onClick={() => setShowPecModal(true)}
-              className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg font-sans text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Assistente de cópia estruturada para o Prontuário Eletrônico do Cidadão (PEC do e-SUS APS)"
-            >
-              <Building2 className="w-3.5 h-3.5 text-teal-700" />
-              <span>Assistente PEC</span>
-            </button>
+            <CidButton onClick={()=>setShowCid(true)}/>
 
             {/* Limpar SOAP */}
             <button
@@ -360,13 +351,8 @@ ${soapState.plan || 'Sem registros.'}`;
         </div>
       )}
 
-      {/* Modal de Exportação para o PEC (e-SUS APS) */}
-      <PecExportModal
-        isOpen={showPecModal}
-        onClose={() => setShowPecModal(false)}
-        soapState={soapState}
-        patient={patient}
-      />
+      {showCid&&<CidSearch assessment={soapState.assessment} onClose={()=>setShowCid(false)}
+        onInsert={value=>{handleTextChange('assessment',value);setShowCid(false)}}/>}
     </div>
   );
 };
