@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {pages,selectPublic,digest} from '../../editorial/site';
 import catalog from '../../editorial/catalogo.json';
-const sample=catalog[0];
+const sample=catalog.find(item=>item.etapa==='bibliografia')!;
 const post={...sample,etapa:'publicado',impacto:'Reforça a prática',chave:'Comentário',corpo:[['Estudo','Resultados']],limite:'Amostra',aps:'Interpretação',nota:'Acesso ao resumo'};
 const approval={data:post.data,versao:post.versao,responsavel:'Exemplo',sha256:digest(post)};
 describe('Editorial público',()=>{
@@ -42,6 +42,22 @@ describe('Editorial público',()=>{
   expect(html).toContain('5.048 participantes');
   expect(html).toContain('2814283');
   expect(html).toContain('Correção da publicação original');
+ });
+ it('mostra o ANTLER com números consistentes e sem aviso de preparação',()=>{
+   const html=pages()['editorial/antidepressivos-e-recaida/index.html'];
+   expect(html).toContain('92 de 238 participantes');
+   expect(html).toContain('135 de 240 participantes');
+   expect(html).toContain('39%');
+   expect(html).toContain('56%');
+   expect(html).not.toContain('aguarda revisão');
+   expect(html).toContain('O que muda na APS?');
+   expect(selectPublic(catalog).filter(row=>row.etapa==='publicado').length).toBeGreaterThanOrEqual(1);
+ });
+ it('rejeita gráficos com mais eventos que participantes',()=>{
+   const target=catalog.find(item=>item.slug==='antidepressivos-e-recaida')!;
+   const {aprovacao,...data}=target;
+   const modified={...data,comparacao:{...data.comparacao,grupos:[{nome:'A',total:5,eventos:6},{nome:'B',total:5,eventos:2}]}};
+   expect(()=>pages([{...modified,aprovacao:{...aprovacao,sha256:digest(modified)}}])).toThrow();
  });
  it('separa o editorial da aplicação clínica',()=>{
   for(const [name,html] of Object.entries(pages())){
