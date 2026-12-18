@@ -170,6 +170,12 @@ try {
     await bz.locator('.bz-patient summary').click();
     const both='Alprazolam 0,5 mg/dia + Diazepam 10 mg/dia';
     assert.ok((await bz.locator('.bz-script').innerText()).includes(both));
+    if(width<768){
+      await bz.getByRole('button',{name:'Ver cronograma'}).click();
+      assert.equal(await page.evaluate(()=>document.activeElement?.id),'bz-preview');
+      await bz.getByRole('button',{name:'Ajustar parâmetros'}).click();
+      assert.equal(await page.evaluate(()=>document.activeElement?.id),'bz-parameters');
+    }
     if(width===360)await page.setViewportSize({width:320,height:690});
     await assertBz();
     await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin});
