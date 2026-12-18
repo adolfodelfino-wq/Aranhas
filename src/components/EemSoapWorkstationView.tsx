@@ -16,9 +16,8 @@ import {
   FileCheck,
   Trash2,
   Plus,
-  Building2,
 } from 'lucide-react';
-import { PecExportModal } from './PecExportModal';
+import { CidButton, CidSearch } from './CidSearch';
 
 interface EemSoapWorkstationViewProps {
   soapState: SoapState;
@@ -56,7 +55,7 @@ export const EemSoapWorkstationView: React.FC<EemSoapWorkstationViewProps> = ({
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [showClearModal, setShowClearModal] = useState(false);
   const [scaleToDelete, setScaleToDelete] = useState<{ id?: string; index?: number; title: string } | null>(null);
-  const [showPecModal, setShowPecModal] = useState(false);
+  const [showCid, setShowCid] = useState(false);
   // Domains start collapsed by default
   const [collapsedDomains, setCollapsedDomains] = useState<Record<string, boolean>>({});
   const [eemCopied, setEemCopied] = useState(false);
@@ -259,17 +258,8 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
         </div>
 
         {/* Grupo de Ações Primárias e Secundárias */}
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Assistente PEC (Secundário) */}
-          <button
-            type="button"
-            onClick={() => setShowPecModal(true)}
-            className="px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-            title="Assistente de cópia estruturada para o Prontuário Eletrônico do Cidadão (PEC do e-SUS APS)"
-          >
-            <Building2 className="w-3.5 h-3.5 text-teal-700" />
-            <span>Assistente PEC</span>
-          </button>
+        <div className="cid-top-actions flex flex-wrap items-center gap-2">
+          <CidButton onClick={()=>setShowCid(true)}/>
 
           {/* Copiar SOAP (Primário) */}
           <button
@@ -699,15 +689,16 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
 
           {/* A - Avaliação */}
           <div className="space-y-1.5 pt-3 border-t border-slate-100">
-            <div className="flex items-center justify-between">
+            <div className="cid-assessment">
               <label htmlFor="soap-a-input" className="text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-md bg-amber-100 text-amber-950 font-bold tabular-nums text-xs flex items-center justify-center shrink-0">
                   A
                 </span>
                 <span>Avaliação</span>
               </label>
+              <CidButton onClick={()=>setShowCid(true)}/>
               <button
-                type="button"
+                type="button" aria-label="Copiar Avaliação"
                 onClick={() => handleCopySection(soapState.assessment, 'A')}
                 className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer px-2 py-0.5"
               >
@@ -879,13 +870,20 @@ Nexus Clínico · Escala ≠ diagnóstico · Cálculo ≠ conduta · Decisão pe
         </div>
       )}
 
-      {/* Assistente de cópia para PEC (e-SUS APS) */}
-      <PecExportModal
-        isOpen={showPecModal}
-        onClose={() => setShowPecModal(false)}
-        soapState={soapState}
-        patient={patient}
-      />
+      {showCid&&<CidSearch assessment={soapState.assessment} onClose={()=>setShowCid(false)}
+        onInsert={value=>{
+          handleSoapChange('assessment',value);
+          setActiveMobileView('soap');
+          setShowCid(false);
+          requestAnimationFrame(()=>{
+            const field=document.getElementById('soap-a-input') as HTMLTextAreaElement|null;
+            if(!field)return;
+            field.focus({preventScroll:true});
+            field.setSelectionRange(value.length,value.length);
+            field.scrollTop=field.scrollHeight;
+            field.scrollIntoView({block:'center'});
+          });
+        }}/>} 
     </div>
   );
 };
