@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAboutWithTab }) => {
       <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-slate-600 text-xs">
         <img src="/nexus.svg" alt="" width="26" height="26"/><span className="nx-footer-brand">Nexus Clínico</span>
         <span className="text-slate-300">·</span>
-        <span>Por Adolfo Aranha</span>
+        <span className="text-center">Adolfo Aranha · MÉDICO · <span className="whitespace-nowrap">CRM/RS 60026</span></span>
       </div>
     </footer>
   );

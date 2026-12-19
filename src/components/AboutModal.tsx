@@ -223,7 +223,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                   </div>
                   <div>
                     <h3 className="font-sans text-base font-semibold text-slate-900">Dr. Adolfo Aranha</h3>
-                    <p className="text-xs text-slate-500">Médico Idealizador e Desenvolvedor</p>
+                    <p className="text-xs text-slate-500">MÉDICO · CRM/RS 60026</p>
+                    <p className="text-xs text-slate-500">Idealizador e desenvolvedor do Nexus Clínico</p>
                   </div>
                 </div>
 

@@ -1,5 +1,66 @@
 [
   {
+    "slug": "depressao-diabetes-diadem",
+    "titulo": "Depressão e diabetes: seis encontros de ativação comportamental podem fazer diferença?",
+    "linha": "Em cinco ambulatórios de diabetes, a equipe ofereceu uma intervenção breve para depressão. Os participantes relataram menos sintomas aos seis e aos 12 meses. A hemoglobina glicada não acompanhou essa melhora.",
+    "tipo": "Ensaio randomizado · DiaDeM",
+    "tema": "Depressão",
+    "formato": "Artigo comentado",
+    "etapa": "publicado",
+    "versao": 2,
+    "data": "2026-12-18",
+    "historico": [
+      "18/12/2026 · Publicação da versão 0.2 com quatro gráficos e dois fluxogramas."
+    ],
+    "descricaoCapa": "Agenda aberta com seis marcadores coloridos, um glicosímetro e tênis de caminhada sob a luz da manhã.",
+    "amostra": "603 participantes",
+    "desfechos": "Sintomas depressivos aos seis meses, avaliados pelo PHQ-9.",
+    "fontes": [
+      [
+        "Behavioural activation versus optimised usual care for depression in people with type 2 diabetes",
+        "https://doi.org/10.1016/j.langlo.2026.104107"
+      ],
+      [
+        "PMID 43139047",
+        "https://pubmed.ncbi.nlm.nih.gov/43139047/"
+      ],
+      [
+        "Planejamento terapêutico",
+        "https://linhasdecuidado.saude.gov.br/portal/depressao/unidade-de-atencao-primaria/planejamento-terapeutico/"
+      ],
+      [
+        "situações agudas",
+        "https://linhasdecuidado.saude.gov.br/portal/depressao/unidade-de-atencao-primaria/situacoes-agudas/index.php/"
+      ],
+      [
+        "Intervenções psicológicas estruturadas para depressão",
+        "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/depression/brief-structured-psychological-treatment"
+      ],
+      [
+        "Depression in adults: treatment and management",
+        "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations"
+      ]
+    ],
+    "impacto": "Pode mudar a conduta",
+    "chave": "Em cinco ambulatórios de diabetes, a equipe ofereceu uma intervenção breve para depressão. Os participantes relataram menos sintomas aos seis e aos 12 meses. A hemoglobina glicada não acompanhou essa melhora.",
+    "corpo": [
+      [
+        "DiaDeM",
+        "nexus-ed-2026-12-18-diadem"
+      ]
+    ],
+    "limite": "O ensaio ocorreu em ambulatórios de diabetes e não validou este fluxo no SUS.",
+    "aps": "Os resultados justificam testar a ativação comportamental supervisionada no acompanhamento do diabetes.",
+    "nota": "Critérios editoriais v1.1.",
+    "edicaoIlustrada": "c4362b34aefeb8c167663fcf962821ccaa25b2911abb43bfac668a9f0011e21b",
+    "aprovacao": {
+      "responsavel": "Adolfo Aranha",
+      "data": "2026-12-18",
+      "versao": 2,
+      "sha256": "c16e0a54c1f0dbbd6645f1127405cb2f136faec35bf5df5dccc86197f9093bfe"
+    }
+  },
+  {
     "titulo": "Quando a pessoa melhora, o que muda ao retirar o antidepressivo?",
     "linha": "O ensaio ANTLER ajuda a conversar sobre o risco de recaída. Para interpretar os números, vale começar por quem entrou no estudo.",
     "slug": "antidepressivos-e-recaida",

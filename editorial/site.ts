@@ -1,3 +1,4 @@
+import {diadem} from './diadem';
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import rules from './criterios.json';
@@ -22,7 +23,7 @@ const comparison=z.object({
  grupos:z.array(z.object({nome:clean,eventos:z.number().int().nonnegative(),total:z.number().int().positive()})
    .strict().refine(g=>g.eventos<=g.total)).min(2)
 }).strict();
-const article=common.extend({etapa:z.literal('publicado'),impacto:z.enum(rules.impacto),chave:clean,comparacao:comparison.optional(),
+const article=common.extend({edicaoIlustrada:z.string().length(64).optional(),etapa:z.literal('publicado'),impacto:z.enum(rules.impacto),chave:clean,comparacao:comparison.optional(),
   corpo:z.array(z.array(clean).min(2)).min(1),limite:clean,aps:clean,nota:clean,
   aprovacao:z.object({responsavel:clean,data:stamp,versao:z.number().int().positive(),sha256:z.string().regex(/^[0-9a-f]{64}$/)}).strict()
 }).strict();
@@ -41,6 +42,7 @@ export function selectPublic(input:unknown){
    slugs.add(item.slug);
    if(item.versao>1&&!item.historico.length) throw Error('Falta descrever a alteração');
    if(item.etapa==='publicado'){
+     if(item.slug==='depressao-diabetes-diadem' && item.edicaoIlustrada!==digest(diadem)) throw Error('Revisar a edição ilustrada do DiaDeM');
      if(item.comparacao && item.comparacao.secao>=item.corpo.length)throw Error('Seção do gráfico ausente');
      const {aprovacao,...content}=item;
      if(aprovacao.versao!==item.versao||aprovacao.data!==item.data||digest(content)!==aprovacao.sha256) throw Error('Revisar a versão e a data da aprovação');
@@ -62,12 +64,12 @@ const wrapper=(url:string,title:string,lead:string,inside:string,img='/assets/ne
 <meta property="og:description" content="${esc(lead)}"><meta property="og:image" content="${host}${img}"><meta property="og:image:alt" content="${esc(description)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/nexus.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/nexus-180.png">
 <link rel="alternate" type="application/rss+xml" title="Nexus Clínico" href="/editorial/feed.xml">
-<link rel="stylesheet" href="/editorial/leitura.css"><script src="/editorial/leitura.js" defer></script>
+<link rel="stylesheet" href="/editorial/leitura.css">${url===root+'depressao-diabetes-diadem/'?'<link rel="stylesheet" href="/editorial/diadem.css">':''}<script src="/editorial/leitura.js" defer></script>
 </head><body><a class="skip" href="#texto">Ir para o conteúdo</a>
 <header><div class="frame bar"><button id="theme" type="button" aria-label="Ativar modo claro" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button>
 <a class="brand" href="/editorial/"><img width="39" height="39" src="/nexus.svg" alt="">Nexus <i>Clínico</i></a><a class="back" href="/" target="_blank" rel="noopener noreferrer">Abrir Nexus ↗</a></div></header>
 <main class="frame" id="texto">${inside}</main>
-<footer><div class="frame foot"><span>Nexus Clínico · Saúde mental na APS</span><nav><a href="/editorial/">Editorial</a><a href="/editorial/criterios/">Critérios e correções</a><a href="/editorial/feed.xml">RSS</a></nav></div></footer></body></html>`;
+<footer><div class="frame foot"><span>Nexus Clínico · Saúde mental na APS<br>Adolfo Aranha · MÉDICO · CRM/RS 60026</span><nav><a href="/editorial/">Editorial</a><a href="/editorial/criterios/">Critérios e correções</a><a href="/editorial/feed.xml">RSS</a></nav></div></footer></body></html>`;
 const to=(e:Entry)=>root+e.slug+'/';
 const label=(e:Entry)=>e.etapa==='bibliografia'?'Ficha bibliográfica':e.formato;
 const art=(e:Entry,detail=false)=>{
@@ -104,19 +106,20 @@ function comparisonView(fig:z.infer<typeof comparison>){
  <a href="${esc(fig.url)}" target="_blank" rel="noopener noreferrer">${esc(fig.fonte)} ↗</a></figure>`;
 }
 function detail(e:Entry,others:Entry[]){
- const content=e.etapa==='bibliografia'?e.formato==='Ficha bibliográfica'?'':`<aside><strong>${esc(e.formato)} em preparação</strong><p>A análise do Nexus aguarda revisão. Os links abaixo levam às fontes originais.</p></aside>`:
+ const illustrated=e.slug==='depressao-diabetes-diadem' && e.etapa==='publicado';
+ const content=illustrated?`<div class="diadem">${diadem}</div><p>Preparado com auxílio de IA. Publicação autorizada por ${esc(e.aprovacao.responsavel)} em ${date(e.aprovacao.data)}.</p>`:e.etapa==='bibliografia'?e.formato==='Ficha bibliográfica'?'':`<aside><strong>${esc(e.formato)} em preparação</strong><p>A análise do Nexus aguarda revisão. Os links abaixo levam às fontes originais.</p></aside>`:
  `<aside><strong>${esc(e.impacto)}</strong><p>${esc(e.chave)}</p></aside>
  ${e.corpo.map(([h,...ps],i)=>'<h2>'+esc(h)+'</h2>'+ps.map((p,j)=>'<p>'+esc(p)+'</p>'+(j===0&&e.comparacao?.secao===i?comparisonView(e.comparacao):'')).join('')).join('')}
  <h2>Limites da evidência</h2><p>${esc(e.limite)}</p><h2>O que muda na APS?</h2><p>${esc(e.aps)}</p>
  <h2>Transparência</h2><p>${esc(e.nota)}</p><p>Preparado com auxílio de IA. Publicação autorizada por ${esc(e.aprovacao.responsavel)} em ${date(e.aprovacao.data)}.</p>`;
  return wrapper(to(e),e.titulo,e.linha,`<div class="trail"><a href="/editorial/">← Editorial</a><span>${esc(label(e))} · ${esc(e.tema)}</span></div>
  <article><div class="mast"><div><span class="eyebrow">${esc(e.tipo)}${e.etapa==='publicado'?' · '+esc(e.formato):''}</span><h1>${esc(e.titulo)}</h1><p>${esc(e.linha)}</p></div>${art(e,true)}</div>
- <div class="prose"><div class="tools"><span>${date(e.data)} · versão ${e.versao}</span><button id="copy" type="button" hidden>Copiar link</button><span id="copied" role="status"></span></div>
+ <div class="prose"><div class="tools"><span>${date(e.data)} · versão ${illustrated?'0.2':e.versao}</span><button id="copy" type="button" hidden>Copiar link</button><span id="copied" role="status"></span></div>
  ${content}
  ${e.etapa==='bibliografia'&&e.amostra?'<h2>Amostra</h2><p>'+esc(e.amostra)+'</p>':''}
  ${e.etapa==='bibliografia'&&e.desfechos?'<h2>Desfechos avaliados</h2><p>'+esc(e.desfechos)+'</p>':''}
  ${e.correcao?'<aside><strong>Correção da publicação original</strong><p>'+esc(e.correcao)+'</p></aside>':''}
- <section id="fontes"><h2>Fontes para leitura</h2><ol>${e.fontes.map(([title,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></li>`).join('')}</ol></section>
+ ${illustrated?'':`<section id="fontes"><h2>Fontes para leitura</h2><ol>${e.fontes.map(([title,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></li>`).join('')}</ol></section>`}
  ${e.historico.length?'<h2>Histórico de versões</h2>'+e.historico.map(s=>'<p>'+esc(s)+'</p>').join(''):''}
  <a href="/editorial/criterios/#correcoes">Sugerir uma correção</a></div></article>
  ${others.length?'<section class="related"><h2>Continue lendo</h2>'+others.map(o=>'<a href="'+to(o)+'">'+esc(o.titulo)+' →</a>').join('')+'</section>':''}`,root+'capas/'+e.slug+'.jpg',e.descricaoCapa);

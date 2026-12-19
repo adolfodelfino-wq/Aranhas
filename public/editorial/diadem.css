@@ -1,0 +1,28 @@
+.diadem{--jade:var(--accent);--sea:var(--tint);--sub:var(--dim);--blue:#405d93;--pale:#ebeff8;--warn:#991b1b;--sand:#fef2f2;--hero:#103b40;--cream:#f6fffb;font-variant-numeric:tabular-nums}
+[data-theme=dark] .diadem{--blue:#adc5ff;--pale:#20364d;--warn:#ffb9b9;--sand:#45232c;--hero:#15464a}
+.diadem .tag{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:var(--accent);margin-top:2.2em}
+.diadem .tag+h2{margin-top:.4em}
+.diadem h3{font-size:1.1em;line-height:1.25;margin:1.25em 0 .45em}
+.diadem .urgent{border:1px solid #dc5353}
+.diadem figure{margin:1em 0 1.7em}
+.diadem .method p{margin:0}
+.diadem .method p+p{margin-top:.5em}
+.diadem .note,.diadem figcaption,.diadem .refs{font-size:16px;color:var(--sub);line-height:1.46}.diadem .note{margin-top:10px}.diadem .flow{margin:15px auto 12px;text-align:center;line-height:1.36;font-size:15px}.diadem .node{padding:12px 14px;background:var(--sea);border-radius:7px;color:var(--ink)}.diadem .node b{display:block;font-size:16px;margin-bottom:3px}.diadem .node b:last-child{margin-bottom:0}.diadem .middle{max-width:80%;margin:auto}.diadem .branch{display:grid;grid-template-columns:1fr 1fr;gap:20px}.diadem .blue{background:var(--pale)}.diadem .urgent{background:var(--sand)}.diadem .urgent b{color:var(--warn)}.diadem .edge{display:block;width:100%;height:27px;color:var(--sub)}.diadem .solid{background:var(--hero);color:var(--cream)}.diadem .solid b{color:inherit}.diadem .thin{height:20px}.diadem .method{padding-left:15px;border-left:3px solid var(--jade);margin-top:17px}.diadem .legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:13px;font-weight:650;margin:12px 0 6px}.diadem .legend span{display:flex;align-items:center;gap:7px}.diadem .dot,.diadem .sq{display:inline-block;background:var(--jade);width:11px;height:11px;border-radius:50%}.diadem .sq{background:var(--blue);border-radius:1px}.diadem figure{border-top:1px solid var(--line);margin-top:19px;padding-top:15px}.diadem figure h3{margin:0 0 6px;font-size:20px}.diadem .plot{margin:10px 0 7px;display:grid;grid-template-columns:83px 1fr 166px;column-gap:13px;align-items:center;font-size:14px}.diadem .period{grid-row:span 2;font-weight:650;font-size:14px}.diadem .track{height:32px;position:relative}.diadem .track i,.diadem .axis span{position:absolute;top:0;bottom:0;left:var(--x)}.diadem .track i{width:1px;background:var(--line)}.diadem .axis{height:22px;position:relative;font-size:12px;color:var(--sub)}.diadem .axis span{transform:translateX(-50%)}.diadem .axis.end{font-size:11.8px;text-align:right;white-space:nowrap}.diadem .track .ci{height:3px;top:calc(50% - 1.5px);width:var(--w);background:currentColor}.diadem .track .ci:before,.diadem .track .ci:after{content:"";position:absolute;width:1.6px;height:11px;top:-4px;background:currentColor}.diadem .track .ci:before{left:0}.diadem .track .ci:after{right:0}.diadem .track .zero{background:var(--sub);width:1.5px}.diadem .track .mark{height:9px;width:9px;top:50%;transform:translate(-50%,-50%);background:currentColor;border-radius:50%}.diadem .track .control{border-radius:1px}
+.diadem .a{color:var(--jade)}
+.diadem .b{color:var(--blue)}
+.diadem .axis span{white-space:nowrap}
+.diadem .val{text-align:right;white-space:nowrap}
+.diadem .val strong{font-size:15px;color:inherit}
+.diadem .break{grid-column:1/-1;height:7px}
+.diadem .plot.single .period{grid-row:span 1}
+.diadem figcaption{display:block;margin-top:10px}
+.diadem .dm-summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:11px 0 8px}
+.diadem .dm-summary div{padding:10px 13px;background:var(--sea);font-size:15px}
+.diadem .dm-summary b{display:block;color:var(--jade);font-size:17px}
+.diadem .flow{font-size:17px}
+.diadem .node b{font-size:18px}
+.diadem .refs br{display:block;margin-bottom:.45em}
+.diadem .val{font-size:14px}
+.diadem .plot{grid-template-columns:83px 1fr 173px}
+@media(max-width:660px){.diadem .flow{font-size:14.1px}.diadem .branch{gap:8px}.diadem .node{padding:10px 7px;overflow-wrap:break-word}.diadem .node b{font-size:14.6px}.diadem .middle{max-width:100%}.diadem .edge{height:22px}.diadem .plot{grid-template-columns:1fr 136px;column-gap:10px;margin-left:6px}.diadem .period,.diadem .plot.single .period{grid-column:1/-1;grid-row:auto;font-size:13px;margin:4px 0 1px}.diadem .axis:first-child{display:none}.diadem .val,.diadem .axis.end{font-size:11.5px}.diadem .val strong{font-size:13px}.diadem .track .mark{height:7px;width:7px}.diadem .dm-summary{gap:7px}.diadem .dm-summary div{padding:8px}.diadem .dm-summary b{font-size:14px}.diadem .legend{font-size:12.5px}}
+@media(max-width:365px){.diadem .axis span{font-size:10px}.diadem .plot{column-gap:8px;grid-template-columns:1fr 128px}.diadem .node{font-size:14px}}

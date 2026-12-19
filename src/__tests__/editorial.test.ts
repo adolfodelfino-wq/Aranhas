@@ -59,11 +59,27 @@ describe('Editorial público',()=>{
    const modified={...data,comparacao:{...data.comparacao,grupos:[{nome:'A',total:5,eventos:6},{nome:'B',total:5,eventos:2}]}};
    expect(()=>pages([{...modified,aprovacao:{...aprovacao,sha256:digest(modified)}}])).toThrow();
  });
+ it('mantém o DiaDeM na página, com os gráficos e fluxos aprovados e sem PDF',()=>{
+   const out=pages();
+   const slug='depressao-diabetes-diadem';
+   const html=out['editorial/'+slug+'/index.html'];
+   expect(out['editorial/index.html']).toContain('/editorial/'+slug+'/');
+   expect(html.match(/class="plot\b/g)).toHaveLength(4);
+   expect(html.match(/class="flow"/g)).toHaveLength(2);
+   expect(html).toContain('versão 0.2');
+   expect(html).toContain('PMID 43139047');
+   expect(html).not.toMatch(/\.pdf|<iframe|MINUTA PARA REVISÃO/i);
+   const item=catalog.find(row=>row.slug===slug)!;
+   const {aprovacao,...data}=item;
+   const changed={...data,edicaoIlustrada:'0'.repeat(64)};
+   expect(()=>pages([{...changed,aprovacao:{...aprovacao,sha256:digest(changed)}}])).toThrow();
+ });
  it('separa o editorial da aplicação clínica',()=>{
   for(const [name,html] of Object.entries(pages())){
    if(name.endsWith('.html')){
     expect(html).not.toContain('/src/main');
     expect(html).toContain('rel="canonical"');
+    expect(html).toContain('Adolfo Aranha · MÉDICO · CRM/RS 60026');
     expect(html).not.toContain('adsbygoogle');
    }
   }
