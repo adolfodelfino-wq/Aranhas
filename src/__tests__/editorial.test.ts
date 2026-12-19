@@ -74,6 +74,16 @@ describe('Editorial público',()=>{
    const changed={...data,edicaoIlustrada:'0'.repeat(64)};
    expect(()=>pages([{...changed,aprovacao:{...aprovacao,sha256:digest(changed)}}])).toThrow();
  });
+ it('mantém o gráfico e a errata da metanálise na mesma versão do boletim',()=>{
+   const slug='escitalopram-fluoxetina';
+   const out=pages();
+   const html=out['editorial/'+slug+'/index.html'];
+   for (const value of ['1,62 (1,21 a 2,18)','0,60','43057281','hipotética','19 apresentaram alto risco de viés','depressão bipolar']) expect(html).toContain(value);
+   for (const path of ['editorial/index.html','editorial/feed.xml','sitemap.xml']) expect(out[path]).toContain(slug);
+   const {aprovacao,...data}=catalog.find(row=>row.slug===slug)!;
+   const changed={...data,edicaoIlustrada:'0'.repeat(64)};
+   expect(()=>pages([{...changed,aprovacao:{...aprovacao,sha256:digest(changed)}}])).toThrow();
+ });
  it('separa o editorial da aplicação clínica',()=>{
   for(const [name,html] of Object.entries(pages())){
    if(name.endsWith('.html')){

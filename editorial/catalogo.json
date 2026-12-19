@@ -1,5 +1,68 @@
 [
   {
+    "slug": "escitalopram-fluoxetina",
+    "titulo": "Quem está bem com fluoxetina precisa trocar por escitalopram?",
+    "linha": "O escitalopram teve resultados melhores em dois desfechos da depressão unipolar. A dúvida é o que fazer com essa informação quando a pessoa volta à consulta e diz que melhorou.",
+    "tipo": "Metanálise em rede",
+    "tema": "Depressão",
+    "formato": "Artigo comentado",
+    "etapa": "publicado",
+    "versao": 1,
+    "data": "2026-12-18",
+    "historico": [],
+    "descricaoCapa": "Mulher sentada perto da janela, com uma agenda aberta e uma cartela de comprimidos sobre a mesa.",
+    "amostra": "35 estudos na análise principal · 9.888 adultos",
+    "desfechos": "Resposta sustentada e interrupção por qualquer causa.",
+    "fontes": [
+      [
+        "Van Haaren PCF et al. The Lancet Psychiatry, 2026, v. 13, p. 997–1008. DOI 10.1016/S2215-0366(26)00326-3",
+        "https://doi.org/10.1016/S2215-0366(26)00326-3"
+      ],
+      [
+        "Resumo e declarações dos autores no PubMed · PMID 43008763",
+        "https://pubmed.ncbi.nlm.nih.gov/43008763/"
+      ],
+      [
+        "Correção publicada em 19/11/2026 · PMID 43057281",
+        "https://pubmed.ncbi.nlm.nih.gov/43057281/"
+      ],
+      [
+        "Ministério da Saúde. Depressão no adulto. Planejamento terapêutico na atenção primária",
+        "https://linhasdecuidado.saude.gov.br/portal/depressao/unidade-de-atencao-primaria/planejamento-terapeutico/"
+      ]
+    ],
+    "impacto": "Reforça a prática",
+    "chave": "Não há indicação de troca só por causa desse resultado. A metanálise comparou tratamentos. Ela não testou se alguém que já está bem com fluoxetina melhora ainda mais ao trocar por escitalopram.",
+    "corpo": [
+      [
+        "Quem entrou na comparação?",
+        "Van Haaren e colegas reuniram 115 ensaios randomizados, com 30.428 adultos com depressão maior unipolar, em tratamentos com mais de 12 semanas. A análise principal incluiu 35 ensaios de continuação ou extensão de tratamento, com 9.888 participantes. Os estudos compararam diferentes antidepressivos entre si.",
+        "A metanálise em rede combinou comparações diretas e indiretas. Por exemplo, se dois medicamentos foram comparados com um terceiro em estudos distintos, é possível estimar a diferença entre eles. Isso depende de os estudos terem populações e condições de tratamento comparáveis."
+      ],
+      [
+        "Quem melhorou e manteve a melhora?",
+        "Na comparação com a fluoxetina, o escitalopram apresentou maior chance de resposta sustentada. A duloxetina e a agomelatina também tiveram resultados favoráveis nesse desfecho.",
+        "Uma razão de chances (OR) de 1,62 não significa que 62% mais pessoas melhoraram. Para estimar a diferença em números absolutos, precisamos saber quantas pessoas melhorariam com fluoxetina."
+      ],
+      [
+        "E quem interrompeu o tratamento?",
+        "A chance de interromper por qualquer motivo foi menor com escitalopram (OR 0,60, IC 95% de 0,43 a 0,83) e duloxetina (OR 0,64, IC 95% de 0,44 a 0,95) em comparação com a fluoxetina.",
+        "Uma pessoa pode parar porque teve efeitos adversos, porque não percebeu melhora ou por outros motivos. A interrupção por qualquer causa mede a aceitabilidade do tratamento. Isoladamente, esse dado não permite afirmar que um medicamento cause menos efeitos adversos."
+      ]
+    ],
+    "limite": "Dos 35 ensaios da análise principal, 19 apresentaram alto risco de viés. A certeza das estimativas também limitou as conclusões dos autores. Tratamento acima de 12 semanas não equivale a acompanhamento por vários anos. Os resultados não se aplicam à depressão bipolar.",
+    "aps": "Na escolha inicial, vale perguntar o que já funcionou, quais efeitos adversos mais preocupam a pessoa e se ela terá acesso regular à medicação. Na revisão, pergunto o que ela voltou a conseguir fazer e o que ainda ficou difícil. Se recuperou a rotina, tolera bem a fluoxetina e consegue manter o tratamento, esse estudo, por si só, não me faria propor uma troca.",
+    "nota": "Boletim de saúde mental na APS, edição de 18/12/2026. Análise baseada no resumo e nas declarações disponíveis no PubMed. Os autores informaram ausência de financiamento do estudo. Alguns declararam honorários, consultorias ou outros vínculos com a indústria fora deste trabalho.",
+    "correcao": "A revista publicou uma correção em 19/11/2026. O registro da errata no PubMed não especifica o trecho alterado. Os números acima correspondem ao resumo consultado em 18/12/2026.",
+    "edicaoIlustrada": "1eec8dc77118e7e8d3412761e56c3765e21623ff136f151b392cd598d2b7a165",
+    "aprovacao": {
+      "responsavel": "Adolfo Aranha",
+      "data": "2026-12-18",
+      "versao": 1,
+      "sha256": "d3494ae65ec731bb62144f3e99cadc82910d427eca5cdab65519eeded2df2f6c"
+    }
+  },
+  {
     "slug": "depressao-diabetes-diadem",
     "titulo": "Depressão e diabetes: seis encontros de ativação comportamental podem fazer diferença?",
     "linha": "Em cinco ambulatórios de diabetes, a equipe ofereceu uma intervenção breve para depressão. Os participantes relataram menos sintomas aos seis e aos 12 meses. A hemoglobina glicada não acompanhou essa melhora.",

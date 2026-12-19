@@ -1,3 +1,4 @@
+import {respostaSustentada} from './respostaSustentada';
 import {diadem} from './diadem';
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
@@ -42,6 +43,7 @@ export function selectPublic(input:unknown){
    slugs.add(item.slug);
    if(item.versao>1&&!item.historico.length) throw Error('Falta descrever a alteração');
    if(item.etapa==='publicado'){
+     if(item.slug==='escitalopram-fluoxetina' && item.edicaoIlustrada!==digest(respostaSustentada)) throw Error('Revisar o gráfico de resposta sustentada');
      if(item.slug==='depressao-diabetes-diadem' && item.edicaoIlustrada!==digest(diadem)) throw Error('Revisar a edição ilustrada do DiaDeM');
      if(item.comparacao && item.comparacao.secao>=item.corpo.length)throw Error('Seção do gráfico ausente');
      const {aprovacao,...content}=item;
@@ -109,7 +111,7 @@ function detail(e:Entry,others:Entry[]){
  const illustrated=e.slug==='depressao-diabetes-diadem' && e.etapa==='publicado';
  const content=illustrated?`<div class="diadem">${diadem}</div><p>Preparado com auxílio de IA. Publicação autorizada por ${esc(e.aprovacao.responsavel)} em ${date(e.aprovacao.data)}.</p>`:e.etapa==='bibliografia'?e.formato==='Ficha bibliográfica'?'':`<aside><strong>${esc(e.formato)} em preparação</strong><p>A análise do Nexus aguarda revisão. Os links abaixo levam às fontes originais.</p></aside>`:
  `<aside><strong>${esc(e.impacto)}</strong><p>${esc(e.chave)}</p></aside>
- ${e.corpo.map(([h,...ps],i)=>'<h2>'+esc(h)+'</h2>'+ps.map((p,j)=>'<p>'+esc(p)+'</p>'+(j===0&&e.comparacao?.secao===i?comparisonView(e.comparacao):'')).join('')).join('')}
+ ${e.corpo.map(([h,...ps],i)=>'<h2>'+esc(h)+'</h2>'+ps.map((p,j)=>'<p>'+esc(p)+'</p>'+(j===0&&e.comparacao?.secao===i?comparisonView(e.comparacao):'')+(e.slug==='escitalopram-fluoxetina'&&i===1&&j===0?respostaSustentada:'')).join('')).join('')}
  <h2>Limites da evidência</h2><p>${esc(e.limite)}</p><h2>O que muda na APS?</h2><p>${esc(e.aps)}</p>
  <h2>Transparência</h2><p>${esc(e.nota)}</p><p>Preparado com auxílio de IA. Publicação autorizada por ${esc(e.aprovacao.responsavel)} em ${date(e.aprovacao.data)}.</p>`;
  return wrapper(to(e),e.titulo,e.linha,`<div class="trail"><a href="/editorial/">← Editorial</a><span>${esc(label(e))} · ${esc(e.tema)}</span></div>

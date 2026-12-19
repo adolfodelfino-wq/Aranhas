@@ -21,6 +21,52 @@ const action = 'inline-flex items-center justify-center gap-2 text-sm font-semib
 const secondary = action + ' border border-teal-200 text-teal-800 bg-white hover:bg-teal-50';
 const primary = action + ' bg-teal-700 hover:bg-teal-800 text-white';
 
+const matrices = [
+  ['Mania e estados mistos', 'mania_mixed'],
+  ['Depressão bipolar', 'bipolar_depression'],
+  ['Manutenção', 'maintenance'],
+] as const;
+
+export function SafetyPanel({ phase }: { phase: string }) {
+  const [drug, setDrug] = useState('');
+  const selected = drugs.find(d => d.key === drug);
+  const group = ['q', 'lu', 'ar', 'ris'].includes(drug) ? 'Antipsicóticos' : selected?.title;
+  const sheet = monitor.find(m => m.title === group);
+  const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
+  return <details className={card + ' p-4'}>
+    <summary className="cursor-pointer font-semibold text-teal-800">Segurança farmacológica · EBI-BD</summary>
+    <div className="mt-3 space-y-4">
+      <section className="space-y-2">
+        <h3 className="font-semibold">O que monitorar no tratamento?</h3>
+        <label className="block text-sm" htmlFor="tab-med">Medicamento em avaliação</label>
+        <select id="tab-med" className="w-full rounded-lg border border-slate-300 bg-white p-3"
+          value={drug} onChange={e => setDrug(e.target.value)}>
+          <option value="">Escolha um medicamento</option>
+          {drugs.map(d => <option key={d.key} value={d.key}>{d.title}</option>)}
+        </select>
+        {sheet && selected && <div className="space-y-3 text-sm" aria-live="polite">
+          <h4 className="font-semibold">{sheet.title} · {sheet.subtitle}</h4>
+          {selected.warning && selected.warning !== sheet.warning &&
+            <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900">{selected.warning}</p>}
+          <Notes item={sheet}/>
+        </div>}
+      </section>
+      <section className="space-y-3 border-t border-slate-200 pt-3">
+        <h3 className="font-semibold">Comparar benefícios e efeitos adversos por fase</h3>
+        <p className="text-sm">Na matriz da EBI-BD, confira a fase e a população adulta. Selecione uma célula para ver o comparador e a certeza da evidência.</p>
+        <div className="flex flex-wrap gap-2">
+          {matrices.map(([name, key]) =>
+            <a key={key} className={secondary} {...external}
+              href={'https://u-reach.org/ebibd/dashboard?age_group=' + key}>{name} ↗</a>)}
+        </div>
+        {phase === 'Hipomania' && <p className="text-sm text-amber-900 bg-amber-50 p-2 rounded-lg">A EBI-BD não apresenta matriz própria para hipomania. Evite extrapolar os resultados de mania.</p>}
+        <p className="text-sm">Para discutir prioridades com o paciente, use a <a {...external} className="underline text-teal-800" href="https://u-reach.org/ebibd/ranking">comparação por preferências ↗</a>. O resultado resume médias de grupos. Avalie à parte as interações, contraindicações e condições clínicas individuais.</p>
+        <p className="text-sm text-slate-600">Os links abrem a plataforma externa em inglês, sem enviar dados do prontuário. <a {...external} className="underline" href="https://www.bmj.com/content/394/bmj-2026-100216">Revisão U-REACH no BMJ ↗</a></p>
+      </section>
+    </div>
+  </details>;
+}
+
 function References({ ids }: { ids: string[] }) {
   return <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-200 pt-3 text-sm">
     {ids.map(id => <a key={id} href={sources[id][2]} target="_blank" rel="noopener noreferrer"
@@ -105,6 +151,7 @@ export default function BipolarGuide({ onPlan }: Props) {
       {risk && <div className="mt-4 space-y-4"><Sections rows={alerts.slice(1)}/>
         <References ids={['nice','per','safe','sps','lam','dv','cb']}/></div>}
     </div>
+    <SafetyPanel phase={phase.title}/>
     {editing && <section className={card + ' p-4 space-y-3'}>
       <h2 className="font-semibold">Acrescentar ao Plano da consulta</h2>
       <p className="text-sm text-slate-600">Registre apenas o que foi pactuado. A consulta ao guia não preenche diagnóstico nem prescrição.</p>

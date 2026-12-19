@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { buildCanonicalPath, parseCurrentLocation } from '../utils/navigation';
 import { isPublicWeb } from '../utils/publicWeb';
-import BipolarGuide, { filterSheets } from '../components/BipolarGuide';
+import BipolarGuide, { filterSheets, SafetyPanel } from '../components/BipolarGuide';
 import { phases, drugs, monitor, comorbidities, sources } from '../data/bipolarGuide';
 
 describe('Guia clínico de transtorno bipolar', () => {
@@ -32,6 +32,16 @@ describe('Guia clínico de transtorno bipolar', () => {
     expect(html).toContain('Risco imediato');
     expect(html).toContain('/Fluxograma-TB-adultos.png');
     expect(save).not.toHaveBeenCalled();
+  });
+  it('oferece as três matrizes externas, sem parâmetros clínicos, e distingue hipomania', () => {
+    const html = renderToStaticMarkup(<SafetyPanel phase="Hipomania"/>);
+    expect(html).toContain('não apresenta matriz própria para hipomania');
+    const urls = Array.from(html.matchAll(/href="(https:\/\/u-reach.org[^"]+)"/g), m => m[1]);
+    expect(urls).toEqual(['mania_mixed', 'bipolar_depression', 'maintenance']
+      .map(k => 'https://u-reach.org/ebibd/dashboard?age_group=' + k)
+      .concat('https://u-reach.org/ebibd/ranking'));
+    for (const d of drugs) expect(html).toContain(d.title);
+    expect(html).toContain('noopener noreferrer');
   });
   it('isola a versão web do fluxo habitual', () => {
     expect(isPublicWeb('nexusclinico.com.br','production')).toBe(true);
